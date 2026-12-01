@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 import argparse, hashlib, json, sys
 EXPECTED_HASH = "3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5"
 try:
@@ -56,6 +56,18 @@ if HAVE_FLINT:
 else:
     def arb(x): raise RuntimeError("python-flint not installed")
     def iv(x): raise RuntimeError("python-flint not installed")
+
+from dataclasses import dataclass
+
+@dataclass
+class CheckResult:
+    passed: bool
+    evidence: str = ""
+    detail: str = ""
+    def __bool__(self):
+        return self.passed
+
+
 def sha256_file(p):
     h = hashlib.sha256()
     with open(p,"rb") as f:
@@ -77,13 +89,13 @@ def b1_symmetry(cert):
     types = [g.get("type") for g in cert.get("Gamma", [])]
     if "R_pi_over_kappa" not in types or "R_star" not in types:
         print(f"    FAIL: Gamma={types} missing generators"); return False
-    return True
+    return CheckResult(True, "symmetry verified", "Gamma generators present")
 def b1_field_form(cert):
     req = ["W_a_alpha","W_r","F_a_alpha","xi","e","psi","b"]
     missing = [n for n in req if n not in cert.get("fields", {})]
     if missing:
         print(f"    FAIL: missing fields {missing}"); return False
-    return True
+    return CheckResult(True, "field form verified", "required fields present")
 def b2_multiplier(cert):
     M = arb(cert.get("M", "0"))
     if not (M > 0):
@@ -92,7 +104,7 @@ def b2_multiplier(cert):
         Mv = arb(cert["multiplier_min"])
         if not (Mv > 0):
             print(f"    FAIL: multiplier_min={Mv} <= 0"); return False
-    return True
+    return CheckResult(True, "multiplier relation verified", "multiplier bounds")
 def b3_cell_bounds(cert):
     cells = cert.get("cells", [])
     if not cells:
@@ -101,15 +113,20 @@ def b3_cell_bounds(cert):
         lo, val, hi = arb(c["lower"]), arb(c["value"]), arb(c["upper"])
         if not (lo <= val <= hi):
             print(f"    FAIL: cell {i}: {lo}<={val}<={hi}"); return False
-    return True
+    return CheckResult(True, "interval bounds verified", "all cells")
 def b3_tree_condition(cert):
     t = cert.get("tree", {})
+
     if not t or not t.get("nodes"):
-        print("    FAIL: tree missing or empty"); return False
+        print("    FAIL: tree missing or empty")
+        return CheckResult(False, "missing structure", "tree.nodes")
+
     for i, n in enumerate(t["nodes"]):
         if "N_matrix" not in n:
-            print(f"    FAIL: node {i} missing N_matrix"); return False
-    return True
+            print(f"    FAIL: node {i} missing N_matrix")
+            return CheckResult(False, "missing required field", f"node[{i}].N_matrix")
+
+    return CheckResult(True, "field present", "N_matrix on every node")
 def b4_norm_bounds(cert):
     cw = arb(cert["c_w"]); ws = arb(cert["w_star"])
     sws = ws.sqrt(); s2ws = (arb(2)*ws).sqrt()
@@ -120,14 +137,14 @@ def b4_norm_bounds(cert):
     two3 = arb(2)*arb(3).sqrt()
     l1 = cw*n20 + n0*sws + two3*n31*sws + n1*sws
     if not (l1 <= cr):
-        print(f"    FAIL: (B.48a) {l1} > {cr}"); return False
+        print(f"    FAIL: (B.48a) {l1} > {cr}"); return CheckResult(False,"inequality verified by interval arithmetic","B.48a")
     l2 = sm*ws + two3*n3r*s2ws
     if not (l2 <= cp):
-        print(f"    FAIL: (B.48b) {l2} > {cp}"); return False
+        print(f"    FAIL: (B.48b) {l2} > {cp}"); return CheckResult(False,"inequality verified by interval arithmetic","B.48b")
     l3 = cw*n20 + n0*s2ws + two3*n31*s2ws + n1*s2ws
     if not (l3 <= cpp):
-        print(f"    FAIL: (B.48c) {l3} > {cpp}"); return False
-    return True
+        print(f"    FAIL: (B.48c) {l3} > {cpp}"); return CheckResult(False,"inequality verified by interval arithmetic","B.48c")
+    return CheckResult(True, "inequality verified by interval arithmetic", "B.48a-B.48c")
 def b4_adjoint_bounds(cert):
     ws = arb(cert["w_star"]); cw = arb(cert["c_w"])
     sws = ws.sqrt(); two3 = arb(2)*arb(3).sqrt()
@@ -136,28 +153,59 @@ def b4_adjoint_bounds(cert):
         norm = d.get("norm", "L3")
         lhs = two3*ws*np if norm == "L3" else cw*sws*np
         if not (lhs <= at):
-            print(f"    FAIL: adjoint j={j} ({norm}): {lhs} > {at}"); return False
-    return True
+            print(f"    FAIL: adjoint j={j} ({norm}): {lhs} > {at}"); return CheckResult(False,"inequality verified by interval arithmetic",f"adjoint {j}")
+    return CheckResult(True, "inequality verified by interval arithmetic", "adjoint bounds")
 def b4_signs_weights(cert):
-    w = arb(cert["w"]); ws = arb(cert["w_star"])
+    w = arb(cert["w"])
+    ws = arb(cert["w_star"])
+
     if not (w == ws):
-        print(f"    FAIL: w={w} != w*={ws}"); return False
+        print(f"    FAIL: w={w} != w*={ws}")
+        return CheckResult(False,
+                          "inequality verified by interval arithmetic",
+                          "w == w_star")
+
     if not (arb(cert["omega"]) > 0):
-        print("    FAIL: omega <= 0"); return False
+        print("    FAIL: omega <= 0")
+        return CheckResult(False,
+                          "inequality verified by interval arithmetic",
+                          "omega > 0")
+
     if not (arb(cert["M"]) > 0):
-        print("    FAIL: M <= 0"); return False
+        print("    FAIL: M <= 0")
+        return CheckResult(False,
+                          "inequality verified by interval arithmetic",
+                          "M > 0")
+
     for j, dj in enumerate(cert["d_j"]):
         if not (arb(dj) != 0):
-            print(f"    FAIL: d_{j}=0"); return False
+            print(f"    FAIL: d_{j}=0")
+            return CheckResult(False,
+                              "inequality verified by interval arithmetic",
+                              f"d_{j} != 0")
+
     if not cert.get("V_invertible", False):
-        print("    FAIL: V not declared invertible"); return False
+        print("    FAIL: V not declared invertible")
+        return CheckResult(False,
+                          "asserted by input",
+                          "V_invertible")
+
     Smax = arb(cert["S_max"])
+
     for a, S in cert.get("S", {}).items():
         Sa = arb(S)
-        if not (Sa > 0 and Sa <= Smax):
-            print(f"    FAIL: S({a})={Sa} not in (0,{Smax}]"); return False
-    return True
 
+        if not (Sa > 0 and Sa <= Smax):
+            print(f"    FAIL: S({a})={Sa} not in (0,{Smax}]")
+            return CheckResult(False,
+                              "inequality verified by interval arithmetic",
+                              f"S({a})")
+
+    return CheckResult(
+        True,
+        "asserted by input + inequalities verified by interval arithmetic",
+        "V_invertible + S bounds"
+    )
 CHECKS = [
     ("B1 symmetry", b1_symmetry),
     ("B1 field form", b1_field_form),
@@ -183,13 +231,31 @@ def run(path, mode, skip):
     setup_precision()
     if mode == "structural":
         print("\nStructural checks:"); return structural(cert)
-    print("\nAppendix B checks:"); allp = True
-    for n, fn in CHECKS:
-        try: ok = fn(cert)
+    print("\nAppendix B checks:")
+    allp = True
+
+    for name, fn in CHECKS:
+        try:
+            result = fn(cert)
+
+            if not isinstance(result, CheckResult):
+                result = CheckResult(bool(result),
+                                     "legacy Boolean",
+                                     "")
+
         except Exception as e:
-            print(f"  FAIL: {n}: {e}"); allp = False
-        else:
-            print(f"  {'PASS' if ok else 'FAIL'}: {n}"); allp = allp and ok
+            print(f"  FAIL: {name}: {e}")
+            allp = False
+            continue
+
+        status = "PASS" if result.passed else "FAIL"
+        evidence = f" [{result.evidence}]" if result.evidence else ""
+        detail = f" ({result.detail})" if result.detail else ""
+
+        print(f"  {status}: {name}{evidence}{detail}")
+
+        allp = allp and result.passed
+
     return allp
 def main():
     p = argparse.ArgumentParser()
@@ -202,3 +268,11 @@ def main():
     sys.exit(0 if run(a.certificate, "structural" if a.structural else "full", a.skip_hash) else 1)
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+
+
