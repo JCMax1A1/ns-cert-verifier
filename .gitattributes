@@ -6,7 +6,7 @@
 *.bat  text eol=crlf
 *.cmd  text eol=crlf
 
-# Binary — never touch.
+# Binary files - never touch.
 *.png  binary
 *.jpg  binary
 *.pdf  binary
