@@ -1,15 +1,16 @@
 """Tests for verify_certificate.py.
 
-Three layers:
-  1. Structural: CheckResult and CHECKS are exposed.
-  2. Positive: every check passes on the known-good dummy certificate
+Layers:
+  1. Structural: CheckResult and CHECKS exposed.
+  2. Positive: each check passes on the dummy certificate
      and returns a non-empty evidence label.
-  3. Substantive: every check rejects at least one mutation of the
-     certificate -- it is not a rubber stamp.
+  3. Substantive: each check fails on at least one mutation of
+     the certificate -- either a mutated value, a deleted key,
+     or a deleted list element. Not a rubber stamp.
 
-Plus explicit assertions for the two checks the assignment named:
-B3 tree condition ("field present") and B4 signs/weights
-("asserted by input + inequalities verified by interval arithmetic").
+Includes explicit assertions for the two checks named in the assignment:
+B3 tree condition ("field present") and
+B4 signs/weights ("asserted by input + inequalities verified by interval arithmetic").
 """
 
 import copy
@@ -22,7 +23,6 @@ import sys
 import pytest
 
 HERE = pathlib.Path(__file__).parent
-
 _spec = importlib.util.spec_from_file_location("v", HERE / "verify_certificate.py")
 v = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(v)
@@ -33,51 +33,80 @@ def good_cert():
     maker = HERE / "make_dummy_certificate.py"
     if not maker.exists():
         pytest.skip("make_dummy_certificate.py missing")
-    subprocess.run([sys.executable, str(maker)], cwd=HERE, check=True,
-                   capture_output=True)
+    subprocess.run([sys.executable, str(maker)], cwd=HERE,
+                   check=True, capture_output=True)
     return json.loads((HERE / "dummy_certificate.json").read_text())
 
 
-def _all_paths(cert, prefix=()):
-    if isinstance(cert, dict) and cert:
+# ---- mutation helpers ----------------------------------------------
+def _all_nodes(cert, prefix=()):
+    if isinstance(cert, dict):
         for k, v_ in cert.items():
-            yield from _all_paths(v_, prefix + (k,))
-    elif isinstance(cert, list) and cert:
+            yield prefix + (k,)
+            yield from _all_nodes(v_, prefix + (k,))
+    elif isinstance(cert, list):
         for i, v_ in enumerate(cert):
-            yield from _all_paths(v_, prefix + (i,))
-    else:
-        yield prefix
+            yield prefix + (i,)
+            yield from _all_nodes(v_, prefix + (i,))
+
+
+def _get_at(cert, path):
+    cur = cert
+    for k in path:
+        cur = cur[k]
+    return cur
+
+
+def _set_at(cert, path, val):
+    cur = cert
+    for k in path[:-1]:
+        cur = cur[k]
+    cur[path[-1]] = val
+
+
+def _delete_at(cert, path):
+    try:
+        cur = cert
+        for k in path[:-1]:
+            cur = cur[k]
+        if isinstance(cur, dict):
+            del cur[path[-1]]
+        elif isinstance(cur, list):
+            del cur[path[-1]]
+        return True
+    except (KeyError, IndexError, TypeError):
+        return False
 
 
 def mutations(cert):
-    for path in _all_paths(cert):
+    """Yield (desc, mutated_cert) for value mutations and key deletions."""
+    for path in _all_nodes(cert):
         if not path:
             continue
-        cur = cert
-        for k in path:
-            cur = cur[k]
-        if isinstance(cur, (dict, list)) and not cur:
+        try:
+            cur = _get_at(cert, path)
+        except (KeyError, IndexError):
             continue
-        if isinstance(cur, bool):
-            newval = not cur
-        elif isinstance(cur, (int, float)):
-            newval = -1 if cur >= 0 else 1
-        elif isinstance(cur, str):
-            newval = ""
-        elif isinstance(cur, list):
-            newval = []
-        elif isinstance(cur, dict):
-            newval = {}
-        else:
-            continue
-        if newval == cur:
-            continue
+
+        if not isinstance(cur, (dict, list)):
+            if isinstance(cur, bool):
+                vals = [not cur]
+            elif isinstance(cur, (int, float)):
+                vals = [-1 if cur >= 0 else 1, 0]
+            elif isinstance(cur, str):
+                vals = ["", None]
+            else:
+                vals = [None]
+            for newval in vals:
+                if newval == cur:
+                    continue
+                m = copy.deepcopy(cert)
+                _set_at(m, path, newval)
+                yield f"set:{'.'.join(map(str, path))}", m
+
         m = copy.deepcopy(cert)
-        parent = m
-        for k in path[:-1]:
-            parent = parent[k]
-        parent[path[-1]] = newval
-        yield ".".join(map(str, path)), m
+        if _delete_at(m, path):
+            yield f"del:{'.'.join(map(str, path))}", m
 
 
 # ---- Layer 1: structural -------------------------------------------
@@ -111,7 +140,7 @@ def test_check_is_substantive(good_cert, name, fn):
         try:
             r = fn(mutated)
         except Exception:
-            return  # rejected malformed input -> fails closed, fine
+            return  # malformed input -> fails closed, good enough
         if isinstance(r, v.CheckResult) and not r.passed:
             return
         if isinstance(r, bool) and not r:
