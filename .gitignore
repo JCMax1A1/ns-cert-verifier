@@ -1,26 +1,16 @@
-﻿# PDFs and extracted text from the paper
-paper.pdf
-Appendix_B.txt
-Appendix_B_fixed.txt
+# Scratch / backup copies of the verifier
+verify_certificate.*.py
+verify_certificate.py.bak
+*.bak
 
-# Python cache
+# Local submission staging area
+submission/
+
+# Python
 __pycache__/
 *.pyc
+.venv/
 
-# LaTeX build artifacts
-*.aux
-*.log
-*.out
-*.toc
-*.synctex.gz
-
-# Generated test files
-dummy_certificate.json
-corrupted.json
-
-# One-off patching scripts (not part of deliverable)
-fix_eq.py
-patch_iv.py
-
-# Compiled PDF (regenerate from .tex)
-ns_cert_verifier.pdf
+# OS junk
+.DS_Store
+Thumbs.db
