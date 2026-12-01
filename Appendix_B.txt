@@ -1,0 +1,1264 @@
+===== Page 49 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 49
+Proof of Lemma 2.3. Letubeasintheﬁrstassertion, letu0 = u(0) and 0 <b<T, andlet ˜ube
+an H1 mild solution on an interval [0,b′], 0 <b′≤b, with datum u0. By [84, Theorem 5.4(i)]
+it is a continuous map from [0,b′] to H1(R3), and since its values are divergence-free and
+H1(R3) ⊂ L6(R3), it is a continuous map from [0,b′] to X. Since div ˜u = 0, the integrand
+of [84, (11)] is K(t−t′)(˜u(t′), ˜u(t′)), so that the integral converges in X as well, to the same
+ﬁeld, and is continuous in t with values in X, by Lemma 3.3. Both sides of the equation are
+therefore continuous in t with values in X, so that it holds at every time. Thus ˜u is a mild
+solution on [0,b′], and ˜u = u on [0,b′], by Lemma 3.5. Moreover, u0 is a Schwartz ﬁeld. Hence
+˜u and ˜p are smooth on [0,b′]×R3, and all their derivatives in t and x are bounded on [0,b′] with
+values in L2(R3) [84, Theorem 5.4(iv)]. The formula [84, (10)] is the integral form of (1.1), so
+that (˜u, ˜p) is a smooth solution of (1.1) on [0,b′]× R3 with datum u0. By these bounds we may
+multiply (1.1)by ˜uandintegratebypartsover R3, whichgives d dt ‖˜u(t)‖2 L2 = −2 ‖∇˜u(t)‖2 L2 ≤ 0.
+Hence ‖˜u(t)‖L2 ≤‖u0‖L2 and, since ˜u = u on [0,b′],
+‖˜u(t)‖H 1 ≤‖u0‖L2 + max [0,b] ‖u‖ ˙H 1 (0 ≤t≤b′).
+By [84, Corollary 5.8], either there is an H1 mild solution on [0,b] with datum u0, or there
+are T∗ ∈ (0,b] and a map ˜u from [0,T∗) to H1(R3) with ‖˜u(t)‖H 1 →∞ as t → T∗, whose
+restriction to [0,b′] is an H1 mild solution with datum u0 for every b′ < T∗. The second case
+does not occur, because the bound above holds on [0,b′] for every b′ < T∗. Hence there is an
+H1 mild solution on [0,b] with datum u0. As we have shown, it is the restriction of u to [0,b],
+it is a smooth solution of (1.1) on [0,b] × R3, and its norm in L2 does not exceed that of u0.
+Since b<T is arbitrary, this proves the ﬁrst assertion.
+Now let u be as in the second assertion, with the smooth datum u0, and let 0 < b < T.
+The argument is the same, with the periodic H1 mild solutions, whose velocity and pressure
+are periodic, with KT in place of K, and with [84, Theorem 5.1(i) and (iv) and Corollary 5.2]
+in place of [84, Theorem 5.4(i) and (iv) and Corollary 5.8]. The datum has mean zero, as the
+theory on the torus requires [84, Theorem 5.1]. A periodic H1 mild solution with this datum
+is a continuous map into H1(T3) [84, Theorem 5.1(i)] whose values are divergence-free and
+have mean zero [84, (39)], and hence a continuous map into ˙H1 div(T3), and Lemmas 3.3 and 3.5
+apply in this space by Lemma 3.7. The second case of [84, Corollary 5.2] does not occur: in
+that case ˜u = u on [0,T∗), and ‖u(t)‖H 1(T3) ≲ max[0,b] ‖u‖ ˙H 1(T3) for 0 ≤ t < T∗, by (3.16).
+Hence the restriction of u to [0,b] is a smooth solution of (1.1) on [0,b] × T3, and since b<T
+is arbitrary, this proves the second assertion. □
+Appendix B. Certificates in the formalization
+In this appendix we describe the form that the formalization (Subsection 1.5) prescribes for
+the data of a certiﬁcate, and we derive, from conditions on ﬁnitely many functions and numbers
+attached to data of this form, the estimates (7.18), (7.19) and (7.22) and the bounds (7.32)
+to (7.34). The result is Proposition B.14: data of this form that satisfy these conditions
+are a certiﬁcate in the sense of Section 7. We prove it here except for two statements, whose
+proofs are in the formalization and which we only describe: Proposition B.1, the inequality for a
+multiplier with which the a priori estimate (7.18) begins (Subsection B.2), and Proposition B.4,
+the inequalities for the cells of a mesh of the meridian plane, from which the rest of this estimate
+is assembled along a tree of matrices (Subsection B.3). In the formalization the two are stated
+for larger classes of perturbations and of right-hand sides. By the conditions of this appendix
+we mean those of Subsections B.1 to B.4 together with the further ones that are named after
+===== Page 50 =====
+50 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+Proposition B.14; together they are the hypothesis of the formal statement. The radial phase
+of Subsection B.1 and the weights of Subsection B.2 are explained in Appendix C.
+B.1. Theformofthedataofacertiﬁcate. Intheformalizationtheﬁeldsofacertiﬁcateare
+of two kinds. The approximate proﬁles, the reference proﬁle, the forcing ﬁelds and the adjoint
+ﬁelds are ﬁnite sums of harmonics in θ and in the angle about the y3 axis, with coeﬃcients
+formed from piecewise polynomials and from a real function of the radius, the radial phase. The
+ﬁelds Ξi of the constraints and the ﬁelds ek are given by polynomials in cylindrical coordinates
+on ﬁnitely many cells of the meridian plane. The weight of (7.14) is constant: w≡w∗ = 39 50 .
+We begin with the symmetries. We write y = (y1,y2,y3), we let r = (y2 1 + y2 2)1/2 and z = y3,
+weletφbetheanglewithy1+iy2 = reiφ, andwelet er = (cos φ, sin φ, 0), eφ = (− sin φ, cos φ, 0)
+and ez = (0, 0, 1). For an angle φ0 we write Rφ0 for the rotation by φ0 about the y3 axis, and
+we write R∗ for the rotation by π about the y1 axis, R∗y = (y1,−y2,−y3). Let κ ≥ 3 be an
+integer. The set Γ contains the two pairs
+(B.1)
+(
+Rπ/κ , 1 2 ) and (R∗, 0),
+and each of its elements is of the form (Rφ0 ,θ0) or (Rφ0 R∗,θ0), where the angle φ0 ≥ 0 is an
+integer multiple of π/κ and θ0 − κ φ0 2π ∈ Z. Hence m = 2 in (7.6). The harmonics are indexed
+by ι = (ι1,ι2) ∈ Z2:
+(B.2) Eι(θ,φ) = exp
+(
+i [ 2π(2ι2 −ι1) θ + κ ι1 φ ]
+)
+.
+These are the functions ei(2πjθ+j′φ) with integers j and j′ such that κ divides j′ and j−j′/κ is
+even, thatis, thosewhichdonotchangewhenθ increasesby 1 2 andφbyπ/κ. Thusaﬁeldwhose
+components in the frame (er, eφ, ez) are combinations of the functions Eι with coeﬃcients that
+depend only on (r,z) satisﬁes (7.5) for the ﬁrst pair of (B.1). We let ι♭ = (−ι1,ι2 −ι1), so that
+Eι♭(θ,φ) = Eι(θ,−φ).
+The ﬁelds of the ﬁrst kind are written in the variables
+(B.3) σ = |y| |y| + L ∈ [0, 1), η = y3 |y|∈ [−1, 1]
+and φ, where L > 0 is a length, and with the unit vector y/|y| and the vectors
+(B.4) p =
+(ηy1
+|y| ,ηy2 |y| ,−(1 −η2) ) , a = ( −y2 |y|, y1 |y|, 0 ) ,
+which are the unit vectors of the spherical coordinates in the directions of the polar angle and
+of φ, multiplied by (1−η2)1/2. The variable σ compactiﬁes the radius, and |y|∂|y| = σ(1−σ) ∂σ.
+Let f be a real function of class C3 on a neighborhood of [0,∞) such that ρf′(ρ), ρ2f′′(ρ) and
+ρ3f′′′(ρ) are bounded for ρ≥ 0, for instance a multiple of log(1+ρ); we call it the radial phase.
+For ι∈ Z2, an integer l and a function u of (σ,η) let
+(B.5) Eι,l(θ,y) = Eι(θ,φ) eilf(|y|2), Vl u = σ(1 −σ) ∂σu + 2 il|y|2f′(|y|2) u,
+so that |y|∂|y|
+(
+eilf(|y|2)u ) = eilf(|y|2) Vl u. A ﬁeld of the ﬁrst kind is a ﬁeld of the form
+(B.6) Re
+∑
+(ι,l)∈A
+Eι,l(θ,y)
+[
+u0
+y
+|y| + u1 p + u2 a
+]
+,
+where A is a ﬁnite subset of Z2 × Z and u0, u1, u2 are functions of (σ,η) which depend on (ι,l)
+and are formed as follows from two piecewise polynomials, in such a way that every term of
+===== Page 51 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 51
+the sum is divergence-free. If ι1 ⁄= 0, then, with integers h0 ≥ 2 and h ≥ 1 and piecewise
+polynomials A and B,
+(B.7)
+u0 = σh0 (1 −σ)h(1 −η2)2 A, u1 = σh0 (1 −σ)h(1 −η2)2 B,
+u2 = i κ ι1 [ (Vl + 2) u0 −∂η ( (1 −η2) u1 )] .
+If ι1 = 0, then, with an integer h ≥ 1, a number γ ∈ C, piecewise polynomials S and T, and
+with Ψ = γ g(σ) η + S,
+(B.8) u0 = −σ(1−σ)h∂η ( (1−η2) Ψ ) , u1 = −(Vl +2) ( σ(1−σ)h Ψ ) , u2 = σ(1−σ)h T,
+so that Ψ plays the part of a stream function and T that of a swirl. Here g is a real function
+on [0, 1] with g(0) = 1 which is a polynomial on an interval [0,σg] and constant on [σg, 1], of
+class C2. In both cases the divergence of the term (ι,l) of (B.6) is |y|−1Eι,l times (Vl + 2) u0 −
+∂η((1 −η2) u1) + i κ ι1 u2, which vanishes identically. We call the set A, the function g and,
+for each (ι,l) ∈A, the exponents, the number γ and the piecewise polynomials the data of the
+ﬁeld (B.6); with the length L and the radial phase f they determine it.
+The piecewise polynomials are polynomials in (σ,η) with complex coeﬃcients on the rectan-
+gles of a product of a partition of [0, 1] and a partition of [−1, 1]; each has its own partitions.
+Across the lines of the partitions they are joined to a prescribed order: the derivatives in σ up
+to the order 2 and in η up to the order 1 are continuous for A, up to the orders 1 and 2 for B, 2
+and 2 for S, and 1 and 1 for T, so that every component in (B.7) and (B.8) is continuously dif-
+ferentiable, and S and T vanish at σ = 0. The ﬁeld (B.6) is then of class C1 on R × R3 and has
+period 1 in θ; its second derivatives are bounded functions, which are the classical derivatives
+away from the spheres and the cones about the y3 axis that correspond to the points of the
+partitions and away from the sphere σ = σg. The set A contains (−ι,−l) with (ι,l), with the
+complex conjugate data, so that the terms of (B.6) come in conjugate pairs; and it contains
+(ι♭,l) with (ι,l), with A(σ,−η) and −B(σ,−η) in place of A(σ,η) and B(σ,η), while S and T
+are odd in η. With these relations the ﬁeld is invariant under the second pair of (B.1), and it
+is invariant under the ﬁrst because its harmonics are those of (B.2). It is therefore Γ-invariant,
+since every element of Γ is composed of powers of these two pairs and of a translation of θ by
+an integer.
+The behaviour at the axis, at the origin and at inﬁnity is prescribed by explicit factors. For
+ι1 ⁄= 0 the factor (1 −η2)2 = (r/|y|)4 makes each component vanish on the axis, and σh0 with
+h0 ≥ 2 makes it vanish to second order at the origin. For ι1 = 0 the vectors p and a of (B.4)
+vanish on the axis, and at the origin only the term with γ contributes to the gradient, by the
+linear ﬁeld −(γ/L) Eι,l(θ, 0) (y1,y2,−2y3). The factor (1−σ)h = (L/(|y|+ L))h gives the decay:
+with the conditions on f, if h ≥ h∗ in every term, then the ﬁeld (B.6) and its derivative in
+θ are bounded by a constant multiple of (1 + |y|)−h∗, and its ﬁrst and second derivatives in
+y by constant multiples of (1 + |y|)−h∗−1 and (1 + |y|)−h∗−2. For h∗ = 1 these contain the
+bounds (7.8).
+The approximate proﬁle depends on the parameter linearly through the coeﬃcients and, in
+addition, through the radial phase. Let k ∈ Rn, and let χ be a piecewise polynomial function
+on [0, 1] of class C2 such that χ = 0 on [0,σχ], for a point σχ ∈ (0, 1) of its partition, and χ = 1
+near 1. Then
+(B.9) W a α = W 0 α +
+n∑
+i=1
+αiWi α, fα = f + (k ·α) f∗, f∗(|y|2) =
+∫ |y|
+0
+χ
+( ρ
+ρ + L
+)dρ
+ρ ,
+===== Page 52 =====
+52 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+where W 0 α,...,Wn α are ﬁelds of the form (B.6) with one length L, with the radial phase fα in
+place of f, and with data that do not depend on α; each of them has its own set A, partitions
+and function g. The function f∗ vanishes for |y|≤rχ = Lσχ/(1 −σχ) and diﬀers from log |y|
+by a constant for large |y|. Thus W a α is an aﬃne function of α, with ﬁxed ﬁelds, in the
+ball |y|≤ rχ. Outside this ball the parameter also enters through the radial phase: it adds
+l (k ·α) f∗(|y|2) to the phase of the term (ι,l) and il (k ·α) χ(σ) to the operator Vl of (B.5).
+The ﬁeld W a α(θ,y) is of class C1 in (α,θ,y), and the bounds (7.8) hold with one constant for
+all α ∈K. The period and the coeﬃcients of the force are given by 1/S(α) = 1/S(0) + ς ·α
+and βa(α) = β0 + ∑ iαiβi, with ς ∈ Rn and β0,...,βn ∈ Rn. The residual F a α is the left-
+hand side of (7.10), computed pointwise with the second derivatives above, plus the gradient
+of qα − 1 2 |W a α|2, where qα = q0 + ∑ iαiqi. Each qi is the real part of a ﬁnite sum of terms
+Eι,lσh0 (1−σ)h(1−η2)h′ P, with the functions Eι,l of (B.5) for the phase fα and with continuous
+piecewise polynomials P. The exponents are integers h0 ≥ 0 and h≥ 2, and h′≥ 1 if ι1 ⁄= 0,
+h′ = 0 if ι1 = 0. If h0 = 0, then at σ = 0 the function P vanishes if ι1 ⁄= 0 and is constant if
+ι1 = 0. The terms come with those of (−ι,−l), with the complex conjugate data, and of (ι♭,l),
+with P(σ,−η) in place of P(σ,η). With these exponents the functions qi are continuous and
+Lipschitz on bounded sets, so that their gradients are bounded on bounded sets and vanish
+modulo gradients; hence F a α is locally bounded and satisﬁes (7.10).
+The reference proﬁle does not depend on α: W r α = W r for every α ∈K, where W r is one
+ﬁeld of the form (B.6), with a length, a radial phase and data of its own and with the integer κ
+of (B.1). Its piecewise polynomials are given in a basis of Hermite type: in each variable and
+on each interval of the partition, by their derivatives up to an order D− 1 at the two ends and
+by ﬁnitely many further coeﬃcients, where the integer D exceeds by at least one the order to
+which they are joined. The forcing ﬁelds are also of the ﬁrst kind: bi is a ﬁeld of the form (B.6),
+with a length Li and a radial phase of its own, with γ = 0 and with piecewise polynomials that
+vanish for σ≥σi, for a point σi < 1 of their partitions. Thus bi is of class C1, divergence-free
+and Γ-invariant, and it vanishes for |y|≥ Liσi/(1 −σi). The adjoint ﬁelds do not depend on
+α either: for j ∈J and every α∈K the ﬁeld ψα,j is one ﬁeld ψj of the form (B.6), with one
+length, one radial phase and one function g for all j and with h ≥ 3 in every term. Nor do
+the rows of the matrix Y (α) with index in J, which alone enter the conditions of a certiﬁcate,
+depend on α; we write Yjl for their entries.
+The ﬁelds of the constraints and the ﬁelds ek are given on cells. A cell is a rectangle
+Q = [r1,r2] × [z1,z2] with 0 ≤r1 <r2 and 0 ≤z1 <z2 in the variables (r,z); it stands for the
+set of the points y with (r,|y3|) ∈ Q, which contains its mirror image in the plane y3 = 0. We
+are given ﬁnitely many cells with disjoint interiors, which cover a square [0,r∗]2 such that every
+forcing ﬁeld vanishes for |y|≥r∗. On each cell Q, and for each ι in a ﬁnite set which contains
+−ι and ι♭ with ι, the ﬁeld Ξi is given by polynomials ΞQ,ι i,ab in (r,z), where a,b∈{r,φ,z}, with
+ΞQ,−ι i,ab = ΞQ,ι i,ab: for a ﬁeld v as in (7.11),
+(B.10) 𝓁i(v) =
+∫ 1
+0
+∫
+R3
+∑
+Q
+1Q(r,|y3|)
+∑
+ι
+∑
+a,b
+Re
+[
+Eι(θ,φ) ΞQ,ι i,ab(r,z) ] eb · (ea ·∇)v dydθ,
+where, forz < 0, thepolynomialisreplacedby ΞQ,ι♭ i,ab (r,−z), withtheoppositesignifexactlyone
+of the indices a and b is r. Thus Ξi is bounded and vanishes outside the cells. The prescribed
+value of the constraints on the perturbation is ¯𝓁 ≡ 0, so that the ﬁeld v of Theorem 7.1
+satisﬁes 𝓁(v) = 0. When J is not empty, the ﬁelds Ξi come with compactly supported vector
+ﬁelds Φ1,..., Φn, which belong to H with their gradients and whose components in the frame
+(er, eφ, ez) are ﬁnite sums of harmonics of the form (B.2), with an integer of their own in
+===== Page 53 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 53
+place of κ, times r times piecewise polynomials in (r,z) of the Hermite type above, and with
+a number cΞ ≥ 0 such that ‖∑ ixi (Ξi −∇Φi)‖H≤cΞ |x| for every x∈ Rn. Up to this error,
+which enters the numbers aj, the constraint 𝓁i(v) is therefore the pairing ⟨∇v,∇Φi⟩H of v with
+a ﬁxed compactly supported ﬁeld.
+The ﬁelds ek are obtained by orthogonalization from ﬁelds with one harmonic in one cell.
+For each cell Q and each ι in a ﬁnite set, we are given ﬁnitely many triples ϕ = (ϕr,ϕφ,ϕz)
+of polynomials in (r,z), with real coeﬃcients if ι = 0, which satisfy r∂rϕr + ϕr + i κ ι1 ϕφ +
+r∂zϕz = 0, the equation of a divergence-free ﬁeld with the harmonic Eι, and ϕr = ϕφ = 0
+on the axis if the cell meets it. For each cell and each ι the Hermitian matrix of the integrals∫
+Q ϕ·ϕ′rdrdz, where ϕ and ϕ′ run through the triples, is positive deﬁnite. Each triple gives
+the ﬁelds which vanish at the points with (r,|y3|) /∈ Q and are equal, at the other points, to
+the real part and, if ι⁄= 0, to the imaginary part of Eι (ϕr er + ϕφ eφ + ϕz ez) where z≥ 0, and
+of Eι♭ (ϕr er −ϕφ eφ −ϕz ez), with the polynomials taken at the point (r,−z), where z < 0.
+Let ˜e1,..., ˜eN be these ﬁelds, for one ι of each pair ±ι, and let G be their Gram matrix in H,
+which is then positive deﬁnite. Then
+(B.11) ek = τ 1/2 k
+N∑
+k′=1
+(
+G−1/2) kk′ ˜ek′,
+where τk > 0 depends only on the cell and on the harmonic of ˜ek, and 3 50 τk ≤ 400 (1 + 2−18).
+The ﬁelds ek are pairwise orthogonal, with ‖ek‖2 H = τk.
+B.2. The multiplier inequality. The a priori estimate (7.18) is obtained with a multiplier,
+which acts on the modes of a perturbation: the pairing of the linearized equation with the
+multiplier is bounded from below by the integral of a quadratic form of the modes (Proposi-
+tion B.1), and a lower bound for this integral then gives (7.18) (Lemma B.2). For a ﬁeld v and
+ι∈ Z2 let
+(B.12) ˆvι(θ,y) = 1 2π ∫ 1 0 ∫ 2π 0 Eι(θ′,φ′) R−φ′v(θ + θ′,Rφ′y) dφ′dθ′
+be the mode of v with the harmonic Eι, in the frame that turns with the angle; in a Γ-invariant
+ﬁeld only these modes occur. A change of variables in (B.12) gives, for all θ0 and φ0,
+(B.13) ˆvι(θ + θ0,Rφ0 y) = Eι(θ0,φ0) Rφ0 ˆvι(θ,y),
+so that the Euclidean norms of ˆvι, of its curl and of their derivatives in y depend only on r
+and y3.
+The estimate has weights. The harmonics (B.2) are divided into ﬁnitely many classes, and
+to the class of ι belong two functions Dι and Zι on R3, which are also those of the class of
+−ι. There are two ﬁnite sets of indices, Pλ and Pµ. To an index p of either set belong a set
+Np of harmonics, disjoint from −Np, a rate of rotation νp(α) ∈ R, a weight, which we write
+λp ≥ 0 if p ∈Pλ and µp ≥ 0 if p ∈Pµ, a function which is to bound |W r + 1 2 y−νp ez ×y|
+and which we call the transport bound of p, ﬁnitely many positive auxiliary functions and, if
+p∈Pµ, a positive number; and there is a constant cµ ∈ (0, 1). All these functions are invariant
+under the rotations about the y3 axis and are given in the variables (B.3), with a length of
+their own and separately for y3 ≥ 0 and y3 < 0: Dι and Zι are piecewise polynomials in (σ,|η|)
+of class C2, constant near the origin, with Dι ≥ 0; λp is 1 −σ times a continuous piecewise
+polynomial which is constant at σ = 0, and µp is (1 −σ)2 times one; the auxiliary functions
+are integer powers of 1 −σ times functions that are constant on the rectangles of a partition.
+Of all this only the rates νp(α) depend on α. No set Np contains a harmonic ι with |ι2|≤j∗
+===== Page 54 =====
+54 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+and |ι2 −ι1|≤j∗, where j∗ is an integer such that every harmonic of every forcing ﬁeld is in
+this range.
+Let sgnp(ι) = 1 if ι∈Np, sgnp(ι) = −1 if −ι∈Np, and sgnp(ι) = 0 otherwise. For v∈DΓ S(α)
+the multiplier is the ﬁeld Mv∈Hdiv with
+(B.14)
+⟨Mv,v′⟩H = ⟨−∆v,v′⟩H + ∑
+ι
+∫ 1
+0
+∫
+R3
+Re
+[
+i
+∑
+p∈Pλ
+sgnp(ι) λp curl ˆvι · curl ˆv′ι
++ i
+∑
+p∈Pµ
+sgnp(ι) µp ˆvι · ˆv′ι
+]
+dydθ
+for every smooth divergence-free ﬁeld v′ of period 1 in θ which vanishes for large |y|. Thus
+Mv is −∆v plus, harmonic by harmonic, the divergence-free part of two skew terms: one of
+second order in v, formed with the curl, and one of order zero. There is at most one such ﬁeld,
+because the ﬁelds v′ of this kind, among them the products (7.3), span a dense subspace of
+Hdiv. Let
+(B.15) Ωp(ι) = 2π(2ι2 −ι1) S(α) + νp(α) κ ι1
+be the frequency of the harmonic ι in the frame that rotates at the rate νp about the axis, and
+let
+‖v‖2 µ = ∑
+p∈Pµ
+∑
+ι
+∫ 1
+0
+∫
+R3
+| sgnp(ι)||Ωp(ι)|µp|ˆvι|2 dydθ.
+The quadratic form of the modes is formed with bounds for the reference proﬁle. We
+are given a ﬁnite set of harmonics, which contains 0, contains −ι′ with ι′, and contains the
+harmonics of W r; for each of them four functions, which are to bound the modes with this
+harmonic ofW r, ∇W r, curl W r and∇ curl W r; and two functions, which are to bound | curl W r|
+and the operator norm of ∇ curl W r. In the variables (B.3) these bounds and the transport
+bounds are powers of σ times powers of 1 −σ times functions that are constant on rectangles.
+For ι∈ Z2 let
+(B.16) Iι = I2,ι|∇2ˆvι|2 + I′ 2,ι|∇ curl ˆvι|2 + I′ 1,ι| curl ˆvι|2 + I1,ι|∇ˆvι|2 + I0,ι|ˆvι|2,
+where the index is the order of the derivative of the mode and the prime marks a term with the
+curl. The ﬁve coeﬃcients are explicit functions of y, formed from the weights and the bounds;
+we do not write them out in full. Without the terms of the indices p they are I2,ι = Dι − 3 50 ,
+I′ 2,ι = 1 − Dι, I′ 1,ι = 1 4 − Zι, I1,ι = Zι −|∇2Dι|op − 3 50 w and I0,ι = −|∇2Zι|op, where |A|op is
+the operator norm of a matrix A: the functions Dι and Zι replace a part of |∇ curl ˆvι|2 by
+|∇2ˆvι|2 and a part of | curl ˆvι|2 by |∇ˆvι|2. Each p with sgnp(ι) ⁄= 0 adds λp|Ωp(ι)| to I′ 1,ι, or
+(1 −cµ) µp|Ωp(ι)| to I0,ι. Each p also subtracts error terms, from the four coeﬃcients other
+than I2,ι if p ∈Pλ and from I1,ι and I0,ι if p ∈Pµ, at the harmonics of ±Np and at those
+which a harmonic of the given set joins to them; they are explicit expressions in the weight
+and its gradient, in |νp|, in the transport bound and the bounds for the reference proﬁle, and
+in the auxiliary functions and numbers. The conditions include a symmetry: under the maps
+ι ↦→ ι♭ and y ↦→ R∗y, with a permutation of each of the sets Pλ and Pµ which carries Np to
+{ι♭ : ι ∈Np} and νp to −νp, the functions Dι and Zι, the weights, the transport bounds, the
+bounds for the reference proﬁle and the auxiliary functions and numbers are unchanged. It
+leaves sgnp(ι) and Ωp(ι) unchanged, and with the expressions of the coeﬃcients it gives that
+(B.17) the coeﬃcients of Iι♭ at R∗y are those of Iι at y.
+===== Page 55 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 55
+The stretching term is
+(B.18) J = − curl v· S curl v +
+(
+(v·∇) curl W r) · curl v + 1 2 3∑
+k=1
+∇
+(
+curl W r) k · ( v×∂kv ) ,
+where S is the symmetric part of ∇W r and (curl W r)k is the kth component of curl W r. The
+terms (B.16) and J have no sign. We let I+ and I−, in [0,∞], be the integrals over (0, 1) × R3
+of the sum of the positive parts and of the sum of the negative parts of the terms Iι, ι∈ Z2,
+and of J, and when I−<∞ we write ∫ 1 0 ∫ R3 (∑ ιIι + J) dydθ for I+ −I−.
+For α∈K the weights are admissible at α if, besides conditions of regularity and decay that
+their form ensures, the transport bounds and the bounds for the reference proﬁle hold at every
+time and at every point, the frequency (B.15) is bounded below by a positive constant on Np
+for every p, the coeﬃcient I′ 2,ι is nonnegative for every ι, and, with three given numbers nλ,
+n∇λ and nµ ≥ 0,
+(B.19)
+∑
+p∈Pλ
+λp ≤ nλ,
+∑
+p∈Pλ
+|∇λp|≤ n∇λ,
+(∑
+p∈Pµ
+| sgnp(ι)|µp
+)2
+≤ nµ
+∑
+p∈Pµ
+| sgnp(ι)||Ωp(ι)|µp
+at every point and for every ι. The weights are required to be admissible at every α∈K, with
+the same three numbers.
+Proposition B.1. For data of the form of Subsection B.1 and weights of the form above, let
+α∈K, and let the weights be admissible at α. Let v∈DΓ S(α), β ∈ Rn and F ∈H be such that
+F ≃TS(α)v + Cr αv + ∑ iβibi. Then ‖v‖µ <∞, the ﬁeld Mv∈Hdiv of (B.14) exists, and
+‖Mv‖H≤cM
+( 3
+50 ‖v‖2 w + cµ‖v‖2 µ )1/2, c2 M = 50 3 ( 1 + nλ + n∇λ/√w∗ )2 + nµ/cµ.
+If, moreover, I−<∞, then I+ <∞ and
+(B.20) ⟨F, Mv⟩H− 3 50 ‖v‖2 w −cµ‖v‖2 µ − ∑
+i
+βi⟨bi, Mv⟩H ≥
+∫ 1
+0
+∫
+R3
+(∑
+ι
+Iι + J
+)
+dydθ.
+The proof of Proposition B.1 is in the formalization (Subsection 1.5); it consists of the
+following steps, in which S = S(α). The right-hand side of (B.14) is a linear functional of
+v′ which, by an integration by parts, by (B.19) and by Parseval’s identity for the modes, is
+bounded by (1 + nλ) ‖∆v‖H + n∇λ‖∇v‖H + n1/2 µ ‖v‖µ times ‖v′‖H; the ﬁeld Mv represents it.
+Since Mv is divergence-free, the ﬁeld F −∑ iβibi may be replaced by TSv + Cr αv. For the
+part −∆v of the multiplier, (7.43) and an integration by parts in the terms with W r give, for
+smooth perturbations,
+⟨TSv + Cr αv,−∆v⟩H =
+∫ 1
+0
+∫
+R3
+(
+|∇ curl v|2 + 1 4 | curl v|2 + J ) dydθ.
+For a divergence-free ﬁeld u the integral of Zι (|∇u|2 −| curl u|2) is that of the second derivative
+of Zι applied to (u,u), and likewise for Dι; for the mode ˆvι with Zι, and for its derivatives with
+Dι, this gives the coeﬃcients without the terms of the indices p. The skew terms of the
+multiplier are paired with the same equation, with its curl for p ∈Pλ, in which no pressure
+appears, and with its Leray projection for p∈Pµ. In the frame that rotates at the rate νp the
+term 1 S ∂θ ofTS multiplies the mode with the harmonic Eι byi Ωp(ι), which gives the terms with
+|Ωp(ι)|; those of Pµ sum to ‖v‖2 µ, of which the fraction cµ is kept in (B.20). The other terms
+are bounded in absolute value by products of the modes: the transport by W r + 1 2 y−νp ez×y,
+===== Page 56 =====
+56 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+the terms with the derivatives of W r, in which a harmonic of W r joins a harmonic of Np to
+another harmonic, the rotation at the rate νp, and the Laplacian, from which the gradient of
+the weight remains. The lower bound so obtained extends to every v∈DΓ S by approximation.
+Young’s inequality, with parameters formed from the auxiliary functions and numbers, then
+divides each product between two coeﬃcients, which gives the error terms and (B.20).
+By the condition on j∗ the modes of bi vanish for every ι with sgnp(ι) ⁄= 0 for some p, so
+that the forcing ﬁelds are paired with the multiplier only through −∆v. What remains is an
+inequality for every perturbation in which the weights enter only through the coeﬃcients of
+the form (B.16): for v, β and F as in Proposition B.1, I−<∞ and
+(B.21)
+∫ 1
+0
+∫
+R3
+(∑
+ι
+Iι + J
+)
+dydθ ≥ 3 50 ω2|β|2 − ∑
+i
+βi⟨bi, Mv⟩H− 3 50 [F ]2 − 1000 |𝓁(v)|2.
+It is obtained in Subsection B.3. Let c1, c2 and c0 be numbers such that
+(B.22)
+(
+50
+3
+)1/2
+cM ≤c1,
+(
+1000 · 50 3
+)1/2
+≤c2, 50 3 · 400 (1 + 2−18) ≤c2 0.
+By the third inequality and the bound for the weights τk of (B.11), ‖ek‖H ≤ c0, as (7.17)
+requires.
+Lemma B.2. Let α, v, β and F be as in Proposition B.1, and suppose that I− < ∞ and
+that (B.21) holds. Then (7.18) holds for v, β and F, with these numbers c1 and c2.
+Proof. By Proposition B.1, ‖v‖µ and I+ are ﬁnite and (B.20) holds. We add (B.20) and (B.21).
+The integral of ∑ ιIι+J, which is a real number, and the pairings with the forcing ﬁelds cancel,
+and with the notation (7.14) we obtain
+P 2 ≤⟨F, Mv⟩H + Q2, P 2 = 3 50 ‖(v,β)‖2 w,ω + cµ‖v‖2 µ, Q2 = 3 50 [F ]2 + 1000 |𝓁(v)|2,
+with P ≥ 0 and Q≥ 0. By the bound for Mv of Proposition B.1, in which 3 50 ‖v‖2 w + cµ‖v‖2 µ ≤
+P 2, we have ⟨F, Mv⟩H ≤ aP with a = cM ‖F‖H. Thus P 2 ≤ aP + Q2, that is, (P − 1 2 a)2 ≤
+Q2 + 1 4 a2 ≤ (Q + 1 2 a)2, and therefore
+P ≤a + Q≤cM ‖F‖H +
+( 3
+50
+)1/2[F ] + 10001/2 |𝓁(v)|.
+Since
+( 3
+50
+)1/2‖(v,β)‖w,ω ≤P, division by ( 3 50 )1/2 gives (7.18) with ( 50 3 )1/2cM in place of c1 and (
+1000 · 50 3 )1/2 in place of c2, and hence with the numbers c1 and c2 of (B.22). □
+Since cM does not depend on α, the same numbers c1 and c2 can be taken for every α∈K,
+as a certiﬁcate requires.
+B.3. The cells, their complement and the tree. The remaining conditions for the a priori
+estimate give (B.21). Throughout this subsection α∈K, and v, β and F are as in (7.18). The
+left-hand side of (B.21) is ﬁrst written on the quarter plane {r > 0,z > 0}, which is then
+divided into the cells of Subsection B.1 and their complement. By (B.13), and since the
+coeﬃcients of Iι are invariant under the rotations about the y3 axis, Iι is a function of (r,z)
+with r > 0 and z = y3 ∈ R; on the quarter plane we take it, and the modes, at θ = 0 and at
+the point (r, 0,z). Let ¯J(r,z) be the mean of J(θ,Rφ(r, 0,z)) over θ∈ (0, 1) and φ∈ (0, 2π).
+Lemma B.3. Suppose that the symmetry (B.17) holds and that I−<∞. Then
+(B.23)
+∫ 1
+0
+∫
+R3
+(∑
+ι
+Iι + J
+)
+dydθ = 4π
+∫ ∞
+0
+∫ ∞
+0
+(∑
+ι
+Iι + ¯J
+)
+rdrdz,
+===== Page 57 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 57
+and the negative parts of the terms on the right have, in sum, a ﬁnite integral. So do the
+positive parts, if I+ <∞.
+Proof. In cylindrical coordinates the integral of Iι over (0, 1) × R3 is 2π times its integral over
+{r > 0, z ∈ R} with the weight r, and that of J is 2π times that of ¯J. The pair (R∗, 0)
+belongs to Γ, and RφR∗ = R∗R−φ. With the substitution φ′↦→−φ′ in (B.12) and the relation
+Eι(θ,−φ) = Eι♭(θ,φ) this gives
+(B.24) ˆvι(θ,R∗y) = R∗ ˆvι♭(θ,y).
+With (B.17) it follows that Iι(r,−z) = Iι♭(r,z), and since the map ι ↦→ ι♭ is its own inverse,
+the sum over ι of the integrals of Iι over {z < 0} is the sum of those over {z > 0}. The term J
+is formed from v and W r, which are invariant under (R∗, 0), by the gradient, the curl, and the
+scalar and the vector product, which commute with the rotation R∗. Hence J(θ,R∗y) = J(θ,y)
+and ¯J(r,−z) = ¯J(r,z). All this holds for the positive and for the negative parts of the terms,
+with the means of the positive and of the negative part of J. □
+The stretching term is bounded from below mode by mode. Let V = ∇ curl W r, and for
+(G, v) ∈ C3×3 × C3, which stands for the gradient and the value of a mode at a point, let
+(B.25) L(G, v) = s1 | curl G|2 + √ 7 2 s2 |G||v| + 1 2 √ 7 2 s3 ( h |G|2 + |v|2/h ) .
+Here curl G is the vector (G23 − G32, G31 − G13, G12 − G21), which is the curl of the mode
+when G is its gradient, and s1, s2, s3 and h > 0 are functions of (r,z), given on each cell and
+on the complement of the cells: at every point, for all times and angles, s1 is an upper bound
+for the quadratic form of S, s2 for the operator norm of the mean ¯V of V over time and angle,
+taken in the frame (er, eφ, ez), and s3 for the operator norm of V − ¯V in this frame. Thus s2
+and s3 are nonnegative, and so is s1, because the trace of S vanishes.
+Eachcell Q hasthreeﬁnitesetsofharmonics, eachofwhichcontains −ιwithι: theharmonics
+that are resolved in Q; among them the harmonics of the triples ϕ of Subsection B.1 on Q; and
+a set of harmonics with ι1 ⁄= 0, disjoint from the resolved ones, which we call eliminated. On
+a cell that meets the axis only harmonics with ι1 = 0 are resolved. Each resolved harmonic of
+a cell has two degrees d0 ≥ 1 and d ≥ d0 + 2, with d0 ≥ 2 if it is the harmonic of a triple ϕ
+on Q, and the polynomials ϕr,ϕφ,ϕz of such a triple have degrees at most (d0, d0 − 1), (d0, d0)
+and (d0 − 1, d0) in (r,z).
+Each cell has polynomial models of W r, of curl W r, of S and of V, given as Ξi is in (B.10),
+with numbers that bound their errors, and there is a number approximating 1/S(α), with a
+bound for its distance from 1/S(α) on K.
+For each resolved harmonic the cell has ﬁnitely many unknowns, linear functionals of one
+mode of a perturbation and of its pressure in the cell: the coeﬃcients of its gradient and of
+its components in products of orthonormal polynomials of degree at most d and d − 1 in each
+variable, moments of its traces and of the pressure on the sides, and values at corners. To
+these are added β ∈ Rn, a vector ζ ∈ Rn and ﬁnitely many further unknowns. The unknowns
+of all the cells are expressed through two ﬁnite sets of real unknowns, the global unknowns, by
+a matrix XQ for each cell. Those of the ﬁrst set are determined by a perturbation and include
+β; those of the second set, which we call free, include the ζi. We write xg = (xp,xf) for a real
+vector of global unknowns, with xp in the ﬁrst set and xf in the second. The matrices XQ are
+formed by relations that hold for every perturbation, such as the continuity of a trace across
+a side, the symmetry at the plane z = 0, or the divergence equation on a side. The vectors of
+unknowns of a cell are complex, and ⟨Ax,x⟩ denotes the real part of the form of a matrix A
+on a vector x.
+===== Page 58 =====
+58 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+A cell has a matrix AQ on its unknowns and, for each resolved harmonic, two numbers I2 > 0
+and I′ 2 ≥ 0 and a bounded measurable ﬁeld AQ,ι(r,z) of Hermitian 12 × 12 matrices, which act
+on the pairs (G, v). On the cell, I2,ι ≥ I2 and I′ 2,ι ≥ I′ 2. The form of AQ,ι(r,z) on a pair (G, v) is
+at most the sum of the other three terms of Iι minus a form with constant coeﬃcients, which
+bounds the errors of the polynomial models; and, up to forms whose coeﬃcients are constants
+or constants divided by r, it is at least L(G, v). The matrix AQ enters through one comparison
+with explicit forms: for every vector x = XQxg,
+(B.26) ⟨(AQ − EQ) x,x⟩≤⟨(PQ + BQ − TQ) x,x⟩ + bQ(x) + eQ(x).
+Here EQ is formed from I2, I′ 2 and the integrals of AQ,ι against the polynomials of the cell;
+PQ is at most the form that J induces on the polynomials of the resolved modes through the
+models of S and of V, minus terms for the harmonics that are not resolved; BQ is at most the
+pairing of the gradients of the resolved modes with the harmonics of ∇bi, with the weights βi,
+and of Ξi, with the weights 2ζi; TQ is an explicit form on the coeﬃcients of highest degree of
+the gradient; and the forms bQ and eQ come from the eliminated harmonics, which have no
+unknowns, and from the pairings of the right-hand side with the ﬁelds of the triples ϕ. The
+component of a resolved mode that is orthogonal to the polynomials of degree at most d is
+controlled by I2: the terms that it has to absorb are at most
+(B.27) I2
+[
+r1 min
+(
+Λr d+1, Λz d+1 ) + (|κ ι1|− 2)2 + r2 ] ,
+with 1 in place of the factor r1 if r1 = 0. Here Λr j = j(j +1) (2/(r2 −r1))2, or j(j +2) (2/r2)2 on
+a cell that meets the axis, and Λz j = j(j + 1) (2/(z2 −z1))2 are the eigenvalues of the Legendre
+and of the Jacobi (0, 1) operators on the intervals of the cell [77, Tables 18.3.1 and 18.8.1]. For
+each harmonic that it does not resolve, a cell has a constant c∗ ≥ √ 7/2 and three bounded
+measurable functions a′ 1, a1 and a0 of (r,z); the complement of the cells has one such constant
+and three such functions for all harmonics, and there the three functions are nonnegative. In
+a cell that does not resolve ι, and on the complement of the cells, we let
+(B.28) I◦ ι = Iι −L◦( ∇ˆvι, ˆvι ) − a′ 1 | curl ˆvι|2 − a1 |∇ˆvι|2 − a0 |ˆvι|2,
+where L◦ is (B.25) with c∗ in place of √ 7/2.
+Near the plane y3 = 0 there may be ﬁnitely many rectangles Π = [r1,r2]×[0,z2] with r1 > 0
+in the union of the cells. Each has a harmonic ι which is resolved in the cells along a segment
+of the plane z = 0, while neither ι♭ nor −ι♭ is resolved or eliminated in any cell, and a matrix
+CΠ on unknowns of the cells, which are moments on segments of the plane of the component
+of the mode ˆvι along ez; we write XΠxg for the vector of the entries of the vectors XQxg at
+these unknowns. The conditions on a rectangle are a bound, by a positive deﬁnite matrix,
+for a weighted Dirichlet integral over Π of the combinations of ﬁnitely many given functions,
+which vanish on the three other sides of Π and whose traces on the plane, multiplied by r, are
+combinations of the polynomials of the moments, and a comparison of CΠ with the inverse of
+this matrix.
+A harmonic that is not resolved in a cell, and every harmonic on the complement of the cells,
+is subject to a condition on scalars at every point, which bears on the form (B.28). For each
+cell and each harmonic that is not resolved in it, and for each harmonic on the complement of
+the cells, we are given ﬁnitely many regions of the quarter plane, each with a set of harmonics,
+possibly inﬁnite, which contains the harmonic for which the region is given, with a number k0
+such that |κι1|≥k0 on this set, with lower bounds I2, I′ 2, I′ 1, I1 and I0 for the ﬁve coeﬃcients
+of Iι which hold on the region for all the harmonics of the set, and with a function t ≥ 0 or,
+if the region reaches inﬁnity, with the four numbers of (B.30). The regions of a cell and a
+===== Page 59 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 59
+harmonic cover the cell; those of a harmonic on the complement lie in the complement, cover
+it and overlap only in sets of measure zero. On a region, with the constant c∗ and the three
+functions of the cell and the harmonic for which it is given, or of the complement, let
+f2 = I2, f′ 2 = I′ 2, f′ 1 = I′ 1 − s1 − a′ 1, f1 = I1 − 1 2 c∗s3 h − a1, f0 = I0 − c∗s3 2 h − a0, f01 = c∗s2,
+and
+f∗ 1 = f1 + 2 min ( f′ 1 + f′ 2 (k0 − 1)2 +/r2, 0 ) + f2 (k0 − 2)2 +/r2, f∗ 0 = f0 + t (k0 − 1)2 +/r2.
+The condition is that, at every point of the region,
+(B.29) f2 ≥ 0, 0 ≤ t ≤ f∗ 1 , f∗ 0 ≥ 0, f2 01 ≤ 4 (f∗ 1 − t) f∗ 0 .
+Some of the regions on the complement of the cells reach inﬁnity: they are sets on which
+|(r,z)| exceeds a radius, which may depend on the direction, or, for harmonics with ι1 = 0,
+sets {r > a or z > a} with a given number a > 0. On these the condition is not pointwise.
+We require f2 ≥ 0, f∗ 1 ≥ f∞ 1 , |(r,z)|2 max(−f0, 0) ≤ f∞ 0 and |(r,z)| f01 ≤ f∞ 01 , with numbers such
+that
+(B.30) f∞ 0
+Λ0
++ f∞ 01√Λ0 ≤ f∞ 1 , 0 < Λ0 ≤ 1 4 + (k0 − 1)2 + or 0 < Λ0 ≤ 2 respectively,
+and the form is integrated over the region Z, with the inequality
+(B.31) Λ0
+∫
+Z
+|ˆvι|2
+|(r,z)|2 rdrdz≤
+∫
+Z
+|∇ˆvι|2 rdrdz.
+PropositionB.4. Suppose that the data satisfy the conditions of this appendix. Then I−<∞,
+and at almost every point of the complement of the cells in the quarter plane
+(B.32) ¯J ≥ − ∑
+ι
+L
+(
+∇ˆvι, ˆvι
+)
+,
+where the sum is over the harmonics (B.2). If, moreover, I+ <∞, then there is a vector xp
+of unknowns of the ﬁrst set, which contains β and is zero if v, β and F are zero, with the
+following properties. For every xf, with xg = (xp,xf) and with the entries ζi of xf, there are
+real numbers rQ,0,..., rQ,3 such that, for every cell Q,
+(B.33) ⟨AQXQxg, XQxg⟩+rQ,0+
+∑
+ι
+∫
+Q
+I◦ ι rdrdz≤
+∫
+Q
+(∑
+ι
+Iι+ ¯J
+)
+rdrdz+rQ,1+rQ,2+rQ,3 |β|2,
+where the sum on the left is over the harmonics that are not resolved in Q and converges
+absolutely, and
+(B.34)
+∑
+Q
+(
+rQ,1 + rQ,2 + rQ,3 |β|2 − rQ,0 ) + 2 ∑
+Π
+⟨CΠXΠxg, XΠxg⟩
+≤ 1 4π ( 3 50 [F ]2 + ∑ i βi⟨bi, Mv⟩H + 2 ζ·𝓁(v) ) + nb|β|2,
+where the second sum is over the rectangles and nb is a given number. Finally, for every region
+Z = {r>a or z >a} and every harmonic ι of its set, the inequality (B.31) holds with Λ0 = 2.
+The proof of Proposition B.4 is in the formalization (Subsection 1.5); we describe what it
+consists of. The ﬁniteness of I− follows from lower bounds for the coeﬃcients of Iι, which are
+among the conditions, and, for J, from the bounds for the derivatives of W r, with Hardy’s
+inequality. For (B.32), the functions v and ∇v are expanded at each point (r,z) in the time and
+the angle; their coeﬃcients are the modes, and by Parseval’s identity the mean of a product is
+a sum over the harmonics. The ﬁrst term of (B.18) is at least −s1 | curl v|2. The other two are
+===== Page 60 =====
+60 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+a bilinear form in v and ∇v which, with a matrix of trace zero in the place of V, is in absolute
+value at most
+√
+7/2 times the operator norm of the matrix times |v||∇v|; this is applied to ¯V
+mode by mode and to V − ¯V at each time and angle, with Young’s inequality.
+In a cell, the vector XQxg consists, up to a vector on which the form of AQ does not depend,
+of the values of the unknowns for the modes of v and for the pressure that the equation
+determines, with the free unknowns of xf. A resolved mode is the sum of the polynomial
+whose coeﬃcients are unknowns and of a remainder orthogonal to the polynomials. By the
+ﬁrst bound for AQ,ι, the integral of the term Iι of a resolved harmonic is at least that of the
+form ofAQ,ι on the mode plus I2 and I′ 2 times the parts of the integrals of |∇2ˆvι|2 and|∇ curl ˆvι|2
+that the unknowns do not determine. In the expansion of ¯J a harmonic of S or of V couples two
+modes whose harmonics diﬀer by it. The couplings between the polynomials of resolved modes
+are computed with the polynomial models. An eliminated mode is removed pointwise, through
+its angular derivative, which requires ι1 ⁄= 0. All other couplings are bounded, as in (B.32), by
+the expressions (B.25) for the remainders and for the modes that are not resolved, which the
+second bound for AQ,ι and the diﬀerences Iι−I◦ ι absorb. The pairings of F with the ﬁelds of
+the triples ϕ are computed from the equation by an integration by parts over the cell; rQ,1 is
+a form of these pairings, whose sum over the cells is 3 50 [F ]2/4π, and rQ,2 is the pairing over Q
+of the gradients of the modes with the harmonics of ∇bi and of Ξi, up to errors bounded by
+rQ,3 |β|2, by nb|β|2 and by a part of rQ,0. The remainders are absorbed by I2 and I′ 2 times the
+parts of the two integrals that the unknowns do not determine, by means of (B.27), and by TQ,
+and the comparison (B.26) then gives (B.33). The other part of rQ,0 belongs to the rectangles:
+the mode ˆvι♭ is divergence-free, and its component along ez on the plane z = 0 is minus that
+of ˆvι, by (B.24), so that an integration by parts over Π and the conditions on the rectangle
+bound the form of 2 CΠ on the moments of this trace by the integral over Π of |ˆvι♭|2 + |ˆv−ι♭|2
+times a function which is part of the function a0 of these harmonics. The inequality (B.34)
+follows by adding over the cells.
+The last assertion is obtained, for each component of a mode with ι1 = 0, by completing a
+square with the function r/|y|2, for the components along er and eφ, which vanish on the axis,
+or z/|y|2, for the component along ez, which vanishes on the plane z = 0 by (B.24), and by
+integrating over the region.
+Lemma B.5. Let u = ˆvι and k = κι1. At almost every point of the quarter plane,
+(B.35)
+| curl u|2 ≤ 2 |∇u|2, (|k|− 1)+ |u|≤r|∇u|,
+(|k|− 2)+ |∇u|≤r|∇2u|, (|k|− 1)+ | curl u|≤r|∇ curl u|.
+Let the weights be admissible, and let a region be one of those given for ι, on the complement
+of the cells or in a cell Q that does not resolve ι. Then, at almost every point of the region,
+and of Q in the second case, at which f2 ≥ 0,
+(B.36) I◦ ι ≥ f∗ 1 |∇u|2 + f0 |u|2 − f01 |∇u||u|.
+In particular I◦ ι ≥ 0 almost everywhere on the region, and in Q in the second case, if (B.29)
+holds on the region.
+Proof. The ﬁrst inequality of (B.35) holds because the components of the curl are the dif-
+ferences ∂jul −∂luj. The derivative of (B.13) with respect to φ0 at φ0 = 0 is r (eφ ·∇)u =
+iku+ez×u, whichgivesthesecond. Inthesamewaytherelation∇u(Rφy) = eikφRφ∇u(y) R−φ
+gives that r (eφ·∇)∇u−ik∇u is the commutator of ∇u and of the matrix of the cross product
+with ez, whose norm is at most 2 |∇u|; this gives the third inequality. The fourth is the second
+for curl u, since curl u(Rφy) = eikφRφ curl u(y).
+===== Page 61 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 61
+Let now the region and the point be as in the statement. There I◦ ι is formed with the
+constant c∗ and the three functions with which the numbers f of the region are formed. The
+coeﬃcients of Iι are at least the lower bounds of the region, because ι belongs to its set, and
+I′ 2,ι ≥ 0, because the weights are admissible. Since |k|≥k0, the last inequality of (B.35) shows
+that the term of |∇ curl u|2 in Iι is at least f′ 2 (k0 − 1)2 + r−2 | curl u|2, whatever the sign of f′ 2 is.
+Hence
+I◦ ι ≥ f2 |∇2u|2 + ( f′ 1 + f′ 2 (k0 − 1)2 + r−2) | curl u|2 + f1 |∇u|2 + f0 |u|2 − f01 |∇u||u|.
+By the ﬁrst inequality of (B.35) the second term on the right is at least 2 min
+(
+f′ 1 + f′ 2 (k0 −
+1)2 + r−2, 0 ) |∇u|2, and by the third, since f2 ≥ 0, the ﬁrst is at least f2 (k0 − 2)2 + r−2 |∇u|2. This
+is (B.36). If (B.29) holds, then t |∇u|2 ≥ t (k0 − 1)2 + r−2 |u|2 by the second inequality, so that
+I◦ ι ≥ (f∗ 1 − t) |∇u|2 + f∗ 0 |u|2 − f01 |∇u||u|, a quadratic form with nonnegative coeﬃcients of the
+squares and a nonpositive discriminant. □
+Lemma B.6. Let Z be a region on which |(r,z)| exceeds a radius that depends on the direction,
+with a number Λ0 as in (B.30), and let ι belong to its set of harmonics. Then (B.31) holds.
+Let now Z be a region that reaches inﬁnity, given for ι, for which (B.31) holds. If the weights
+are admissible and the conditions on Z hold, then the negative part of I◦ ι is integrable over Z
+with the weight r, and
+∫
+Z I◦ ι rdrdz≥ 0.
+Proof. We write u = ˆvι, k = κι1 and ρ = |(r,z)| = |y|. The real and the imaginary part of u
+belong to the completion of C∞ c (R3; R3) in the norm ‖∇·‖L2 , because v(θ) ∈X and (B.12)
+is a mean of rotated ﬁelds, and the integrals in (B.31) are those over the set of the points y
+with y3 > 0 and (r,y3) ∈Z, divided by 2π. Let U ∈C∞ c (R3; C). On a ray from the origin, on
+which Z is the interval ρ>a,
+(B.37)∫ ∞
+a
+|U|2 dρ = −a|U(a)|2 − 2 Re
+∫ ∞
+a
+ρ ¯U∂ρUdρ, so that
+∫ ∞
+a
+|U|2 dρ≤ 4
+∫ ∞
+a
+|∂ρU|2ρ2 dρ
+by the Cauchy–Schwarz inequality. An integration over the rays, the density of C∞ c and Fatou’s
+lemma give 1 4 ∫ Z |u|2ρ−2 rdrdz≤ ∫ Z |∂ρu|2 rdrdz. By the proof of Lemma B.5, (|k|−1)+ |u|≤
+r|(eφ·∇)u|, and r≤ρ. Since the radial direction and eφ are orthogonal, |∂ρu|2 +|(eφ·∇)u|2 ≤
+|∇u|2. This gives (B.31) with 1 4 + (|k|− 1)2 + ≥ Λ0 in the place of Λ0.
+For the last assertion, f∞ 01 ≥ 0 and f∞ 0 ≥ 0, and by (B.36), the conditions on Z and Young’s
+inequality,
+I◦ ι ≥ f∞ 1 |∇u|2 − f∞ 0 |u|2 ρ2 − f∞ 01 |∇u||u| ρ ≥ ( f∞ 1 − f∞ 01 2√Λ0 ) |∇u|2 − ( f∞ 0 + √Λ0 f∞ 01 2 )|u|2 ρ2 .
+Both functions on the right are integrable over Z with the weight r, and by (B.31) the integral
+of the right-hand side is at least
+(
+f∞ 1 − f∞ 01 /√Λ0 − f∞ 0 /Λ0 )∫ Z |∇u|2 rdrdz, which is nonnegative
+by (B.30). □
+The matrices are assembled along a tree. We are given a real matrix A0 on the global
+unknowns and a ﬁnite rooted tree with, at each node ξ, a set Uξ of global unknowns, the
+pivots of the node, positive numbers pξ,j, j ∈Uξ, and ﬁnitely many real vectors of global
+unknowns, which are the columns of a matrix Yξ. To the nodes are attached matrices on the
+global unknowns, which enter only through their forms on real vectors: the matrix A0; the
+blocks into which the matrix AQ of each cell is divided by a partition of the unknowns of the
+cell, carried to the global unknowns by XQ, two blocks that are symmetric to each other being
+attached to the same node; twice the matrices CΠ of the rectangles, carried by XΠ; and ﬁnitely
+===== Page 62 =====
+62 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+many matrices which are attached twice with opposite signs. Let Nξ be the sum of the matrices
+attached to the node ξ, and let N = ∑ ξ Nξ, so that
+(B.38) ⟨N x,x⟩ = ⟨A0 x,x⟩ +
+∑
+Q
+⟨AQXQx, XQx⟩ + 2
+∑
+Π
+⟨CΠXΠx, XΠx⟩
+for every real vector x of global unknowns.
+The conditions at the nodes require that there exist matrices Vξ on the global unknowns,
+one for each node, with the following properties. At a node ξ we are given symmetric matrices
+Hξ and Kξ; symmetric matrices H′ ξ and K′ ξ with nonnegative entries, which bound errors; a real
+matrix Y′ ξ; and, for each global unknown j, numbers pj, mj and wj > 0, which depend on the
+node. For a real vector x let |x| be the vector of the absolute values of its entries. For every x,
+(B.39)
+⟨Hξx,x⟩≤⟨Nξx,x⟩ +
+∑
+ξ′
+⟨Vξ′x,x⟩ + ⟨H′ ξ|x|,|x|⟩,
+⟨Vξx,x⟩≤⟨Kξx,x⟩−
+∑
+j/∈Uξ
+mj x2 j + ⟨K′ ξ|x|,|x|⟩,
+where ξ′ runs through the children of ξ; for every unknown i,
+(B.40) wi
+∑
+j
+1
+wj
+(⏐⏐( Hξ − diagUξ(p) − Y′ ξY′T ξ + YξYT ξ − Kξ ) ij ⏐⏐ + (H′ ξ)ij + (K′ ξ)ij ) ≤ mi,
+where diagUξ(p) is the diagonal matrix with the entries pj for j ∈ Uξ and 0 for the other
+unknowns; and pξ,j ≤ pj − mj for j ∈Uξ.
+At a node the conditions may instead be imposed in complex coordinates z = Xξx, each of
+which is the sum of an unknown xj and of i times a real multiple of an unknown xj′, where
+either term may be absent. The matrices Hξ, Kξ, H′ ξ and K′ ξ then act on the coordinates, with
+Hξ and Kξ Hermitian, the numbers p, m and w belong to the coordinates, and some of the
+coordinates are pivots. With a number tξ ≥ 0 and with the vector |z| of the moduli of the
+coordinates, the conditions (B.39) become
+tξ⟨Hξz, z⟩≤⟨Nξx,x⟩ +
+∑
+ξ′
+⟨Vξ′x,x⟩ + tξ⟨H′ ξ|z|,|z|⟩,
+⟨Vξx,x⟩≤tξ
+(
+⟨Kξz, z⟩−
+∑
+l
+ml|zl|2 + ⟨K′ ξ|z|,|z|⟩ ) ,
+where the sum is over the coordinates that are not pivots. In (B.40) the pivot coordinates take
+the place of Uξ, the matrix Y′ ξ and a matrix in the place of Yξ are complex, and the transposes
+and the absolute values become adjoints and moduli. In a pivot coordinate the multiple is ±1,
+and j ⁄= j′ if both terms are present; the set Uξ consists of the unknowns that occur in the
+pivot coordinates, with pξ,j ≤ tξ
+∑
+l(pl − ml), the sum being over the pivot coordinates zl in
+which xj occurs; and the real and the imaginary parts of the vectors √tξ X∗ ξ y, where y runs
+through the columns of the complex matrix, are distinct columns of Yξ. Finally, the matrix
+Vξ of the root is nonnegative, every global unknown, of either set, is a pivot of some node, and
+the number of the columns of all the matrices Yξ is at most the number of the free unknowns.
+Lemma B.7. Suppose that the conditions on the tree hold. Then, for every real vector x of
+global unknowns,
+(B.41) ⟨N x,x⟩≥
+∑
+ξ
+(∑
+j∈Uξ
+pξ,j x2 j −|YT ξ x|2
+)
+.
+===== Page 63 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 63
+In particular ⟨N x,x⟩> 0 for every x⁄= 0 that is orthogonal to the columns of all the matrices
+Yξ.
+Proof. We ﬁx a node ξ and omit the index ξ of its data. Let B be the symmetric matrix whose
+entries stand between the bars in (B.40), so that ⟨Hx,x⟩ = ⟨Bx,x⟩ + ∑ j∈U pj x2 j + |Y′Tx|2 −
+|YTx|2 +⟨Kx,x⟩. Since 2 |xi||xj|≤ wi wj x2 i + wj wi x2 j and the matrices B, H′ and K′ are symmetric,
+(B.40) gives
+−⟨Bx,x⟩ + ⟨(H′ + K′)|x|,|x|⟩≤ ∑
+i,j
+(
+|Bij| + H′ ij + K′ ij ) wi wj x2 i ≤ ∑ i mix2 i.
+With the two lines of (B.39) and the bound for the numbers pξ,j this gives
+(B.42) ⟨Nξx,x⟩ +
+∑
+ξ′
+⟨Vξ′x,x⟩≥⟨Vξx,x⟩ +
+∑
+j∈Uξ
+pξ,j x2 j −|YT ξ x|2.
+At a node with complex coordinates the same computation for the Hermitian forms at z = Xξx,
+multiplied by tξ, gives (B.42) again: for a pivot coordinate, |zl|2 is the sum of the squares of the
+unknowns that occur in it, so that the sum of tξ (pl − ml) |zl|2 over the pivot coordinates is at
+least ∑ j∈Uξ pξ,j x2 j; and tξ|y∗z|2 is the sum of the squares of the products of x with the real and
+the imaginary part of √tξ X∗ ξ y, which are columns of Yξ. We add (B.42) over the nodes. Every
+node other than the root is a child of exactly one node, so that its matrix Vξ occurs once on each
+side, and that of the root, which occurs on the right only, is nonnegative. This gives (B.41). If
+x is orthogonal to all the columns, the right-hand side of (B.41) is ∑ j (∑ ξ pξ,j ) x2 j, where the
+inner sum is over the nodes of which j is a pivot; it is positive for x⁄= 0. □
+The last condition is a bound for A0: for every real vector xg of global unknowns, with its
+entries β and ζ and with the number nb of (B.34),
+(B.43) ⟨A0 xg,xg⟩≤−
+( 3 ω2
+50 · 4π + nb
+)
+|β|2 − |ζ|2
+4π· 1000.
+The number nb is bounded from below: it is at least a sum over the cells of given nonnegative
+numbers and of the integrals over the cell, with given positive weights, of the squares of the
+errors made when ∇bi is replaced on some harmonics by simpler functions.
+Proposition B.8. Suppose that the data satisfy the conditions of this appendix. Then, for
+every α∈K and all v, β and F as in (7.18), we have I−<∞, and (B.21) holds.
+Proof. By Proposition B.4, I− < ∞. If I+ = ∞, the left-hand side of (B.21) is +∞, and
+there is nothing to prove. Let I+ < ∞; then all the integrals below converge absolutely, by
+Lemma B.3. Let xp be as in Proposition B.4, let xf be arbitrary, and let xg = (xp,xf). In a
+cell, I◦ ι ≥ 0 almost everywhere for every harmonic that is not resolved, by Lemma B.5, since
+the regions of the cell and the harmonic cover the cell; hence the sum on the left of (B.33)
+is nonnegative. On the complement of the cells let Lι = L(∇ˆvι, ˆvι). Then Lι ≥ 0 and
+Iι−Lι ≥I◦ ι, because s1, s2 and s3 are nonnegative, c∗≥ √ 7/2, and the functions a′ 1, a1 and a0
+are nonnegative there. By Lemmas B.5 and B.6, and by the last assertion of Proposition B.4
+for the regions {r>a or z >a}, the integral of I◦ ι over each region given for ι is nonnegative,
+and so are its integral over the complement, in which these regions lie and which they cover
+without overlap, and that of Iι −Lι. The sum over ι of the integrals of the functions |Iι| is
+ﬁnite; hence so is that of the functions Lι, and by (B.32) the integral of ∑ ιIι + ¯J over the
+complement is at least the sum over ι of the integrals of Iι−Lι, which is nonnegative. We now
+add the inequalities (B.33) of the cells, the inequality (B.34), the integral over the complement,
+===== Page 64 =====
+64 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+and (B.43). The numbers rQ,0,..., rQ,3 and the terms with nb cancel, and by (B.38) and (B.23)
+we obtain
+(B.44)
+4π⟨N xg,xg⟩≤
+∫ 1
+0
+∫
+R3
+(∑
+ι
+Iι + J
+)
+dydθ− 3 50 ω2|β|2 + ∑
+i
+βi⟨bi, Mv⟩H + 3 50 [F ]2
++ 2 ζ·𝓁(v) − |ζ|2
+1000.
+Since 2 ζ·𝓁(v)−|ζ|2/1000 ≤ 1000 |𝓁(v)|2, the right-hand side of (B.44) is at most the diﬀerence
+of the two sides of (B.21), for every xf. It remains to ﬁnd one xf for which ⟨N xg,xg⟩≥ 0.
+Let Y⊥ be the space of the real vectors of global unknowns that are orthogonal to the
+columns of all the matrices Yξ. For v = 0, β = 0 and F = 0 we have xp = 0, and the
+right-hand side of (B.44) is −|ζ|2/1000; hence ⟨N x,x⟩≤ 0 for every vector x = (0,xf). By
+Lemma B.7, ⟨N x,x⟩> 0 for every x⁄= 0 in Y⊥. Therefore Y⊥ contains no vector (0,xf) other
+than zero. The codimension of Y⊥ is at most the number of the columns, which is at most the
+dimension of the space of the vectors (0,xf), so that the two spaces together span the space
+of all vectors of global unknowns. Returning to v, β and F, we write (xp, 0) as the sum of an
+element of Y⊥ and of a vector (0,−xf). Then (xp,xf) ∈Y⊥, and ⟨N xg,xg⟩≥ 0 for this xf. □
+B.4. The other conditions and the statement. The other estimates that a certiﬁcate
+assumes for every perturbation follow from bounds for ﬁnitely many norms and pairings of the
+given ﬁelds. Their proofs use the Sobolev inequality (3.1) with a constant,
+(B.45) ‖u‖L6 ≤ 2√ 3 ‖∇u‖L2 for u∈X,
+which is [56, (II.3.11)] for scalar functions and follows for ﬁelds from ‖u‖2 L6 = ‖|u|2‖L3 ≤∑
+i‖ui‖2 L6 , and the following consequences of w≥w∗ and of (7.48): for u∈X with ∆u∈L2,
+(B.46)
+√w∗‖∇u‖L2 ≤|u|w, ‖∆u‖L2 ≤|u|w,
+2√w∗‖∇u‖L2 ‖∆u‖L2 ≤|u|2 w, ‖u‖L∞ ≤cw|u|w.
+Lemma B.9. Let W a 0 be the approximate proﬁle for α = 0, which is the ﬁeld W 0 0 of (B.9).
+Let n∞ 0 , n(2) 0 , n∞ 1 , n(3) 1 , n(3) r and s−≥ 0 be numbers such that, for every α∈K,
+(B.47)
+n∞ 0 ≥ sup |W a 0 −W r|, n(2) 0 ≥ sup θ ‖‖|∇(W a 0 −W r)(θ)|op ‖‖ L2 ,
+n∞ 1 ≥ sup |W a α −W a 0 |, n(3) 1 ≥ sup θ ‖‖|∇(W a α −W a 0 )(θ)|op ‖‖ L3 ,
+n(3) r ≥ sup
+θ
+‖‖|∇W r(θ)|op ‖‖ L3 , S(θ,y) ≥−s−I for all (θ,y),
+where the suprema without an index are over R×R3 and the last inequality is between quadratic
+forms, and let cr, c′ 3 and c′′ 3 be numbers such that
+(B.48)
+cw n(2) 0 + n∞ 0√w∗ + 2√ 3 n(3) 1√w∗ + n∞ 1√w∗ ≤cr, s− w∗ + 2√ 3 n(3) r 2√w∗ ≤c′ 3,
+cw n(2) 0 + n∞ 0 2√w∗ + 2√ 3 n(3) 1 2√w∗ + n∞ 1 2√w∗ ≤c′′ 3.
+Then, for every α∈K, the bound (7.19) holds for every v∈DS(α), and the lower bound (7.22)
+holds, for every θ∈ R and every u∈X with ∆u∈L2, with every number c3 ≥c′ 3 + c′′ 3.
+===== Page 65 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 65
+Proof. Let α∈K, and let Z0 = W a 0 −W r and Z1 = W a α −W a 0 , so that W a α −W r = Z0 + Z1.
+Let θ ∈ R and u ∈ X with ∆u ∈ L2; all ﬁelds are taken at the time θ. For a ﬁeld a of class
+C1 we have |(a·∇)u|≤|a||∇u| and |(u·∇)a|≤|∇a|op |u| at every point. Hence, by (B.47),
+by Hölder’s inequality with (B.45), and by the last inequality of (B.46),
+(B.49)
+‖((Z0 + Z1) ·∇)u‖L2 ≤ (n∞ 0 + n∞ 1 ) ‖∇u‖L2 ,
+‖(u·∇)Z0‖L2 ≤ n(2) 0 ‖u‖L∞ ≤cw n(2) 0 |u|w,
+‖(u·∇)Z1‖L2 ≤ n(3) 1 ‖u‖L6 ≤ 2√ 3 n(3) 1 ‖∇u‖L2 .
+By the ﬁrst inequality of (B.46) and the ﬁrst of (B.48), the sum of the three right-hand sides
+is at most cr |u|w. For v∈DS(α) and almost every θ this applies to u = v(θ), and the ﬁeld on
+the left-hand side of (7.19) is ((Z0 + Z1) ·∇)v + (v·∇)Z0 + (v·∇)Z1; squaring and integrating
+over (0, 1), we obtain that it belongs to H and satisﬁes (7.19).
+The lower bound (7.22) is obtained through the reference proﬁle. Let W = W r(θ), which
+is of class C1, divergence-free, and bounded with its gradient (Subsection B.1). By (3.2) and
+Plancherel’s identity the second derivatives of u are square integrable. We ﬁx i and let g = ∇ui;
+then g and W ·g belong to H1(R3), and ∂kgj = ∂jgk. Hence
+−
+∫
+R3
+(W ·∇)ui ∆uidy =
+∫
+R3
+∇(W ·g) ·gdy =
+∫
+R3
+∑
+j,k
+∂kWj gj gkdy + 1 2 ∫ R3 W ·∇|g|2 dy.
+The last integral vanishes, because div W = 0, W is bounded and |g|2 ∈ W 1,1(R3), and the
+integrand of the ﬁrst is g· S(θ) g ≥−s−|g|2. We sum over i and bound the other term of the
+linearization by Hölder’s inequality with (B.45):
+−
+∫
+R3
+(W ·∇)u· ∆udy≥−s−‖∇u‖2 L2 , ⏐⏐⏐ ∫ R3 (u·∇)W · ∆udy ⏐⏐⏐≤ 2√ 3 n(3) r ‖∇u‖L2 ‖∆u‖L2 .
+Since
+∫
+(|∆u|2 + 1 4 |∇u|2) dy ≥ 0, the ﬁrst and the third inequality of (B.46) and the second
+of (B.48) give that the left-hand side of (7.22) with W r in place of W a α is at least −c′ 3 |u|2 w.
+The diﬀerence of the two left-hand sides is −
+∫
+[((Z0 + Z1) ·∇)u + (u·∇)Z0 + (u·∇)Z1] · ∆udy.
+By (B.49) and the Cauchy–Schwarz inequality its absolute value is at most
+(
+n∞ 0 + n∞ 1 + 2√ 3 n(3) 1 ) ‖∇u‖L2 ‖∆u‖L2 + cw n(2) 0 |u|w‖∆u‖L2 ≤c′′ 3 |u|2 w,
+by the second and the third inequality of (B.46) and the third of (B.48). Thus (7.22) holds
+with c3 = c′ 3 + c′′ 3, and hence with every larger number. □
+The bounds (7.32) to (7.34) for the pairings with the adjoint ﬁelds are obtained for each
+j ∈J separately. For (7.32) one norm of ψj, in L3 or in L2, suﬃces.
+Lemma B.10. Let j ∈J and nψ ≥ 0. Suppose that nψ ≥ supθ‖ψj(θ)‖L3 and 2√ 3 w∗ nψ ≤ ˜aj,
+or that nψ ≥ supθ‖ψj(θ)‖L2 and cw√w∗ nψ ≤ ˜aj. Then (7.32) holds for every α ∈K and every
+v∈DS(α).
+Proof. For almost every θ the integral of |(v·∇)v·ψj| over R3 is at most ‖v(θ)‖L6 ‖∇v(θ)‖L2 nψ
+in the ﬁrst case and ‖v(θ)‖L∞‖∇v(θ)‖L2 nψ in the second. By (B.45) and (B.46) this is at most
+2√
+3 w∗
+nψ|v(θ)|2 w or cw√w∗ nψ|v(θ)|2 w respectively, hence at most ˜aj |v(θ)|2 w, and an integration over
+(0, 1) gives (7.32). □
+For the number aj several ﬁelds are measured by their pairings with the perturbations. Here
+and in the rest of this subsection
+∫∫
+denotes the integral over (0, 1) × R3 with respect to dydθ.
+We say that a measurable ﬁeld R on R × R3 of period 1 in θ has the dual bound n if R = R′ + R′′
+===== Page 66 =====
+66 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+and there are numbers n′, n′′≥ 0 with n′ + n′′≤ n such that 2 ‖|y| R′‖H≤ n′ and R′′ is of the
+following kind: each of the components R′′ 1 + i R′′ 2, R′′ 1 −i R′′ 2 and R′′ 3 is a ﬁnite sum of terms
+e2πik′θg(y), where k′ is an integer and g is a measurable function with an azimuthal wave
+number k, that is, g(Rφ0 y) = eikφ0 g(y) for every angle φ0, with distinct pairs (k′,k) in each
+component, and the sum of the numbers (|k| + 1 2 )−2 ∫ R3 |y|2|g|2 dy over all the terms, those of
+the ﬁrst two components counted with the factor 1 2 , is at most n′′2.
+Lemma B.11. Let R have the dual bound n, and let v∈L2 loc(R; X) have period 1 in θ. Then
+v· R is integrable on (0, 1) × R3, and ⏐⏐∫∫ v· R ⏐⏐≤ n ‖∇v‖H.
+Proof. For U ∈C∞ c (R3; C) the inequality (B.37) with a = 0, integrated over the rays from the
+origin, gives 1 4 ∫ R3 |U|2 |y|−2 dy≤ ∫ R3 |∂ρU|2 dy, where ∂ρ is the derivative along the rays. This
+contains Hardy’s inequality
+∫
+R3 |U|2 |y|−2 dy≤ 4 ∫ R3 |∇U|2 dy [70, (1.14)], and by density both
+hold for every U ∈L6(R3; C) with ∇U ∈L2. Let R = R′ + R′′ as in the deﬁnition. The ﬁelds
+|y| R′ and |y| R′′ belong to H, so that v· R is integrable and | ∫∫ v· R′|≤‖|y|−1v‖H‖|y| R′‖H≤
+n′‖∇v‖H. For the pairing with R′′ we use that a function U ∈ L6(R3; C) with ∇U ∈ L2 and
+with an azimuthal wave number k satisﬁes
+(B.50)
+(
+|k| + 1 2 )2 ∫ R3 |U|2 |y|2 dy≤ ∫ R3 |∇U|2 dy.
+For k = 0 this is Hardy’s inequality. Let k ⁄= 0, and let ﬁrst U be smooth with compact
+support. The relation U(Rφ0 y) = eikφ0 U(y) shows that U vanishes on the y3 axis, and its
+derivative in φ0 is r eφ ·∇U = ikU. In the variables ρ = |y|, η = y3/|y| and φ we have
+r2 = ρ2(1 −η2), dy = ρ2 dρdηdφ and |∇U|2 = |∂ρU|2 + ρ−2(1 −η2) |∂ηU|2 + k2 r−2 |U|2. On
+each half circle on which ρ and φ are constant, an integration by parts, in which U vanishes
+at both ends, gives
+∫ 1
+−1
+(
+(1−η2) |∂ηU|2 + k2 |U|2 1 −η2 ) dη− ( k2 +|k| )∫ 1 −1 |U|2 dη = ∫ 1 −1 (1−η2) ⏐⏐⏐∂ηU + |k|η 1 −η2 U ⏐⏐⏐ 2 dη≥ 0.
+Integrated over ρ and φ, this is
+∫
+R3 (|∇U|2 −|∂ρU|2) dy≥ (k2 + |k|) ∫ R3 |U|2 |y|−2 dy, and with
+the inequality for ∂ρU it gives (B.50), since 1 4 + k2 + |k| = (|k| + 1 2 )2. A function U as in the
+statement is the limit, in the norm ‖∇·‖L2 , of smooth functions Un with compact support, and
+hence of their means 1 2π ∫ 2π 0 e−ikφ′ Un(Rφ′y) dφ′, which have the wave number k; by Hardy’s
+inequality, (B.50) passes to the limit. Let now u be one of the functions v1 + iv2, v1 −iv2 and
+v3, let R′′ u be the corresponding component of R′′, and for integers k′ and k let
+uk′,k(y) = 1 2π ∫ 1 0 ∫ 2π 0 e−2πik′θ−ikφ′ u(θ,Rφ′y) dφ′dθ,
+which has the wave number k. The maps u ↦→ e2πik′θuk′,k are orthogonal projections, with
+orthogonal ranges for distinct pairs (k′,k), for the inner product ∫∫ ∇u·∇˜u, which the transla-
+tions in θ and the rotations about the y3 axis preserve; hence ∑ (k′,k) ‖∇uk′,k‖2 L2(R3) ≤ ∫∫ |∇u|2.
+The pairing of u with a term e2πik′θg of R′′ u is ∫ R3 uk′,k ¯gdy, by a rotation of the variable y,
+and by (B.50) it is at most (|k| + 1 2 )−1 ‖∇uk′,k‖L2(R3) ‖|y|g‖L2(R3) in absolute value. Since
+the pairs (k′,k) of the terms are distinct, the Cauchy–Schwarz inequality gives | ∫∫ u R′′u|2 ≤
+(n′′ u)2 ∫∫ |∇u|2, where (n′′ u)2 is the sum of the numbers (|k| + 1 2 )−2 ∫ |y|2|g|2 dy over the terms of
+R′′ u. Finally v· R′′ is the sum of the three functions u R′′u, and |∇v|2 that of the three functions
+|∇u|2, in both cases with the factor 1 2 for the ﬁrst two, and the Cauchy–Schwarz inequality
+gives |
+∫∫
+v· R′′|≤ n′′‖∇v‖H. □
+===== Page 67 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 67
+We ﬁx j ∈J; the numbers and the ﬁelds Gj, Uj, Fj and qj introduced in this paragraph
+depend on it. Since h≥ 3 in every term of ψj, the ﬁelds ψj and ∂θψj are bounded by a constant
+multiple of (1 + |y|)−3, and ∇ψj and ∇2ψj by constant multiples of (1 + |y|)−4 and (1 + |y|)−5
+(Subsection B.1). The constraints are ﬁrst replaced by divergence-free ﬁelds: besides the ﬁelds
+Φl of Subsection B.1 we are given compactly supported ﬁelds ˜Φ1,..., ˜Φn of the form (B.6),
+each with a length, a radial phase and an integer in place of κ of its own, and numbers with
+‖∑ lYjl (Φl − ˜Φl)‖H≤ nΦ and (∑ lY 2 jl)1/2 ≤ nY. We are given two vector ﬁelds Gj and Uj, a
+ﬁeld Fj of matrices and a scalar qj, all of a form similar to (B.6) with piecewise polynomials of
+the Hermite type, which we do not write out. It gives that Gj and Uj are of class C1, that at
+each time the Laplacians ∆Gj and ∆Uj, the divergence div FT j of the transpose of Fj and the
+gradient ∇qj, in the sense of distributions on R3, are functions, and that, for a constant C,
+(B.51)
+|Gj| + |∇Uj| + |Fj| + |qj|≤C (1 + |y|)−2, |∇Gj|≤C (1 + |y|)−3,
+|∆Gj| + |∆Uj| + | div FT j | + |∇qj|≤C|y|−1(1 + |y|)−2.
+Here the divergence of a ﬁeld of matrices is that of Subsection 3.2. With the ﬁeld W 0 α of (B.9)
+and the components ψj,k of ψj, let
+(B.52)
+Rj,α = − 1 S(0) ∂θψj −ψj − 1 2 (y·∇)ψj − ∆ψj − (W 0 α ·∇)ψj + 3∑ k=1 ψj,k∇W 0 α,k
++
+n∑
+l=1
+Yjl ∆˜Φl + ∇qj + ∆Gj + w∗ ∆Uj − div FT j
+for α∈K. Its ﬁrst line is the formal adjoint, applied to ψj, of the operator v↦→TS(0)v + (W 0 α·
+∇)v +(v·∇)W 0 α. Thus Rj,α measures by how much ψj fails to solve the adjoint equation about
+W 0 α with the period S(0) and the right-hand side −∑ lYjl ∆˜Φl, up to a gradient and up to the
+ﬁelds Gj, Uj and Fj, which are paired with ∆v and ∇v. Let Rj,α have the dual bound nR for
+every α ∈K, let nG ≥‖Gj‖H, nU ≥‖∇Uj‖H and nF ≥‖Fj‖H, let ¯ϱi be numbers that bound
+|αi| on K and ϖi > 0 given numbers, and let nv ≥‖(∑ iϖi|Wi α|2)1/2ψj‖H for every α∈K and
+nd ≥ (∑ iϖin2 i )1/2, where the ﬁeld ∑ kψj,k∇Wi α,k has the dual bound ni for every α∈K, and
+let ∂θψj have the dual bound nθ.
+Lemma B.12. Let j ∈J, and let the ﬁelds and the numbers above be given. Then, for every
+α∈K, every v ∈DS(α) and every F ∈H with F ≃TS(α)v + Cαv, the bound (7.33) holds with
+every number aj such that
+(B.53)
+(
+n2 G + (w∗nU + nF + nR)2 w∗ )1/2 + 1√w∗ [(∑ i ¯ϱ2 i ϖi )1/2 (nv + nd) + (∑ i |ςi| ¯ϱi ) nθ ]
++ nΦ + nY cΞ√w∗ ≤aj.
+Proof. Let α∈K and S = S(α), let v and F be as in the statement, and write ψ for ψj and R
+for Rj,α. The ﬁeld ψ is divergence-free and belongs to H. The ﬁelds TSv and Cαv belong to H
+(Lemmas 7.4 and 7.7), and for ﬁelds of H the relation ≃ is the equality of the Leray projections
+(Subsection 7.1). Hence ⟨F,ψ⟩H = ⟨TSv,ψ⟩H + ⟨Cαv,ψ⟩H, and we move the operators to ψ.
+First,
+(B.54) ⟨TSv,ψ⟩H =
+∫∫ [
+v·
+(
+− 1 S ∂θψ−ψ− 1 2 (y·∇)ψ ) + ∇v·∇ψ ] ,
+===== Page 68 =====
+68 LEVENT ALPÖGE AND TRISTAN BUCKMASTER
+in which −ψ− 1 2 (y·∇)ψ is the transpose of 1 2 + 1 2 y·∇. This is the deﬁnition of TSv in the
+sense of distributions, applied to ψ times a cut-oﬀ in y, which is then removed: by the decay
+of ψ and (B.45), the functions |v| (|ψ| + |∂θψ| + |y||∇ψ|) and |∇v| (|ψ| + |∇ψ|) are integrable
+on (0, 1) × R3. Secondly, for almost every θ and every ﬁeld A ∈ L2(R3) of matrices with
+div AT ∈L6/5(R3),
+(B.55)
+∫
+R3
+v(θ) · div AT dy = −
+∫
+R3
+∇v(θ) ·Ady,
+by the density of C∞ c (R3; R3) in X for the norm ‖∇u‖L2 (Subsection 3.1) and by (3.1). By the
+decay of ψ and (B.51), (B.55) applies to ∇ψ, ∇˜Φl, ∇Gj, ∇Uj and Fj; to qj times the identity
+matrix, for which its right-hand side vanishes; and to the matrix with the entries W 0 α,iψk,
+for which it reads
+∫
+v · (W 0 α ·∇)ψdy = − ∫ (W 0 α ·∇)v ·ψdy. Moreover ∫ ∇v(θ) ·∇Gdy =
+−
+∫
+∆v(θ) ·Gdy for every G∈H1(R3; R3); we use this for Gj and for Φl − ˜Φl.
+We write Cαv with W a α = W 0 α + ∑ iαiWi α, and we use that (v·∇)W ·ψ = v·∑ kψk∇Wk
+for a ﬁeld W of class C1 and that 1 S = 1 S(0) + ς ·α. With (B.54) and (B.55) this expresses
+⟨F,ψ⟩H as the pairing of v with the ﬁrst line of (B.52) plus the second line of (B.56) below.
+Substituting for the ﬁrst line of (B.52), applying (B.55) to the other matrices, and subtracting
+(Y (α) 𝓁(v))j = ∑ lYjl⟨∇v, Ξl⟩H, we obtain
+(B.56)
+⟨F,ψ⟩H−
+(
+Y (α) 𝓁(v)
+)
+j =
+∫∫
+v· R −⟨∆v, Gj⟩H + ⟨∇v,w∗∇Uj − Fj⟩H
++
+∑
+i
+αi
+[
+⟨(Wi α ·∇)v,ψ⟩H +
+∫∫
+v·
+∑
+k
+ψk∇Wi α,k
+]
+− (ς·α)
+∫∫
+v·∂θψ
++
+⟨
+∆v,
+∑
+l
+Yjl (Φl − ˜Φl)
+⟩
+H
+−
+⟨
+∇v,
+∑
+l
+Yjl (Ξl −∇Φl)
+⟩
+H
+.
+The three lines on the right are bounded by the three terms of (B.53), each multiplied by ‖v‖w.
+By Lemma B.11, the ﬁrst line is at most nG ‖∆v‖H + (w∗nU + nF + nR) ‖∇v‖H in absolute
+value, which is at most the ﬁrst term of (B.53) times (‖∆v‖2 H + w∗‖∇v‖2 H)1/2 ≤‖v‖w. In the
+second line, |∑ iαiWi α|≤ (∑ i ¯ϱ2 i/ϖi)1/2 (∑ iϖi|Wi α|2)1/2, so that the sum of the ﬁrst pairings
+is at most (∑ i ¯ϱ2 i/ϖi)1/2 nv ‖∇v‖H; by Lemma B.11 the sum of the second ones is at most∑
+i ¯ϱi ni‖∇v‖H≤ (∑ i ¯ϱ2 i/ϖi)1/2 nd ‖∇v‖H, and the last term is at most (∑ i|ςi| ¯ϱi) nθ‖∇v‖H.
+The third line is at most nΦ ‖∆v‖H + nY cΞ ‖∇v‖H, by the bound for the ﬁelds Ξi −∇Φi of
+Subsection B.1. Since ‖∆v‖H≤‖v‖w and √w∗‖∇v‖H≤‖v‖w, this gives (7.33). □
+The number oj is obtained from an expansion in the ball Brχ = {|y|< rχ}. For 0 ≤i≤n
+let Wi 0 be the ﬁeld Wi α of (B.9) for α = 0, and let the function qi of Subsection B.1 be taken
+with the radial phase f. With the second derivatives of Subsection B.1, let
+(B.57)
+F (0) = 1 S(0) ∂θW 0 0 + 1 2 W 0 0 + 1 2 (y·∇)W 0 0 − ∆W 0 0 + (W 0 0 ·∇)W 0 0
++ ∑ lβ0 l bl + ∇ ( q0 − 1 2 |W 0 0 |2) ,
+F (i) = 1 S(0) ∂θWi 0 + ςi∂θW 0 0 + 1 2 Wi 0 + 1 2 (y·∇)Wi 0 − ∆Wi 0 + (W 0 0 ·∇)Wi 0 + (Wi 0 ·∇)W 0 0
++ ∑ lβi l bl + ∇ ( qi −W 0 0 ·Wi 0 ) ,
+F (ii) = ςi∂θWi 0 + (Wi 0 ·∇)Wi 0 − 1 2 ∇|Wi 0|2,
+F (ii′) = ςi∂θWi′ 0 + ςi′∂θWi 0 + (Wi 0 ·∇)Wi′ 0 + (Wi′ 0 ·∇)Wi 0 −∇ ( Wi 0 ·Wi′ 0 )
+===== Page 69 =====
+BLOW-UP FOR THE NAVIER–STOKES EQUATIONS 69
+for 1 ≤i<i′≤n, where βi l are the components of the vector βi, and let ⟨F,G⟩χ be the integral
+of F ·G over (0, 1) ×Brχ.
+Lemma B.13. Let j ∈J. Let C0 j, C1 ji, C2 jii′ and ˜C0 j, ˜C1 ji, ˜C2 jii′ be numbers such that, for
+1 ≤i≤i′≤n,
+(B.58)
+⏐⏐C0 j −Vj ·β0 + ⟨F (0),ψj⟩χ ⏐⏐≤ ˜C0 j, ⏐⏐C1 ji −Vj ·βi + ⟨F (i),ψj⟩χ ⏐⏐≤ ˜C1 ji, ⏐⏐C2 jii′ + ⟨F (ii′),ψj⟩χ ⏐⏐≤ ˜C2 jii′,
+let nout F ≥‖F a α1|y|>rχ‖H for every α∈K and nout j ≥‖ψj1|y|>rχ‖H, and let
+(B.59)
+oj = |C0 j| + ˜C0 j + ( |C1 jj −dj| + ˜C1 jj ) ˆϱj + ∑
+i⁄=j
+(
+|C1 ji| + ˜C1 ji ) ˆϱi
++
+∑
+i≤i′
+(
+|C2 jii′| + ˜C2 jii′ ) ˆϱi ˆϱi′ + nout F nout j ,
+with ˆϱi = ϱi for i∈J and ˆϱi = ϱ∗/|di| otherwise. Then (7.34) holds for every α∈K.
+Proof. Let α∈K. Since f∗ vanishes for |y|≤rχ, the radial phase fα(|y|2) coincides in Brχ with
+f(|y|2), with all its derivatives. The ﬁelds Wi α and the functions qi depend on the phase only
+through the factors Eι,l and the operators Vl of (B.5); hence in R ×Brχ they coincide, with
+their derivatives, with Wi 0 and with the functions qi for the phase f. In the formula for F a α of
+Subsection B.1 we substitute W a α = W 0 0 + ∑ iαiWi 0, qα = q0 + ∑ iαiqi, 1/S(α) = 1/S(0) + ς·α
+and βa(α) = β0 + ∑ iαiβi, and we collect the powers of α: almost everywhere in R ×Brχ,
+F a α = F (0) + ∑
+i
+αiF (i) + ∑
+i≤i′
+αiαi′F (ii′).
+The ﬁelds (B.57) are bounded on (0, 1) ×Brχ (Subsection B.1), and
+Vj ·βa(α) −⟨F a α,ψj⟩H−dj αj = [ Vj ·β0 −⟨F (0),ψj⟩χ ] + ∑
+i
+αi
+[
+Vj ·βi −⟨F (i),ψj⟩χ ] −dj αj
+−
+∑
+i≤i′
+αiαi′⟨F (ii′),ψj⟩χ − ⟨ F a α1|y|>rχ,ψj1|y|>rχ ⟩ H.
+By (B.58) the ﬁrst bracket is at most |C0 j| + ˜C0 j in absolute value, the coeﬃcient of αi is at
+most |C1 ji| + ˜C1 ji for i⁄= j and, with the term −dj αj, at most |C1 jj −dj| + ˜C1 jj for i = j, and the
+coeﬃcient of αiαi′ is at most |C2 jii′|+ ˜C2 jii′. The last term is at most nout F nout j . Finally |αi|≤ ˆϱi,
+by (7.29): for i /∈J because d2 iα2 i ≤ ϱ2 ∗. Hence the left-hand side is at most the number oj
+of (B.59) in absolute value. Since ¯𝓁≡ 0, this is (7.34). □
+The other conditions of a certiﬁcate are required as they stand: the bounds (7.23) for the
+ﬁeld F a α of Subsection B.1, which are bounds for the integral over a period and over R3 of
+an explicit function and for N pairings of it; the bound (7.9); the bounds 0 < S(α) ≤ Smax;
+the invertibility of V; the conditions that Subsections 7.2 and 7.3 impose on the signs of the
+numbers of a certiﬁcate, among them ω > 0, M > 0 and dj ⁄= 0; and the inequalities (7.21),
+(7.24) with ¯𝓁 = 0, (7.25) to (7.28), (7.35), (7.36) and (7.37).
+Proposition B.14. Let data of the form of Subsection B.1 be given, with the weights, bounds,
+matrices and numbers of Subsections B.2 to B.4, and suppose that they satisfy the conditions
+of this appendix. Then the set Γ, the set K of (7.29), the periods S(α), the ﬁelds W a α, W r, bi,
+F a α, Ξi, ek and ψj, the maps βa and ¯𝓁 ≡ 0, the weight w ≡ w∗, the matrices V and Y, and
+the numbers of the conditions are a certiﬁcate in the sense of Section 7.

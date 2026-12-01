@@ -1,0 +1,1264 @@
+===== Page 49 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 49
+Proof of Lemma 2.3. Letubeasinthe?rstassertion, letu0 = u(0) and 0 <b<T, andlet ?ube
+an H1 mild solution on an interval [0,b?], 0 <b??b, with datum u0. By [84, Theorem 5.4(i)]
+it is a continuous map from [0,b?] to H1(R3), and since its values are divergence-free and
+H1(R3) ? L6(R3), it is a continuous map from [0,b?] to X. Since div ?u = 0, the integrand
+of [84, (11)] is K(t?t?)(?u(t?), ?u(t?)), so that the integral converges in X as well, to the same
+?eld, and is continuous in t with values in X, by Lemma 3.3. Both sides of the equation are
+therefore continuous in t with values in X, so that it holds at every time. Thus ?u is a mild
+solution on [0,b?], and ?u = u on [0,b?], by Lemma 3.5. Moreover, u0 is a Schwartz ?eld. Hence
+?u and ?p are smooth on [0,b?]�R3, and all their derivatives in t and x are bounded on [0,b?] with
+values in L2(R3) [84, Theorem 5.4(iv)]. The formula [84, (10)] is the integral form of (1.1), so
+that (?u, ?p) is a smooth solution of (1.1) on [0,b?]� R3 with datum u0. By these bounds we may
+multiply (1.1)by ?uandintegratebypartsover R3, whichgives d dt ??u(t)?2 L2 = ?2 ???u(t)?2 L2 ? 0.
+Hence ??u(t)?L2 ??u0?L2 and, since ?u = u on [0,b?],
+??u(t)?H 1 ??u0?L2 + max [0,b] ?u? ?H 1 (0 ?t?b?).
+By [84, Corollary 5.8], either there is an H1 mild solution on [0,b] with datum u0, or there
+are T? ? (0,b] and a map ?u from [0,T?) to H1(R3) with ??u(t)?H 1 ?? as t ? T?, whose
+restriction to [0,b?] is an H1 mild solution with datum u0 for every b? < T?. The second case
+does not occur, because the bound above holds on [0,b?] for every b? < T?. Hence there is an
+H1 mild solution on [0,b] with datum u0. As we have shown, it is the restriction of u to [0,b],
+it is a smooth solution of (1.1) on [0,b] � R3, and its norm in L2 does not exceed that of u0.
+Since b<T is arbitrary, this proves the ?rst assertion.
+Now let u be as in the second assertion, with the smooth datum u0, and let 0 < b < T.
+The argument is the same, with the periodic H1 mild solutions, whose velocity and pressure
+are periodic, with KT in place of K, and with [84, Theorem 5.1(i) and (iv) and Corollary 5.2]
+in place of [84, Theorem 5.4(i) and (iv) and Corollary 5.8]. The datum has mean zero, as the
+theory on the torus requires [84, Theorem 5.1]. A periodic H1 mild solution with this datum
+is a continuous map into H1(T3) [84, Theorem 5.1(i)] whose values are divergence-free and
+have mean zero [84, (39)], and hence a continuous map into ?H1 div(T3), and Lemmas 3.3 and 3.5
+apply in this space by Lemma 3.7. The second case of [84, Corollary 5.2] does not occur: in
+that case ?u = u on [0,T?), and ?u(t)?H 1(T3) ? max[0,b] ?u? ?H 1(T3) for 0 ? t < T?, by (3.16).
+Hence the restriction of u to [0,b] is a smooth solution of (1.1) on [0,b] � T3, and since b<T
+is arbitrary, this proves the second assertion. ?
+Appendix B. Certificates in the formalization
+In this appendix we describe the form that the formalization (Subsection 1.5) prescribes for
+the data of a certi?cate, and we derive, from conditions on ?nitely many functions and numbers
+attached to data of this form, the estimates (7.18), (7.19) and (7.22) and the bounds (7.32)
+to (7.34). The result is Proposition B.14: data of this form that satisfy these conditions
+are a certi?cate in the sense of Section 7. We prove it here except for two statements, whose
+proofs are in the formalization and which we only describe: Proposition B.1, the inequality for a
+multiplier with which the a priori estimate (7.18) begins (Subsection B.2), and Proposition B.4,
+the inequalities for the cells of a mesh of the meridian plane, from which the rest of this estimate
+is assembled along a tree of matrices (Subsection B.3). In the formalization the two are stated
+for larger classes of perturbations and of right-hand sides. By the conditions of this appendix
+we mean those of Subsections B.1 to B.4 together with the further ones that are named after
+===== Page 50 =====
+50 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+Proposition B.14; together they are the hypothesis of the formal statement. The radial phase
+of Subsection B.1 and the weights of Subsection B.2 are explained in Appendix C.
+B.1. Theformofthedataofacerti?cate. Intheformalizationthe?eldsofacerti?cateare
+of two kinds. The approximate pro?les, the reference pro?le, the forcing ?elds and the adjoint
+?elds are ?nite sums of harmonics in ? and in the angle about the y3 axis, with coe?cients
+formed from piecewise polynomials and from a real function of the radius, the radial phase. The
+?elds ?i of the constraints and the ?elds ek are given by polynomials in cylindrical coordinates
+on ?nitely many cells of the meridian plane. The weight of (7.14) is constant: w?w? = 39 50 .
+We begin with the symmetries. We write y = (y1,y2,y3), we let r = (y2 1 + y2 2)1/2 and z = y3,
+welet?betheanglewithy1+iy2 = rei?, andwelet er = (cos ?, sin ?, 0), e? = (? sin ?, cos ?, 0)
+and ez = (0, 0, 1). For an angle ?0 we write R?0 for the rotation by ?0 about the y3 axis, and
+we write R? for the rotation by ? about the y1 axis, R?y = (y1,?y2,?y3). Let ? ? 3 be an
+integer. The set ? contains the two pairs
+(B.1)
+(
+R?/? , 1 2 ) and (R?, 0),
+and each of its elements is of the form (R?0 ,?0) or (R?0 R?,?0), where the angle ?0 ? 0 is an
+integer multiple of ?/? and ?0 ? ? ?0 2? ? Z. Hence m = 2 in (7.6). The harmonics are indexed
+by ? = (?1,?2) ? Z2:
+(B.2) E?(?,?) = exp
+(
+i [ 2?(2?2 ??1) ? + ? ?1 ? ]
+)
+.
+These are the functions ei(2?j?+j??) with integers j and j? such that ? divides j? and j?j?/? is
+even, thatis, thosewhichdonotchangewhen? increasesby 1 2 and?by?/?. Thusa?eldwhose
+components in the frame (er, e?, ez) are combinations of the functions E? with coe?cients that
+depend only on (r,z) satis?es (7.5) for the ?rst pair of (B.1). We let ?? = (??1,?2 ??1), so that
+E??(?,?) = E?(?,??).
+The ?elds of the ?rst kind are written in the variables
+(B.3) ? = |y| |y| + L ? [0, 1), ? = y3 |y|? [?1, 1]
+and ?, where L > 0 is a length, and with the unit vector y/|y| and the vectors
+(B.4) p =
+(?y1
+|y| ,?y2 |y| ,?(1 ??2) ) , a = ( ?y2 |y|, y1 |y|, 0 ) ,
+which are the unit vectors of the spherical coordinates in the directions of the polar angle and
+of ?, multiplied by (1??2)1/2. The variable ? compacti?es the radius, and |y|?|y| = ?(1??) ??.
+Let f be a real function of class C3 on a neighborhood of [0,?) such that ?f?(?), ?2f??(?) and
+?3f???(?) are bounded for ?? 0, for instance a multiple of log(1+?); we call it the radial phase.
+For ?? Z2, an integer l and a function u of (?,?) let
+(B.5) E?,l(?,y) = E?(?,?) eilf(|y|2), Vl u = ?(1 ??) ??u + 2 il|y|2f?(|y|2) u,
+so that |y|?|y|
+(
+eilf(|y|2)u ) = eilf(|y|2) Vl u. A ?eld of the ?rst kind is a ?eld of the form
+(B.6) Re
+?
+(?,l)?A
+E?,l(?,y)
+[
+u0
+y
+|y| + u1 p + u2 a
+]
+,
+where A is a ?nite subset of Z2 � Z and u0, u1, u2 are functions of (?,?) which depend on (?,l)
+and are formed as follows from two piecewise polynomials, in such a way that every term of
+===== Page 51 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 51
+the sum is divergence-free. If ?1 ?= 0, then, with integers h0 ? 2 and h ? 1 and piecewise
+polynomials A and B,
+(B.7)
+u0 = ?h0 (1 ??)h(1 ??2)2 A, u1 = ?h0 (1 ??)h(1 ??2)2 B,
+u2 = i ? ?1 [ (Vl + 2) u0 ??? ( (1 ??2) u1 )] .
+If ?1 = 0, then, with an integer h ? 1, a number ? ? C, piecewise polynomials S and T, and
+with ? = ? g(?) ? + S,
+(B.8) u0 = ??(1??)h?? ( (1??2) ? ) , u1 = ?(Vl +2) ( ?(1??)h ? ) , u2 = ?(1??)h T,
+so that ? plays the part of a stream function and T that of a swirl. Here g is a real function
+on [0, 1] with g(0) = 1 which is a polynomial on an interval [0,?g] and constant on [?g, 1], of
+class C2. In both cases the divergence of the term (?,l) of (B.6) is |y|?1E?,l times (Vl + 2) u0 ?
+??((1 ??2) u1) + i ? ?1 u2, which vanishes identically. We call the set A, the function g and,
+for each (?,l) ?A, the exponents, the number ? and the piecewise polynomials the data of the
+?eld (B.6); with the length L and the radial phase f they determine it.
+The piecewise polynomials are polynomials in (?,?) with complex coe?cients on the rectan-
+gles of a product of a partition of [0, 1] and a partition of [?1, 1]; each has its own partitions.
+Across the lines of the partitions they are joined to a prescribed order: the derivatives in ? up
+to the order 2 and in ? up to the order 1 are continuous for A, up to the orders 1 and 2 for B, 2
+and 2 for S, and 1 and 1 for T, so that every component in (B.7) and (B.8) is continuously dif-
+ferentiable, and S and T vanish at ? = 0. The ?eld (B.6) is then of class C1 on R � R3 and has
+period 1 in ?; its second derivatives are bounded functions, which are the classical derivatives
+away from the spheres and the cones about the y3 axis that correspond to the points of the
+partitions and away from the sphere ? = ?g. The set A contains (??,?l) with (?,l), with the
+complex conjugate data, so that the terms of (B.6) come in conjugate pairs; and it contains
+(??,l) with (?,l), with A(?,??) and ?B(?,??) in place of A(?,?) and B(?,?), while S and T
+are odd in ?. With these relations the ?eld is invariant under the second pair of (B.1), and it
+is invariant under the ?rst because its harmonics are those of (B.2). It is therefore ?-invariant,
+since every element of ? is composed of powers of these two pairs and of a translation of ? by
+an integer.
+The behaviour at the axis, at the origin and at in?nity is prescribed by explicit factors. For
+?1 ?= 0 the factor (1 ??2)2 = (r/|y|)4 makes each component vanish on the axis, and ?h0 with
+h0 ? 2 makes it vanish to second order at the origin. For ?1 = 0 the vectors p and a of (B.4)
+vanish on the axis, and at the origin only the term with ? contributes to the gradient, by the
+linear ?eld ?(?/L) E?,l(?, 0) (y1,y2,?2y3). The factor (1??)h = (L/(|y|+ L))h gives the decay:
+with the conditions on f, if h ? h? in every term, then the ?eld (B.6) and its derivative in
+? are bounded by a constant multiple of (1 + |y|)?h?, and its ?rst and second derivatives in
+y by constant multiples of (1 + |y|)?h??1 and (1 + |y|)?h??2. For h? = 1 these contain the
+bounds (7.8).
+The approximate pro?le depends on the parameter linearly through the coe?cients and, in
+addition, through the radial phase. Let k ? Rn, and let ? be a piecewise polynomial function
+on [0, 1] of class C2 such that ? = 0 on [0,??], for a point ?? ? (0, 1) of its partition, and ? = 1
+near 1. Then
+(B.9) W a ? = W 0 ? +
+n?
+i=1
+?iWi ?, f? = f + (k �?) f?, f?(|y|2) =
+? |y|
+0
+?
+( ?
+? + L
+)d?
+? ,
+===== Page 52 =====
+52 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+where W 0 ?,...,Wn ? are ?elds of the form (B.6) with one length L, with the radial phase f? in
+place of f, and with data that do not depend on ?; each of them has its own set A, partitions
+and function g. The function f? vanishes for |y|?r? = L??/(1 ???) and di?ers from log |y|
+by a constant for large |y|. Thus W a ? is an a?ne function of ?, with ?xed ?elds, in the
+ball |y|? r?. Outside this ball the parameter also enters through the radial phase: it adds
+l (k �?) f?(|y|2) to the phase of the term (?,l) and il (k �?) ?(?) to the operator Vl of (B.5).
+The ?eld W a ?(?,y) is of class C1 in (?,?,y), and the bounds (7.8) hold with one constant for
+all ? ?K. The period and the coe?cients of the force are given by 1/S(?) = 1/S(0) + ? �?
+and ?a(?) = ?0 + ? i?i?i, with ? ? Rn and ?0,...,?n ? Rn. The residual F a ? is the left-
+hand side of (7.10), computed pointwise with the second derivatives above, plus the gradient
+of q? ? 1 2 |W a ?|2, where q? = q0 + ? i?iqi. Each qi is the real part of a ?nite sum of terms
+E?,l?h0 (1??)h(1??2)h? P, with the functions E?,l of (B.5) for the phase f? and with continuous
+piecewise polynomials P. The exponents are integers h0 ? 0 and h? 2, and h?? 1 if ?1 ?= 0,
+h? = 0 if ?1 = 0. If h0 = 0, then at ? = 0 the function P vanishes if ?1 ?= 0 and is constant if
+?1 = 0. The terms come with those of (??,?l), with the complex conjugate data, and of (??,l),
+with P(?,??) in place of P(?,?). With these exponents the functions qi are continuous and
+Lipschitz on bounded sets, so that their gradients are bounded on bounded sets and vanish
+modulo gradients; hence F a ? is locally bounded and satis?es (7.10).
+The reference pro?le does not depend on ?: W r ? = W r for every ? ?K, where W r is one
+?eld of the form (B.6), with a length, a radial phase and data of its own and with the integer ?
+of (B.1). Its piecewise polynomials are given in a basis of Hermite type: in each variable and
+on each interval of the partition, by their derivatives up to an order D? 1 at the two ends and
+by ?nitely many further coe?cients, where the integer D exceeds by at least one the order to
+which they are joined. The forcing ?elds are also of the ?rst kind: bi is a ?eld of the form (B.6),
+with a length Li and a radial phase of its own, with ? = 0 and with piecewise polynomials that
+vanish for ???i, for a point ?i < 1 of their partitions. Thus bi is of class C1, divergence-free
+and ?-invariant, and it vanishes for |y|? Li?i/(1 ??i). The adjoint ?elds do not depend on
+? either: for j ?J and every ??K the ?eld ??,j is one ?eld ?j of the form (B.6), with one
+length, one radial phase and one function g for all j and with h ? 3 in every term. Nor do
+the rows of the matrix Y (?) with index in J, which alone enter the conditions of a certi?cate,
+depend on ?; we write Yjl for their entries.
+The ?elds of the constraints and the ?elds ek are given on cells. A cell is a rectangle
+Q = [r1,r2] � [z1,z2] with 0 ?r1 <r2 and 0 ?z1 <z2 in the variables (r,z); it stands for the
+set of the points y with (r,|y3|) ? Q, which contains its mirror image in the plane y3 = 0. We
+are given ?nitely many cells with disjoint interiors, which cover a square [0,r?]2 such that every
+forcing ?eld vanishes for |y|?r?. On each cell Q, and for each ? in a ?nite set which contains
+?? and ?? with ?, the ?eld ?i is given by polynomials ?Q,? i,ab in (r,z), where a,b?{r,?,z}, with
+?Q,?? i,ab = ?Q,? i,ab: for a ?eld v as in (7.11),
+(B.10) ?i(v) =
+? 1
+0
+?
+R3
+?
+Q
+1Q(r,|y3|)
+?
+?
+?
+a,b
+Re
+[
+E?(?,?) ?Q,? i,ab(r,z) ] eb � (ea �?)v dyd?,
+where, forz < 0, thepolynomialisreplacedby ?Q,?? i,ab (r,?z), withtheoppositesignifexactlyone
+of the indices a and b is r. Thus ?i is bounded and vanishes outside the cells. The prescribed
+value of the constraints on the perturbation is �? ? 0, so that the ?eld v of Theorem 7.1
+satis?es ?(v) = 0. When J is not empty, the ?elds ?i come with compactly supported vector
+?elds ?1,..., ?n, which belong to H with their gradients and whose components in the frame
+(er, e?, ez) are ?nite sums of harmonics of the form (B.2), with an integer of their own in
+===== Page 53 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 53
+place of ?, times r times piecewise polynomials in (r,z) of the Hermite type above, and with
+a number c? ? 0 such that ?? ixi (?i ???i)?H?c? |x| for every x? Rn. Up to this error,
+which enters the numbers aj, the constraint ?i(v) is therefore the pairing ??v,??i?H of v with
+a ?xed compactly supported ?eld.
+The ?elds ek are obtained by orthogonalization from ?elds with one harmonic in one cell.
+For each cell Q and each ? in a ?nite set, we are given ?nitely many triples ? = (?r,??,?z)
+of polynomials in (r,z), with real coe?cients if ? = 0, which satisfy r?r?r + ?r + i ? ?1 ?? +
+r?z?z = 0, the equation of a divergence-free ?eld with the harmonic E?, and ?r = ?? = 0
+on the axis if the cell meets it. For each cell and each ? the Hermitian matrix of the integrals?
+Q ?�??rdrdz, where ? and ?? run through the triples, is positive de?nite. Each triple gives
+the ?elds which vanish at the points with (r,|y3|) /? Q and are equal, at the other points, to
+the real part and, if ??= 0, to the imaginary part of E? (?r er + ?? e? + ?z ez) where z? 0, and
+of E?? (?r er ??? e? ??z ez), with the polynomials taken at the point (r,?z), where z < 0.
+Let ?e1,..., ?eN be these ?elds, for one ? of each pair �?, and let G be their Gram matrix in H,
+which is then positive de?nite. Then
+(B.11) ek = ? 1/2 k
+N?
+k?=1
+(
+G?1/2) kk? ?ek?,
+where ?k > 0 depends only on the cell and on the harmonic of ?ek, and 3 50 ?k ? 400 (1 + 2?18).
+The ?elds ek are pairwise orthogonal, with ?ek?2 H = ?k.
+B.2. The multiplier inequality. The a priori estimate (7.18) is obtained with a multiplier,
+which acts on the modes of a perturbation: the pairing of the linearized equation with the
+multiplier is bounded from below by the integral of a quadratic form of the modes (Proposi-
+tion B.1), and a lower bound for this integral then gives (7.18) (Lemma B.2). For a ?eld v and
+?? Z2 let
+(B.12) ?v?(?,y) = 1 2? ? 1 0 ? 2? 0 E?(??,??) R???v(? + ??,R??y) d??d??
+be the mode of v with the harmonic E?, in the frame that turns with the angle; in a ?-invariant
+?eld only these modes occur. A change of variables in (B.12) gives, for all ?0 and ?0,
+(B.13) ?v?(? + ?0,R?0 y) = E?(?0,?0) R?0 ?v?(?,y),
+so that the Euclidean norms of ?v?, of its curl and of their derivatives in y depend only on r
+and y3.
+The estimate has weights. The harmonics (B.2) are divided into ?nitely many classes, and
+to the class of ? belong two functions D? and Z? on R3, which are also those of the class of
+??. There are two ?nite sets of indices, P? and P�. To an index p of either set belong a set
+Np of harmonics, disjoint from ?Np, a rate of rotation ?p(?) ? R, a weight, which we write
+?p ? 0 if p ?P? and �p ? 0 if p ?P�, a function which is to bound |W r + 1 2 y??p ez �y|
+and which we call the transport bound of p, ?nitely many positive auxiliary functions and, if
+p?P�, a positive number; and there is a constant c� ? (0, 1). All these functions are invariant
+under the rotations about the y3 axis and are given in the variables (B.3), with a length of
+their own and separately for y3 ? 0 and y3 < 0: D? and Z? are piecewise polynomials in (?,|?|)
+of class C2, constant near the origin, with D? ? 0; ?p is 1 ?? times a continuous piecewise
+polynomial which is constant at ? = 0, and �p is (1 ??)2 times one; the auxiliary functions
+are integer powers of 1 ?? times functions that are constant on the rectangles of a partition.
+Of all this only the rates ?p(?) depend on ?. No set Np contains a harmonic ? with |?2|?j?
+===== Page 54 =====
+54 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+and |?2 ??1|?j?, where j? is an integer such that every harmonic of every forcing ?eld is in
+this range.
+Let sgnp(?) = 1 if ??Np, sgnp(?) = ?1 if ???Np, and sgnp(?) = 0 otherwise. For v?D? S(?)
+the multiplier is the ?eld Mv?Hdiv with
+(B.14)
+?Mv,v??H = ???v,v??H + ?
+?
+? 1
+0
+?
+R3
+Re
+[
+i
+?
+p?P?
+sgnp(?) ?p curl ?v? � curl ?v??
++ i
+?
+p?P�
+sgnp(?) �p ?v? � ?v??
+]
+dyd?
+for every smooth divergence-free ?eld v? of period 1 in ? which vanishes for large |y|. Thus
+Mv is ??v plus, harmonic by harmonic, the divergence-free part of two skew terms: one of
+second order in v, formed with the curl, and one of order zero. There is at most one such ?eld,
+because the ?elds v? of this kind, among them the products (7.3), span a dense subspace of
+Hdiv. Let
+(B.15) ?p(?) = 2?(2?2 ??1) S(?) + ?p(?) ? ?1
+be the frequency of the harmonic ? in the frame that rotates at the rate ?p about the axis, and
+let
+?v?2 � = ?
+p?P�
+?
+?
+? 1
+0
+?
+R3
+| sgnp(?)||?p(?)|�p|?v?|2 dyd?.
+The quadratic form of the modes is formed with bounds for the reference pro?le. We
+are given a ?nite set of harmonics, which contains 0, contains ??? with ??, and contains the
+harmonics of W r; for each of them four functions, which are to bound the modes with this
+harmonic ofW r, ?W r, curl W r and? curl W r; and two functions, which are to bound | curl W r|
+and the operator norm of ? curl W r. In the variables (B.3) these bounds and the transport
+bounds are powers of ? times powers of 1 ?? times functions that are constant on rectangles.
+For ?? Z2 let
+(B.16) I? = I2,?|?2?v?|2 + I? 2,?|? curl ?v?|2 + I? 1,?| curl ?v?|2 + I1,?|??v?|2 + I0,?|?v?|2,
+where the index is the order of the derivative of the mode and the prime marks a term with the
+curl. The ?ve coe?cients are explicit functions of y, formed from the weights and the bounds;
+we do not write them out in full. Without the terms of the indices p they are I2,? = D? ? 3 50 ,
+I? 2,? = 1 ? D?, I? 1,? = 1 4 ? Z?, I1,? = Z? ?|?2D?|op ? 3 50 w and I0,? = ?|?2Z?|op, where |A|op is
+the operator norm of a matrix A: the functions D? and Z? replace a part of |? curl ?v?|2 by
+|?2?v?|2 and a part of | curl ?v?|2 by |??v?|2. Each p with sgnp(?) ?= 0 adds ?p|?p(?)| to I? 1,?, or
+(1 ?c�) �p|?p(?)| to I0,?. Each p also subtracts error terms, from the four coe?cients other
+than I2,? if p ?P? and from I1,? and I0,? if p ?P�, at the harmonics of �Np and at those
+which a harmonic of the given set joins to them; they are explicit expressions in the weight
+and its gradient, in |?p|, in the transport bound and the bounds for the reference pro?le, and
+in the auxiliary functions and numbers. The conditions include a symmetry: under the maps
+? ?? ?? and y ?? R?y, with a permutation of each of the sets P? and P� which carries Np to
+{?? : ? ?Np} and ?p to ??p, the functions D? and Z?, the weights, the transport bounds, the
+bounds for the reference pro?le and the auxiliary functions and numbers are unchanged. It
+leaves sgnp(?) and ?p(?) unchanged, and with the expressions of the coe?cients it gives that
+(B.17) the coe?cients of I?? at R?y are those of I? at y.
+===== Page 55 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 55
+The stretching term is
+(B.18) J = ? curl v� S curl v +
+(
+(v�?) curl W r) � curl v + 1 2 3?
+k=1
+?
+(
+curl W r) k � ( v�?kv ) ,
+where S is the symmetric part of ?W r and (curl W r)k is the kth component of curl W r. The
+terms (B.16) and J have no sign. We let I+ and I?, in [0,?], be the integrals over (0, 1) � R3
+of the sum of the positive parts and of the sum of the negative parts of the terms I?, ?? Z2,
+and of J, and when I?<? we write ? 1 0 ? R3 (? ?I? + J) dyd? for I+ ?I?.
+For ??K the weights are admissible at ? if, besides conditions of regularity and decay that
+their form ensures, the transport bounds and the bounds for the reference pro?le hold at every
+time and at every point, the frequency (B.15) is bounded below by a positive constant on Np
+for every p, the coe?cient I? 2,? is nonnegative for every ?, and, with three given numbers n?,
+n?? and n� ? 0,
+(B.19)
+?
+p?P?
+?p ? n?,
+?
+p?P?
+|??p|? n??,
+(?
+p?P�
+| sgnp(?)|�p
+)2
+? n�
+?
+p?P�
+| sgnp(?)||?p(?)|�p
+at every point and for every ?. The weights are required to be admissible at every ??K, with
+the same three numbers.
+Proposition B.1. For data of the form of Subsection B.1 and weights of the form above, let
+??K, and let the weights be admissible at ?. Let v?D? S(?), ? ? Rn and F ?H be such that
+F ?TS(?)v + Cr ?v + ? i?ibi. Then ?v?� <?, the ?eld Mv?Hdiv of (B.14) exists, and
+?Mv?H?cM
+( 3
+50 ?v?2 w + c�?v?2 � )1/2, c2 M = 50 3 ( 1 + n? + n??/?w? )2 + n�/c�.
+If, moreover, I?<?, then I+ <? and
+(B.20) ?F, Mv?H? 3 50 ?v?2 w ?c�?v?2 � ? ?
+i
+?i?bi, Mv?H ?
+? 1
+0
+?
+R3
+(?
+?
+I? + J
+)
+dyd?.
+The proof of Proposition B.1 is in the formalization (Subsection 1.5); it consists of the
+following steps, in which S = S(?). The right-hand side of (B.14) is a linear functional of
+v? which, by an integration by parts, by (B.19) and by Parseval?s identity for the modes, is
+bounded by (1 + n?) ??v?H + n????v?H + n1/2 � ?v?� times ?v??H; the ?eld Mv represents it.
+Since Mv is divergence-free, the ?eld F ?? i?ibi may be replaced by TSv + Cr ?v. For the
+part ??v of the multiplier, (7.43) and an integration by parts in the terms with W r give, for
+smooth perturbations,
+?TSv + Cr ?v,??v?H =
+? 1
+0
+?
+R3
+(
+|? curl v|2 + 1 4 | curl v|2 + J ) dyd?.
+For a divergence-free ?eld u the integral of Z? (|?u|2 ?| curl u|2) is that of the second derivative
+of Z? applied to (u,u), and likewise for D?; for the mode ?v? with Z?, and for its derivatives with
+D?, this gives the coe?cients without the terms of the indices p. The skew terms of the
+multiplier are paired with the same equation, with its curl for p ?P?, in which no pressure
+appears, and with its Leray projection for p?P�. In the frame that rotates at the rate ?p the
+term 1 S ?? ofTS multiplies the mode with the harmonic E? byi ?p(?), which gives the terms with
+|?p(?)|; those of P� sum to ?v?2 �, of which the fraction c� is kept in (B.20). The other terms
+are bounded in absolute value by products of the modes: the transport by W r + 1 2 y??p ez�y,
+===== Page 56 =====
+56 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+the terms with the derivatives of W r, in which a harmonic of W r joins a harmonic of Np to
+another harmonic, the rotation at the rate ?p, and the Laplacian, from which the gradient of
+the weight remains. The lower bound so obtained extends to every v?D? S by approximation.
+Young?s inequality, with parameters formed from the auxiliary functions and numbers, then
+divides each product between two coe?cients, which gives the error terms and (B.20).
+By the condition on j? the modes of bi vanish for every ? with sgnp(?) ?= 0 for some p, so
+that the forcing ?elds are paired with the multiplier only through ??v. What remains is an
+inequality for every perturbation in which the weights enter only through the coe?cients of
+the form (B.16): for v, ? and F as in Proposition B.1, I?<? and
+(B.21)
+? 1
+0
+?
+R3
+(?
+?
+I? + J
+)
+dyd? ? 3 50 ?2|?|2 ? ?
+i
+?i?bi, Mv?H? 3 50 [F ]2 ? 1000 |?(v)|2.
+It is obtained in Subsection B.3. Let c1, c2 and c0 be numbers such that
+(B.22)
+(
+50
+3
+)1/2
+cM ?c1,
+(
+1000 � 50 3
+)1/2
+?c2, 50 3 � 400 (1 + 2?18) ?c2 0.
+By the third inequality and the bound for the weights ?k of (B.11), ?ek?H ? c0, as (7.17)
+requires.
+Lemma B.2. Let ?, v, ? and F be as in Proposition B.1, and suppose that I? < ? and
+that (B.21) holds. Then (7.18) holds for v, ? and F, with these numbers c1 and c2.
+Proof. By Proposition B.1, ?v?� and I+ are ?nite and (B.20) holds. We add (B.20) and (B.21).
+The integral of ? ?I?+J, which is a real number, and the pairings with the forcing ?elds cancel,
+and with the notation (7.14) we obtain
+P 2 ??F, Mv?H + Q2, P 2 = 3 50 ?(v,?)?2 w,? + c�?v?2 �, Q2 = 3 50 [F ]2 + 1000 |?(v)|2,
+with P ? 0 and Q? 0. By the bound for Mv of Proposition B.1, in which 3 50 ?v?2 w + c�?v?2 � ?
+P 2, we have ?F, Mv?H ? aP with a = cM ?F?H. Thus P 2 ? aP + Q2, that is, (P ? 1 2 a)2 ?
+Q2 + 1 4 a2 ? (Q + 1 2 a)2, and therefore
+P ?a + Q?cM ?F?H +
+( 3
+50
+)1/2[F ] + 10001/2 |?(v)|.
+Since
+( 3
+50
+)1/2?(v,?)?w,? ?P, division by ( 3 50 )1/2 gives (7.18) with ( 50 3 )1/2cM in place of c1 and (
+1000 � 50 3 )1/2 in place of c2, and hence with the numbers c1 and c2 of (B.22). ?
+Since cM does not depend on ?, the same numbers c1 and c2 can be taken for every ??K,
+as a certi?cate requires.
+B.3. The cells, their complement and the tree. The remaining conditions for the a priori
+estimate give (B.21). Throughout this subsection ??K, and v, ? and F are as in (7.18). The
+left-hand side of (B.21) is ?rst written on the quarter plane {r > 0,z > 0}, which is then
+divided into the cells of Subsection B.1 and their complement. By (B.13), and since the
+coe?cients of I? are invariant under the rotations about the y3 axis, I? is a function of (r,z)
+with r > 0 and z = y3 ? R; on the quarter plane we take it, and the modes, at ? = 0 and at
+the point (r, 0,z). Let �J(r,z) be the mean of J(?,R?(r, 0,z)) over ?? (0, 1) and ?? (0, 2?).
+Lemma B.3. Suppose that the symmetry (B.17) holds and that I?<?. Then
+(B.23)
+? 1
+0
+?
+R3
+(?
+?
+I? + J
+)
+dyd? = 4?
+? ?
+0
+? ?
+0
+(?
+?
+I? + �J
+)
+rdrdz,
+===== Page 57 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 57
+and the negative parts of the terms on the right have, in sum, a ?nite integral. So do the
+positive parts, if I+ <?.
+Proof. In cylindrical coordinates the integral of I? over (0, 1) � R3 is 2? times its integral over
+{r > 0, z ? R} with the weight r, and that of J is 2? times that of �J. The pair (R?, 0)
+belongs to ?, and R?R? = R?R??. With the substitution ??????? in (B.12) and the relation
+E?(?,??) = E??(?,?) this gives
+(B.24) ?v?(?,R?y) = R? ?v??(?,y).
+With (B.17) it follows that I?(r,?z) = I??(r,z), and since the map ? ?? ?? is its own inverse,
+the sum over ? of the integrals of I? over {z < 0} is the sum of those over {z > 0}. The term J
+is formed from v and W r, which are invariant under (R?, 0), by the gradient, the curl, and the
+scalar and the vector product, which commute with the rotation R?. Hence J(?,R?y) = J(?,y)
+and �J(r,?z) = �J(r,z). All this holds for the positive and for the negative parts of the terms,
+with the means of the positive and of the negative part of J. ?
+The stretching term is bounded from below mode by mode. Let V = ? curl W r, and for
+(G, v) ? C3�3 � C3, which stands for the gradient and the value of a mode at a point, let
+(B.25) L(G, v) = s1 | curl G|2 + ? 7 2 s2 |G||v| + 1 2 ? 7 2 s3 ( h |G|2 + |v|2/h ) .
+Here curl G is the vector (G23 ? G32, G31 ? G13, G12 ? G21), which is the curl of the mode
+when G is its gradient, and s1, s2, s3 and h > 0 are functions of (r,z), given on each cell and
+on the complement of the cells: at every point, for all times and angles, s1 is an upper bound
+for the quadratic form of S, s2 for the operator norm of the mean �V of V over time and angle,
+taken in the frame (er, e?, ez), and s3 for the operator norm of V ? �V in this frame. Thus s2
+and s3 are nonnegative, and so is s1, because the trace of S vanishes.
+Eachcell Q hasthree?nitesetsofharmonics, eachofwhichcontains ??with?: theharmonics
+that are resolved in Q; among them the harmonics of the triples ? of Subsection B.1 on Q; and
+a set of harmonics with ?1 ?= 0, disjoint from the resolved ones, which we call eliminated. On
+a cell that meets the axis only harmonics with ?1 = 0 are resolved. Each resolved harmonic of
+a cell has two degrees d0 ? 1 and d ? d0 + 2, with d0 ? 2 if it is the harmonic of a triple ?
+on Q, and the polynomials ?r,??,?z of such a triple have degrees at most (d0, d0 ? 1), (d0, d0)
+and (d0 ? 1, d0) in (r,z).
+Each cell has polynomial models of W r, of curl W r, of S and of V, given as ?i is in (B.10),
+with numbers that bound their errors, and there is a number approximating 1/S(?), with a
+bound for its distance from 1/S(?) on K.
+For each resolved harmonic the cell has ?nitely many unknowns, linear functionals of one
+mode of a perturbation and of its pressure in the cell: the coe?cients of its gradient and of
+its components in products of orthonormal polynomials of degree at most d and d ? 1 in each
+variable, moments of its traces and of the pressure on the sides, and values at corners. To
+these are added ? ? Rn, a vector ? ? Rn and ?nitely many further unknowns. The unknowns
+of all the cells are expressed through two ?nite sets of real unknowns, the global unknowns, by
+a matrix XQ for each cell. Those of the ?rst set are determined by a perturbation and include
+?; those of the second set, which we call free, include the ?i. We write xg = (xp,xf) for a real
+vector of global unknowns, with xp in the ?rst set and xf in the second. The matrices XQ are
+formed by relations that hold for every perturbation, such as the continuity of a trace across
+a side, the symmetry at the plane z = 0, or the divergence equation on a side. The vectors of
+unknowns of a cell are complex, and ?Ax,x? denotes the real part of the form of a matrix A
+on a vector x.
+===== Page 58 =====
+58 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+A cell has a matrix AQ on its unknowns and, for each resolved harmonic, two numbers I2 > 0
+and I? 2 ? 0 and a bounded measurable ?eld AQ,?(r,z) of Hermitian 12 � 12 matrices, which act
+on the pairs (G, v). On the cell, I2,? ? I2 and I? 2,? ? I? 2. The form of AQ,?(r,z) on a pair (G, v) is
+at most the sum of the other three terms of I? minus a form with constant coe?cients, which
+bounds the errors of the polynomial models; and, up to forms whose coe?cients are constants
+or constants divided by r, it is at least L(G, v). The matrix AQ enters through one comparison
+with explicit forms: for every vector x = XQxg,
+(B.26) ?(AQ ? EQ) x,x???(PQ + BQ ? TQ) x,x? + bQ(x) + eQ(x).
+Here EQ is formed from I2, I? 2 and the integrals of AQ,? against the polynomials of the cell;
+PQ is at most the form that J induces on the polynomials of the resolved modes through the
+models of S and of V, minus terms for the harmonics that are not resolved; BQ is at most the
+pairing of the gradients of the resolved modes with the harmonics of ?bi, with the weights ?i,
+and of ?i, with the weights 2?i; TQ is an explicit form on the coe?cients of highest degree of
+the gradient; and the forms bQ and eQ come from the eliminated harmonics, which have no
+unknowns, and from the pairings of the right-hand side with the ?elds of the triples ?. The
+component of a resolved mode that is orthogonal to the polynomials of degree at most d is
+controlled by I2: the terms that it has to absorb are at most
+(B.27) I2
+[
+r1 min
+(
+?r d+1, ?z d+1 ) + (|? ?1|? 2)2 + r2 ] ,
+with 1 in place of the factor r1 if r1 = 0. Here ?r j = j(j +1) (2/(r2 ?r1))2, or j(j +2) (2/r2)2 on
+a cell that meets the axis, and ?z j = j(j + 1) (2/(z2 ?z1))2 are the eigenvalues of the Legendre
+and of the Jacobi (0, 1) operators on the intervals of the cell [77, Tables 18.3.1 and 18.8.1]. For
+each harmonic that it does not resolve, a cell has a constant c? ? ? 7/2 and three bounded
+measurable functions a? 1, a1 and a0 of (r,z); the complement of the cells has one such constant
+and three such functions for all harmonics, and there the three functions are nonnegative. In
+a cell that does not resolve ?, and on the complement of the cells, we let
+(B.28) I? ? = I? ?L?( ??v?, ?v? ) ? a? 1 | curl ?v?|2 ? a1 |??v?|2 ? a0 |?v?|2,
+where L? is (B.25) with c? in place of ? 7/2.
+Near the plane y3 = 0 there may be ?nitely many rectangles ? = [r1,r2]�[0,z2] with r1 > 0
+in the union of the cells. Each has a harmonic ? which is resolved in the cells along a segment
+of the plane z = 0, while neither ?? nor ??? is resolved or eliminated in any cell, and a matrix
+C? on unknowns of the cells, which are moments on segments of the plane of the component
+of the mode ?v? along ez; we write X?xg for the vector of the entries of the vectors XQxg at
+these unknowns. The conditions on a rectangle are a bound, by a positive de?nite matrix,
+for a weighted Dirichlet integral over ? of the combinations of ?nitely many given functions,
+which vanish on the three other sides of ? and whose traces on the plane, multiplied by r, are
+combinations of the polynomials of the moments, and a comparison of C? with the inverse of
+this matrix.
+A harmonic that is not resolved in a cell, and every harmonic on the complement of the cells,
+is subject to a condition on scalars at every point, which bears on the form (B.28). For each
+cell and each harmonic that is not resolved in it, and for each harmonic on the complement of
+the cells, we are given ?nitely many regions of the quarter plane, each with a set of harmonics,
+possibly in?nite, which contains the harmonic for which the region is given, with a number k0
+such that |??1|?k0 on this set, with lower bounds I2, I? 2, I? 1, I1 and I0 for the ?ve coe?cients
+of I? which hold on the region for all the harmonics of the set, and with a function t ? 0 or,
+if the region reaches in?nity, with the four numbers of (B.30). The regions of a cell and a
+===== Page 59 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 59
+harmonic cover the cell; those of a harmonic on the complement lie in the complement, cover
+it and overlap only in sets of measure zero. On a region, with the constant c? and the three
+functions of the cell and the harmonic for which it is given, or of the complement, let
+f2 = I2, f? 2 = I? 2, f? 1 = I? 1 ? s1 ? a? 1, f1 = I1 ? 1 2 c?s3 h ? a1, f0 = I0 ? c?s3 2 h ? a0, f01 = c?s2,
+and
+f? 1 = f1 + 2 min ( f? 1 + f? 2 (k0 ? 1)2 +/r2, 0 ) + f2 (k0 ? 2)2 +/r2, f? 0 = f0 + t (k0 ? 1)2 +/r2.
+The condition is that, at every point of the region,
+(B.29) f2 ? 0, 0 ? t ? f? 1 , f? 0 ? 0, f2 01 ? 4 (f? 1 ? t) f? 0 .
+Some of the regions on the complement of the cells reach in?nity: they are sets on which
+|(r,z)| exceeds a radius, which may depend on the direction, or, for harmonics with ?1 = 0,
+sets {r > a or z > a} with a given number a > 0. On these the condition is not pointwise.
+We require f2 ? 0, f? 1 ? f? 1 , |(r,z)|2 max(?f0, 0) ? f? 0 and |(r,z)| f01 ? f? 01 , with numbers such
+that
+(B.30) f? 0
+?0
++ f? 01??0 ? f? 1 , 0 < ?0 ? 1 4 + (k0 ? 1)2 + or 0 < ?0 ? 2 respectively,
+and the form is integrated over the region Z, with the inequality
+(B.31) ?0
+?
+Z
+|?v?|2
+|(r,z)|2 rdrdz?
+?
+Z
+|??v?|2 rdrdz.
+PropositionB.4. Suppose that the data satisfy the conditions of this appendix. Then I?<?,
+and at almost every point of the complement of the cells in the quarter plane
+(B.32) �J ? ? ?
+?
+L
+(
+??v?, ?v?
+)
+,
+where the sum is over the harmonics (B.2). If, moreover, I+ <?, then there is a vector xp
+of unknowns of the ?rst set, which contains ? and is zero if v, ? and F are zero, with the
+following properties. For every xf, with xg = (xp,xf) and with the entries ?i of xf, there are
+real numbers rQ,0,..., rQ,3 such that, for every cell Q,
+(B.33) ?AQXQxg, XQxg?+rQ,0+
+?
+?
+?
+Q
+I? ? rdrdz?
+?
+Q
+(?
+?
+I?+ �J
+)
+rdrdz+rQ,1+rQ,2+rQ,3 |?|2,
+where the sum on the left is over the harmonics that are not resolved in Q and converges
+absolutely, and
+(B.34)
+?
+Q
+(
+rQ,1 + rQ,2 + rQ,3 |?|2 ? rQ,0 ) + 2 ?
+?
+?C?X?xg, X?xg?
+? 1 4? ( 3 50 [F ]2 + ? i ?i?bi, Mv?H + 2 ?�?(v) ) + nb|?|2,
+where the second sum is over the rectangles and nb is a given number. Finally, for every region
+Z = {r>a or z >a} and every harmonic ? of its set, the inequality (B.31) holds with ?0 = 2.
+The proof of Proposition B.4 is in the formalization (Subsection 1.5); we describe what it
+consists of. The ?niteness of I? follows from lower bounds for the coe?cients of I?, which are
+among the conditions, and, for J, from the bounds for the derivatives of W r, with Hardy?s
+inequality. For (B.32), the functions v and ?v are expanded at each point (r,z) in the time and
+the angle; their coe?cients are the modes, and by Parseval?s identity the mean of a product is
+a sum over the harmonics. The ?rst term of (B.18) is at least ?s1 | curl v|2. The other two are
+===== Page 60 =====
+60 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+a bilinear form in v and ?v which, with a matrix of trace zero in the place of V, is in absolute
+value at most
+?
+7/2 times the operator norm of the matrix times |v||?v|; this is applied to �V
+mode by mode and to V ? �V at each time and angle, with Young?s inequality.
+In a cell, the vector XQxg consists, up to a vector on which the form of AQ does not depend,
+of the values of the unknowns for the modes of v and for the pressure that the equation
+determines, with the free unknowns of xf. A resolved mode is the sum of the polynomial
+whose coe?cients are unknowns and of a remainder orthogonal to the polynomials. By the
+?rst bound for AQ,?, the integral of the term I? of a resolved harmonic is at least that of the
+form ofAQ,? on the mode plus I2 and I? 2 times the parts of the integrals of |?2?v?|2 and|? curl ?v?|2
+that the unknowns do not determine. In the expansion of �J a harmonic of S or of V couples two
+modes whose harmonics di?er by it. The couplings between the polynomials of resolved modes
+are computed with the polynomial models. An eliminated mode is removed pointwise, through
+its angular derivative, which requires ?1 ?= 0. All other couplings are bounded, as in (B.32), by
+the expressions (B.25) for the remainders and for the modes that are not resolved, which the
+second bound for AQ,? and the di?erences I??I? ? absorb. The pairings of F with the ?elds of
+the triples ? are computed from the equation by an integration by parts over the cell; rQ,1 is
+a form of these pairings, whose sum over the cells is 3 50 [F ]2/4?, and rQ,2 is the pairing over Q
+of the gradients of the modes with the harmonics of ?bi and of ?i, up to errors bounded by
+rQ,3 |?|2, by nb|?|2 and by a part of rQ,0. The remainders are absorbed by I2 and I? 2 times the
+parts of the two integrals that the unknowns do not determine, by means of (B.27), and by TQ,
+and the comparison (B.26) then gives (B.33). The other part of rQ,0 belongs to the rectangles:
+the mode ?v?? is divergence-free, and its component along ez on the plane z = 0 is minus that
+of ?v?, by (B.24), so that an integration by parts over ? and the conditions on the rectangle
+bound the form of 2 C? on the moments of this trace by the integral over ? of |?v??|2 + |?v???|2
+times a function which is part of the function a0 of these harmonics. The inequality (B.34)
+follows by adding over the cells.
+The last assertion is obtained, for each component of a mode with ?1 = 0, by completing a
+square with the function r/|y|2, for the components along er and e?, which vanish on the axis,
+or z/|y|2, for the component along ez, which vanishes on the plane z = 0 by (B.24), and by
+integrating over the region.
+Lemma B.5. Let u = ?v? and k = ??1. At almost every point of the quarter plane,
+(B.35)
+| curl u|2 ? 2 |?u|2, (|k|? 1)+ |u|?r|?u|,
+(|k|? 2)+ |?u|?r|?2u|, (|k|? 1)+ | curl u|?r|? curl u|.
+Let the weights be admissible, and let a region be one of those given for ?, on the complement
+of the cells or in a cell Q that does not resolve ?. Then, at almost every point of the region,
+and of Q in the second case, at which f2 ? 0,
+(B.36) I? ? ? f? 1 |?u|2 + f0 |u|2 ? f01 |?u||u|.
+In particular I? ? ? 0 almost everywhere on the region, and in Q in the second case, if (B.29)
+holds on the region.
+Proof. The ?rst inequality of (B.35) holds because the components of the curl are the dif-
+ferences ?jul ??luj. The derivative of (B.13) with respect to ?0 at ?0 = 0 is r (e? �?)u =
+iku+ez�u, whichgivesthesecond. Inthesamewaytherelation?u(R?y) = eik?R??u(y) R??
+gives that r (e?�?)?u?ik?u is the commutator of ?u and of the matrix of the cross product
+with ez, whose norm is at most 2 |?u|; this gives the third inequality. The fourth is the second
+for curl u, since curl u(R?y) = eik?R? curl u(y).
+===== Page 61 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 61
+Let now the region and the point be as in the statement. There I? ? is formed with the
+constant c? and the three functions with which the numbers f of the region are formed. The
+coe?cients of I? are at least the lower bounds of the region, because ? belongs to its set, and
+I? 2,? ? 0, because the weights are admissible. Since |k|?k0, the last inequality of (B.35) shows
+that the term of |? curl u|2 in I? is at least f? 2 (k0 ? 1)2 + r?2 | curl u|2, whatever the sign of f? 2 is.
+Hence
+I? ? ? f2 |?2u|2 + ( f? 1 + f? 2 (k0 ? 1)2 + r?2) | curl u|2 + f1 |?u|2 + f0 |u|2 ? f01 |?u||u|.
+By the ?rst inequality of (B.35) the second term on the right is at least 2 min
+(
+f? 1 + f? 2 (k0 ?
+1)2 + r?2, 0 ) |?u|2, and by the third, since f2 ? 0, the ?rst is at least f2 (k0 ? 2)2 + r?2 |?u|2. This
+is (B.36). If (B.29) holds, then t |?u|2 ? t (k0 ? 1)2 + r?2 |u|2 by the second inequality, so that
+I? ? ? (f? 1 ? t) |?u|2 + f? 0 |u|2 ? f01 |?u||u|, a quadratic form with nonnegative coe?cients of the
+squares and a nonpositive discriminant. ?
+Lemma B.6. Let Z be a region on which |(r,z)| exceeds a radius that depends on the direction,
+with a number ?0 as in (B.30), and let ? belong to its set of harmonics. Then (B.31) holds.
+Let now Z be a region that reaches in?nity, given for ?, for which (B.31) holds. If the weights
+are admissible and the conditions on Z hold, then the negative part of I? ? is integrable over Z
+with the weight r, and
+?
+Z I? ? rdrdz? 0.
+Proof. We write u = ?v?, k = ??1 and ? = |(r,z)| = |y|. The real and the imaginary part of u
+belong to the completion of C? c (R3; R3) in the norm ??�?L2 , because v(?) ?X and (B.12)
+is a mean of rotated ?elds, and the integrals in (B.31) are those over the set of the points y
+with y3 > 0 and (r,y3) ?Z, divided by 2?. Let U ?C? c (R3; C). On a ray from the origin, on
+which Z is the interval ?>a,
+(B.37)? ?
+a
+|U|2 d? = ?a|U(a)|2 ? 2 Re
+? ?
+a
+? �U??Ud?, so that
+? ?
+a
+|U|2 d?? 4
+? ?
+a
+|??U|2?2 d?
+by the Cauchy?Schwarz inequality. An integration over the rays, the density of C? c and Fatou?s
+lemma give 1 4 ? Z |u|2??2 rdrdz? ? Z |??u|2 rdrdz. By the proof of Lemma B.5, (|k|?1)+ |u|?
+r|(e?�?)u|, and r??. Since the radial direction and e? are orthogonal, |??u|2 +|(e?�?)u|2 ?
+|?u|2. This gives (B.31) with 1 4 + (|k|? 1)2 + ? ?0 in the place of ?0.
+For the last assertion, f? 01 ? 0 and f? 0 ? 0, and by (B.36), the conditions on Z and Young?s
+inequality,
+I? ? ? f? 1 |?u|2 ? f? 0 |u|2 ?2 ? f? 01 |?u||u| ? ? ( f? 1 ? f? 01 2??0 ) |?u|2 ? ( f? 0 + ??0 f? 01 2 )|u|2 ?2 .
+Both functions on the right are integrable over Z with the weight r, and by (B.31) the integral
+of the right-hand side is at least
+(
+f? 1 ? f? 01 /??0 ? f? 0 /?0 )? Z |?u|2 rdrdz, which is nonnegative
+by (B.30). ?
+The matrices are assembled along a tree. We are given a real matrix A0 on the global
+unknowns and a ?nite rooted tree with, at each node ?, a set U? of global unknowns, the
+pivots of the node, positive numbers p?,j, j ?U?, and ?nitely many real vectors of global
+unknowns, which are the columns of a matrix Y?. To the nodes are attached matrices on the
+global unknowns, which enter only through their forms on real vectors: the matrix A0; the
+blocks into which the matrix AQ of each cell is divided by a partition of the unknowns of the
+cell, carried to the global unknowns by XQ, two blocks that are symmetric to each other being
+attached to the same node; twice the matrices C? of the rectangles, carried by X?; and ?nitely
+===== Page 62 =====
+62 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+many matrices which are attached twice with opposite signs. Let N? be the sum of the matrices
+attached to the node ?, and let N = ? ? N?, so that
+(B.38) ?N x,x? = ?A0 x,x? +
+?
+Q
+?AQXQx, XQx? + 2
+?
+?
+?C?X?x, X?x?
+for every real vector x of global unknowns.
+The conditions at the nodes require that there exist matrices V? on the global unknowns,
+one for each node, with the following properties. At a node ? we are given symmetric matrices
+H? and K?; symmetric matrices H? ? and K? ? with nonnegative entries, which bound errors; a real
+matrix Y? ?; and, for each global unknown j, numbers pj, mj and wj > 0, which depend on the
+node. For a real vector x let |x| be the vector of the absolute values of its entries. For every x,
+(B.39)
+?H?x,x???N?x,x? +
+?
+??
+?V??x,x? + ?H? ?|x|,|x|?,
+?V?x,x???K?x,x??
+?
+j/?U?
+mj x2 j + ?K? ?|x|,|x|?,
+where ?? runs through the children of ?; for every unknown i,
+(B.40) wi
+?
+j
+1
+wj
+(??( H? ? diagU?(p) ? Y? ?Y?T ? + Y?YT ? ? K? ) ij ?? + (H? ?)ij + (K? ?)ij ) ? mi,
+where diagU?(p) is the diagonal matrix with the entries pj for j ? U? and 0 for the other
+unknowns; and p?,j ? pj ? mj for j ?U?.
+At a node the conditions may instead be imposed in complex coordinates z = X?x, each of
+which is the sum of an unknown xj and of i times a real multiple of an unknown xj?, where
+either term may be absent. The matrices H?, K?, H? ? and K? ? then act on the coordinates, with
+H? and K? Hermitian, the numbers p, m and w belong to the coordinates, and some of the
+coordinates are pivots. With a number t? ? 0 and with the vector |z| of the moduli of the
+coordinates, the conditions (B.39) become
+t??H?z, z???N?x,x? +
+?
+??
+?V??x,x? + t??H? ?|z|,|z|?,
+?V?x,x??t?
+(
+?K?z, z??
+?
+l
+ml|zl|2 + ?K? ?|z|,|z|? ) ,
+where the sum is over the coordinates that are not pivots. In (B.40) the pivot coordinates take
+the place of U?, the matrix Y? ? and a matrix in the place of Y? are complex, and the transposes
+and the absolute values become adjoints and moduli. In a pivot coordinate the multiple is �1,
+and j ?= j? if both terms are present; the set U? consists of the unknowns that occur in the
+pivot coordinates, with p?,j ? t?
+?
+l(pl ? ml), the sum being over the pivot coordinates zl in
+which xj occurs; and the real and the imaginary parts of the vectors ?t? X? ? y, where y runs
+through the columns of the complex matrix, are distinct columns of Y?. Finally, the matrix
+V? of the root is nonnegative, every global unknown, of either set, is a pivot of some node, and
+the number of the columns of all the matrices Y? is at most the number of the free unknowns.
+Lemma B.7. Suppose that the conditions on the tree hold. Then, for every real vector x of
+global unknowns,
+(B.41) ?N x,x??
+?
+?
+(?
+j?U?
+p?,j x2 j ?|YT ? x|2
+)
+.
+===== Page 63 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 63
+In particular ?N x,x?> 0 for every x?= 0 that is orthogonal to the columns of all the matrices
+Y?.
+Proof. We ?x a node ? and omit the index ? of its data. Let B be the symmetric matrix whose
+entries stand between the bars in (B.40), so that ?Hx,x? = ?Bx,x? + ? j?U pj x2 j + |Y?Tx|2 ?
+|YTx|2 +?Kx,x?. Since 2 |xi||xj|? wi wj x2 i + wj wi x2 j and the matrices B, H? and K? are symmetric,
+(B.40) gives
+??Bx,x? + ?(H? + K?)|x|,|x|?? ?
+i,j
+(
+|Bij| + H? ij + K? ij ) wi wj x2 i ? ? i mix2 i.
+With the two lines of (B.39) and the bound for the numbers p?,j this gives
+(B.42) ?N?x,x? +
+?
+??
+?V??x,x???V?x,x? +
+?
+j?U?
+p?,j x2 j ?|YT ? x|2.
+At a node with complex coordinates the same computation for the Hermitian forms at z = X?x,
+multiplied by t?, gives (B.42) again: for a pivot coordinate, |zl|2 is the sum of the squares of the
+unknowns that occur in it, so that the sum of t? (pl ? ml) |zl|2 over the pivot coordinates is at
+least ? j?U? p?,j x2 j; and t?|y?z|2 is the sum of the squares of the products of x with the real and
+the imaginary part of ?t? X? ? y, which are columns of Y?. We add (B.42) over the nodes. Every
+node other than the root is a child of exactly one node, so that its matrix V? occurs once on each
+side, and that of the root, which occurs on the right only, is nonnegative. This gives (B.41). If
+x is orthogonal to all the columns, the right-hand side of (B.41) is ? j (? ? p?,j ) x2 j, where the
+inner sum is over the nodes of which j is a pivot; it is positive for x?= 0. ?
+The last condition is a bound for A0: for every real vector xg of global unknowns, with its
+entries ? and ? and with the number nb of (B.34),
+(B.43) ?A0 xg,xg???
+( 3 ?2
+50 � 4? + nb
+)
+|?|2 ? |?|2
+4?� 1000.
+The number nb is bounded from below: it is at least a sum over the cells of given nonnegative
+numbers and of the integrals over the cell, with given positive weights, of the squares of the
+errors made when ?bi is replaced on some harmonics by simpler functions.
+Proposition B.8. Suppose that the data satisfy the conditions of this appendix. Then, for
+every ??K and all v, ? and F as in (7.18), we have I?<?, and (B.21) holds.
+Proof. By Proposition B.4, I? < ?. If I+ = ?, the left-hand side of (B.21) is +?, and
+there is nothing to prove. Let I+ < ?; then all the integrals below converge absolutely, by
+Lemma B.3. Let xp be as in Proposition B.4, let xf be arbitrary, and let xg = (xp,xf). In a
+cell, I? ? ? 0 almost everywhere for every harmonic that is not resolved, by Lemma B.5, since
+the regions of the cell and the harmonic cover the cell; hence the sum on the left of (B.33)
+is nonnegative. On the complement of the cells let L? = L(??v?, ?v?). Then L? ? 0 and
+I??L? ?I? ?, because s1, s2 and s3 are nonnegative, c?? ? 7/2, and the functions a? 1, a1 and a0
+are nonnegative there. By Lemmas B.5 and B.6, and by the last assertion of Proposition B.4
+for the regions {r>a or z >a}, the integral of I? ? over each region given for ? is nonnegative,
+and so are its integral over the complement, in which these regions lie and which they cover
+without overlap, and that of I? ?L?. The sum over ? of the integrals of the functions |I?| is
+?nite; hence so is that of the functions L?, and by (B.32) the integral of ? ?I? + �J over the
+complement is at least the sum over ? of the integrals of I??L?, which is nonnegative. We now
+add the inequalities (B.33) of the cells, the inequality (B.34), the integral over the complement,
+===== Page 64 =====
+64 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+and (B.43). The numbers rQ,0,..., rQ,3 and the terms with nb cancel, and by (B.38) and (B.23)
+we obtain
+(B.44)
+4??N xg,xg??
+? 1
+0
+?
+R3
+(?
+?
+I? + J
+)
+dyd?? 3 50 ?2|?|2 + ?
+i
+?i?bi, Mv?H + 3 50 [F ]2
++ 2 ?�?(v) ? |?|2
+1000.
+Since 2 ?�?(v)?|?|2/1000 ? 1000 |?(v)|2, the right-hand side of (B.44) is at most the di?erence
+of the two sides of (B.21), for every xf. It remains to ?nd one xf for which ?N xg,xg?? 0.
+Let Y? be the space of the real vectors of global unknowns that are orthogonal to the
+columns of all the matrices Y?. For v = 0, ? = 0 and F = 0 we have xp = 0, and the
+right-hand side of (B.44) is ?|?|2/1000; hence ?N x,x?? 0 for every vector x = (0,xf). By
+Lemma B.7, ?N x,x?> 0 for every x?= 0 in Y?. Therefore Y? contains no vector (0,xf) other
+than zero. The codimension of Y? is at most the number of the columns, which is at most the
+dimension of the space of the vectors (0,xf), so that the two spaces together span the space
+of all vectors of global unknowns. Returning to v, ? and F, we write (xp, 0) as the sum of an
+element of Y? and of a vector (0,?xf). Then (xp,xf) ?Y?, and ?N xg,xg?? 0 for this xf. ?
+B.4. The other conditions and the statement. The other estimates that a certi?cate
+assumes for every perturbation follow from bounds for ?nitely many norms and pairings of the
+given ?elds. Their proofs use the Sobolev inequality (3.1) with a constant,
+(B.45) ?u?L6 ? 2? 3 ??u?L2 for u?X,
+which is [56, (II.3.11)] for scalar functions and follows for ?elds from ?u?2 L6 = ?|u|2?L3 ??
+i?ui?2 L6 , and the following consequences of w?w? and of (7.48): for u?X with ?u?L2,
+(B.46)
+?w???u?L2 ?|u|w, ??u?L2 ?|u|w,
+2?w???u?L2 ??u?L2 ?|u|2 w, ?u?L? ?cw|u|w.
+Lemma B.9. Let W a 0 be the approximate pro?le for ? = 0, which is the ?eld W 0 0 of (B.9).
+Let n? 0 , n(2) 0 , n? 1 , n(3) 1 , n(3) r and s?? 0 be numbers such that, for every ??K,
+(B.47)
+n? 0 ? sup |W a 0 ?W r|, n(2) 0 ? sup ? ??|?(W a 0 ?W r)(?)|op ?? L2 ,
+n? 1 ? sup |W a ? ?W a 0 |, n(3) 1 ? sup ? ??|?(W a ? ?W a 0 )(?)|op ?? L3 ,
+n(3) r ? sup
+?
+??|?W r(?)|op ?? L3 , S(?,y) ??s?I for all (?,y),
+where the suprema without an index are over R�R3 and the last inequality is between quadratic
+forms, and let cr, c? 3 and c?? 3 be numbers such that
+(B.48)
+cw n(2) 0 + n? 0?w? + 2? 3 n(3) 1?w? + n? 1?w? ?cr, s? w? + 2? 3 n(3) r 2?w? ?c? 3,
+cw n(2) 0 + n? 0 2?w? + 2? 3 n(3) 1 2?w? + n? 1 2?w? ?c?? 3.
+Then, for every ??K, the bound (7.19) holds for every v?DS(?), and the lower bound (7.22)
+holds, for every ?? R and every u?X with ?u?L2, with every number c3 ?c? 3 + c?? 3.
+===== Page 65 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 65
+Proof. Let ??K, and let Z0 = W a 0 ?W r and Z1 = W a ? ?W a 0 , so that W a ? ?W r = Z0 + Z1.
+Let ? ? R and u ? X with ?u ? L2; all ?elds are taken at the time ?. For a ?eld a of class
+C1 we have |(a�?)u|?|a||?u| and |(u�?)a|?|?a|op |u| at every point. Hence, by (B.47),
+by H�lder?s inequality with (B.45), and by the last inequality of (B.46),
+(B.49)
+?((Z0 + Z1) �?)u?L2 ? (n? 0 + n? 1 ) ??u?L2 ,
+?(u�?)Z0?L2 ? n(2) 0 ?u?L? ?cw n(2) 0 |u|w,
+?(u�?)Z1?L2 ? n(3) 1 ?u?L6 ? 2? 3 n(3) 1 ??u?L2 .
+By the ?rst inequality of (B.46) and the ?rst of (B.48), the sum of the three right-hand sides
+is at most cr |u|w. For v?DS(?) and almost every ? this applies to u = v(?), and the ?eld on
+the left-hand side of (7.19) is ((Z0 + Z1) �?)v + (v�?)Z0 + (v�?)Z1; squaring and integrating
+over (0, 1), we obtain that it belongs to H and satis?es (7.19).
+The lower bound (7.22) is obtained through the reference pro?le. Let W = W r(?), which
+is of class C1, divergence-free, and bounded with its gradient (Subsection B.1). By (3.2) and
+Plancherel?s identity the second derivatives of u are square integrable. We ?x i and let g = ?ui;
+then g and W �g belong to H1(R3), and ?kgj = ?jgk. Hence
+?
+?
+R3
+(W �?)ui ?uidy =
+?
+R3
+?(W �g) �gdy =
+?
+R3
+?
+j,k
+?kWj gj gkdy + 1 2 ? R3 W �?|g|2 dy.
+The last integral vanishes, because div W = 0, W is bounded and |g|2 ? W 1,1(R3), and the
+integrand of the ?rst is g� S(?) g ??s?|g|2. We sum over i and bound the other term of the
+linearization by H�lder?s inequality with (B.45):
+?
+?
+R3
+(W �?)u� ?udy??s???u?2 L2 , ??? ? R3 (u�?)W � ?udy ???? 2? 3 n(3) r ??u?L2 ??u?L2 .
+Since
+?
+(|?u|2 + 1 4 |?u|2) dy ? 0, the ?rst and the third inequality of (B.46) and the second
+of (B.48) give that the left-hand side of (7.22) with W r in place of W a ? is at least ?c? 3 |u|2 w.
+The di?erence of the two left-hand sides is ?
+?
+[((Z0 + Z1) �?)u + (u�?)Z0 + (u�?)Z1] � ?udy.
+By (B.49) and the Cauchy?Schwarz inequality its absolute value is at most
+(
+n? 0 + n? 1 + 2? 3 n(3) 1 ) ??u?L2 ??u?L2 + cw n(2) 0 |u|w??u?L2 ?c?? 3 |u|2 w,
+by the second and the third inequality of (B.46) and the third of (B.48). Thus (7.22) holds
+with c3 = c? 3 + c?? 3, and hence with every larger number. ?
+The bounds (7.32) to (7.34) for the pairings with the adjoint ?elds are obtained for each
+j ?J separately. For (7.32) one norm of ?j, in L3 or in L2, su?ces.
+Lemma B.10. Let j ?J and n? ? 0. Suppose that n? ? sup???j(?)?L3 and 2? 3 w? n? ? ?aj,
+or that n? ? sup???j(?)?L2 and cw?w? n? ? ?aj. Then (7.32) holds for every ? ?K and every
+v?DS(?).
+Proof. For almost every ? the integral of |(v�?)v�?j| over R3 is at most ?v(?)?L6 ??v(?)?L2 n?
+in the ?rst case and ?v(?)?L???v(?)?L2 n? in the second. By (B.45) and (B.46) this is at most
+2?
+3 w?
+n?|v(?)|2 w or cw?w? n?|v(?)|2 w respectively, hence at most ?aj |v(?)|2 w, and an integration over
+(0, 1) gives (7.32). ?
+For the number aj several ?elds are measured by their pairings with the perturbations. Here
+and in the rest of this subsection
+??
+denotes the integral over (0, 1) � R3 with respect to dyd?.
+We say that a measurable ?eld R on R � R3 of period 1 in ? has the dual bound n if R = R? + R??
+===== Page 66 =====
+66 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+and there are numbers n?, n??? 0 with n? + n??? n such that 2 ?|y| R??H? n? and R?? is of the
+following kind: each of the components R?? 1 + i R?? 2, R?? 1 ?i R?? 2 and R?? 3 is a ?nite sum of terms
+e2?ik??g(y), where k? is an integer and g is a measurable function with an azimuthal wave
+number k, that is, g(R?0 y) = eik?0 g(y) for every angle ?0, with distinct pairs (k?,k) in each
+component, and the sum of the numbers (|k| + 1 2 )?2 ? R3 |y|2|g|2 dy over all the terms, those of
+the ?rst two components counted with the factor 1 2 , is at most n??2.
+Lemma B.11. Let R have the dual bound n, and let v?L2 loc(R; X) have period 1 in ?. Then
+v� R is integrable on (0, 1) � R3, and ???? v� R ??? n ??v?H.
+Proof. For U ?C? c (R3; C) the inequality (B.37) with a = 0, integrated over the rays from the
+origin, gives 1 4 ? R3 |U|2 |y|?2 dy? ? R3 |??U|2 dy, where ?? is the derivative along the rays. This
+contains Hardy?s inequality
+?
+R3 |U|2 |y|?2 dy? 4 ? R3 |?U|2 dy [70, (1.14)], and by density both
+hold for every U ?L6(R3; C) with ?U ?L2. Let R = R? + R?? as in the de?nition. The ?elds
+|y| R? and |y| R?? belong to H, so that v� R is integrable and | ?? v� R?|??|y|?1v?H?|y| R??H?
+n???v?H. For the pairing with R?? we use that a function U ? L6(R3; C) with ?U ? L2 and
+with an azimuthal wave number k satis?es
+(B.50)
+(
+|k| + 1 2 )2 ? R3 |U|2 |y|2 dy? ? R3 |?U|2 dy.
+For k = 0 this is Hardy?s inequality. Let k ?= 0, and let ?rst U be smooth with compact
+support. The relation U(R?0 y) = eik?0 U(y) shows that U vanishes on the y3 axis, and its
+derivative in ?0 is r e? �?U = ikU. In the variables ? = |y|, ? = y3/|y| and ? we have
+r2 = ?2(1 ??2), dy = ?2 d?d?d? and |?U|2 = |??U|2 + ??2(1 ??2) |??U|2 + k2 r?2 |U|2. On
+each half circle on which ? and ? are constant, an integration by parts, in which U vanishes
+at both ends, gives
+? 1
+?1
+(
+(1??2) |??U|2 + k2 |U|2 1 ??2 ) d?? ( k2 +|k| )? 1 ?1 |U|2 d? = ? 1 ?1 (1??2) ?????U + |k|? 1 ??2 U ??? 2 d?? 0.
+Integrated over ? and ?, this is
+?
+R3 (|?U|2 ?|??U|2) dy? (k2 + |k|) ? R3 |U|2 |y|?2 dy, and with
+the inequality for ??U it gives (B.50), since 1 4 + k2 + |k| = (|k| + 1 2 )2. A function U as in the
+statement is the limit, in the norm ??�?L2 , of smooth functions Un with compact support, and
+hence of their means 1 2? ? 2? 0 e?ik?? Un(R??y) d??, which have the wave number k; by Hardy?s
+inequality, (B.50) passes to the limit. Let now u be one of the functions v1 + iv2, v1 ?iv2 and
+v3, let R?? u be the corresponding component of R??, and for integers k? and k let
+uk?,k(y) = 1 2? ? 1 0 ? 2? 0 e?2?ik???ik?? u(?,R??y) d??d?,
+which has the wave number k. The maps u ?? e2?ik??uk?,k are orthogonal projections, with
+orthogonal ranges for distinct pairs (k?,k), for the inner product ?? ?u�??u, which the transla-
+tions in ? and the rotations about the y3 axis preserve; hence ? (k?,k) ??uk?,k?2 L2(R3) ? ?? |?u|2.
+The pairing of u with a term e2?ik??g of R?? u is ? R3 uk?,k �gdy, by a rotation of the variable y,
+and by (B.50) it is at most (|k| + 1 2 )?1 ??uk?,k?L2(R3) ?|y|g?L2(R3) in absolute value. Since
+the pairs (k?,k) of the terms are distinct, the Cauchy?Schwarz inequality gives | ?? u R??u|2 ?
+(n?? u)2 ?? |?u|2, where (n?? u)2 is the sum of the numbers (|k| + 1 2 )?2 ? |y|2|g|2 dy over the terms of
+R?? u. Finally v� R?? is the sum of the three functions u R??u, and |?v|2 that of the three functions
+|?u|2, in both cases with the factor 1 2 for the ?rst two, and the Cauchy?Schwarz inequality
+gives |
+??
+v� R??|? n????v?H. ?
+===== Page 67 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 67
+We ?x j ?J; the numbers and the ?elds Gj, Uj, Fj and qj introduced in this paragraph
+depend on it. Since h? 3 in every term of ?j, the ?elds ?j and ???j are bounded by a constant
+multiple of (1 + |y|)?3, and ??j and ?2?j by constant multiples of (1 + |y|)?4 and (1 + |y|)?5
+(Subsection B.1). The constraints are ?rst replaced by divergence-free ?elds: besides the ?elds
+?l of Subsection B.1 we are given compactly supported ?elds ??1,..., ??n of the form (B.6),
+each with a length, a radial phase and an integer in place of ? of its own, and numbers with
+?? lYjl (?l ? ??l)?H? n? and (? lY 2 jl)1/2 ? nY. We are given two vector ?elds Gj and Uj, a
+?eld Fj of matrices and a scalar qj, all of a form similar to (B.6) with piecewise polynomials of
+the Hermite type, which we do not write out. It gives that Gj and Uj are of class C1, that at
+each time the Laplacians ?Gj and ?Uj, the divergence div FT j of the transpose of Fj and the
+gradient ?qj, in the sense of distributions on R3, are functions, and that, for a constant C,
+(B.51)
+|Gj| + |?Uj| + |Fj| + |qj|?C (1 + |y|)?2, |?Gj|?C (1 + |y|)?3,
+|?Gj| + |?Uj| + | div FT j | + |?qj|?C|y|?1(1 + |y|)?2.
+Here the divergence of a ?eld of matrices is that of Subsection 3.2. With the ?eld W 0 ? of (B.9)
+and the components ?j,k of ?j, let
+(B.52)
+Rj,? = ? 1 S(0) ???j ??j ? 1 2 (y�?)?j ? ??j ? (W 0 ? �?)?j + 3? k=1 ?j,k?W 0 ?,k
++
+n?
+l=1
+Yjl ???l + ?qj + ?Gj + w? ?Uj ? div FT j
+for ??K. Its ?rst line is the formal adjoint, applied to ?j, of the operator v??TS(0)v + (W 0 ?�
+?)v +(v�?)W 0 ?. Thus Rj,? measures by how much ?j fails to solve the adjoint equation about
+W 0 ? with the period S(0) and the right-hand side ?? lYjl ???l, up to a gradient and up to the
+?elds Gj, Uj and Fj, which are paired with ?v and ?v. Let Rj,? have the dual bound nR for
+every ? ?K, let nG ??Gj?H, nU ???Uj?H and nF ??Fj?H, let �?i be numbers that bound
+|?i| on K and ?i > 0 given numbers, and let nv ??(? i?i|Wi ?|2)1/2?j?H for every ??K and
+nd ? (? i?in2 i )1/2, where the ?eld ? k?j,k?Wi ?,k has the dual bound ni for every ??K, and
+let ???j have the dual bound n?.
+Lemma B.12. Let j ?J, and let the ?elds and the numbers above be given. Then, for every
+??K, every v ?DS(?) and every F ?H with F ?TS(?)v + C?v, the bound (7.33) holds with
+every number aj such that
+(B.53)
+(
+n2 G + (w?nU + nF + nR)2 w? )1/2 + 1?w? [(? i �?2 i ?i )1/2 (nv + nd) + (? i |?i| �?i ) n? ]
++ n? + nY c??w? ?aj.
+Proof. Let ??K and S = S(?), let v and F be as in the statement, and write ? for ?j and R
+for Rj,?. The ?eld ? is divergence-free and belongs to H. The ?elds TSv and C?v belong to H
+(Lemmas 7.4 and 7.7), and for ?elds of H the relation ? is the equality of the Leray projections
+(Subsection 7.1). Hence ?F,??H = ?TSv,??H + ?C?v,??H, and we move the operators to ?.
+First,
+(B.54) ?TSv,??H =
+?? [
+v�
+(
+? 1 S ?????? 1 2 (y�?)? ) + ?v�?? ] ,
+===== Page 68 =====
+68 LEVENT ALP�GE AND TRISTAN BUCKMASTER
+in which ??? 1 2 (y�?)? is the transpose of 1 2 + 1 2 y�?. This is the de?nition of TSv in the
+sense of distributions, applied to ? times a cut-o? in y, which is then removed: by the decay
+of ? and (B.45), the functions |v| (|?| + |???| + |y||??|) and |?v| (|?| + |??|) are integrable
+on (0, 1) � R3. Secondly, for almost every ? and every ?eld A ? L2(R3) of matrices with
+div AT ?L6/5(R3),
+(B.55)
+?
+R3
+v(?) � div AT dy = ?
+?
+R3
+?v(?) �Ady,
+by the density of C? c (R3; R3) in X for the norm ??u?L2 (Subsection 3.1) and by (3.1). By the
+decay of ? and (B.51), (B.55) applies to ??, ???l, ?Gj, ?Uj and Fj; to qj times the identity
+matrix, for which its right-hand side vanishes; and to the matrix with the entries W 0 ?,i?k,
+for which it reads
+?
+v � (W 0 ? �?)?dy = ? ? (W 0 ? �?)v �?dy. Moreover ? ?v(?) �?Gdy =
+?
+?
+?v(?) �Gdy for every G?H1(R3; R3); we use this for Gj and for ?l ? ??l.
+We write C?v with W a ? = W 0 ? + ? i?iWi ?, and we use that (v�?)W �? = v�? k?k?Wk
+for a ?eld W of class C1 and that 1 S = 1 S(0) + ? �?. With (B.54) and (B.55) this expresses
+?F,??H as the pairing of v with the ?rst line of (B.52) plus the second line of (B.56) below.
+Substituting for the ?rst line of (B.52), applying (B.55) to the other matrices, and subtracting
+(Y (?) ?(v))j = ? lYjl??v, ?l?H, we obtain
+(B.56)
+?F,??H?
+(
+Y (?) ?(v)
+)
+j =
+??
+v� R ???v, Gj?H + ??v,w??Uj ? Fj?H
++
+?
+i
+?i
+[
+?(Wi ? �?)v,??H +
+??
+v�
+?
+k
+?k?Wi ?,k
+]
+? (?�?)
+??
+v�???
++
+?
+?v,
+?
+l
+Yjl (?l ? ??l)
+?
+H
+?
+?
+?v,
+?
+l
+Yjl (?l ???l)
+?
+H
+.
+The three lines on the right are bounded by the three terms of (B.53), each multiplied by ?v?w.
+By Lemma B.11, the ?rst line is at most nG ??v?H + (w?nU + nF + nR) ??v?H in absolute
+value, which is at most the ?rst term of (B.53) times (??v?2 H + w???v?2 H)1/2 ??v?w. In the
+second line, |? i?iWi ?|? (? i �?2 i/?i)1/2 (? i?i|Wi ?|2)1/2, so that the sum of the ?rst pairings
+is at most (? i �?2 i/?i)1/2 nv ??v?H; by Lemma B.11 the sum of the second ones is at most?
+i �?i ni??v?H? (? i �?2 i/?i)1/2 nd ??v?H, and the last term is at most (? i|?i| �?i) n???v?H.
+The third line is at most n? ??v?H + nY c? ??v?H, by the bound for the ?elds ?i ???i of
+Subsection B.1. Since ??v?H??v?w and ?w???v?H??v?w, this gives (7.33). ?
+The number oj is obtained from an expansion in the ball Br? = {|y|< r?}. For 0 ?i?n
+let Wi 0 be the ?eld Wi ? of (B.9) for ? = 0, and let the function qi of Subsection B.1 be taken
+with the radial phase f. With the second derivatives of Subsection B.1, let
+(B.57)
+F (0) = 1 S(0) ??W 0 0 + 1 2 W 0 0 + 1 2 (y�?)W 0 0 ? ?W 0 0 + (W 0 0 �?)W 0 0
++ ? l?0 l bl + ? ( q0 ? 1 2 |W 0 0 |2) ,
+F (i) = 1 S(0) ??Wi 0 + ?i??W 0 0 + 1 2 Wi 0 + 1 2 (y�?)Wi 0 ? ?Wi 0 + (W 0 0 �?)Wi 0 + (Wi 0 �?)W 0 0
++ ? l?i l bl + ? ( qi ?W 0 0 �Wi 0 ) ,
+F (ii) = ?i??Wi 0 + (Wi 0 �?)Wi 0 ? 1 2 ?|Wi 0|2,
+F (ii?) = ?i??Wi? 0 + ?i???Wi 0 + (Wi 0 �?)Wi? 0 + (Wi? 0 �?)Wi 0 ?? ( Wi 0 �Wi? 0 )
+===== Page 69 =====
+BLOW-UP FOR THE NAVIER?STOKES EQUATIONS 69
+for 1 ?i<i??n, where ?i l are the components of the vector ?i, and let ?F,G?? be the integral
+of F �G over (0, 1) �Br?.
+Lemma B.13. Let j ?J. Let C0 j, C1 ji, C2 jii? and ?C0 j, ?C1 ji, ?C2 jii? be numbers such that, for
+1 ?i?i??n,
+(B.58)
+??C0 j ?Vj �?0 + ?F (0),?j?? ??? ?C0 j, ??C1 ji ?Vj �?i + ?F (i),?j?? ??? ?C1 ji, ??C2 jii? + ?F (ii?),?j?? ??? ?C2 jii?,
+let nout F ??F a ?1|y|>r??H for every ??K and nout j ???j1|y|>r??H, and let
+(B.59)
+oj = |C0 j| + ?C0 j + ( |C1 jj ?dj| + ?C1 jj ) ??j + ?
+i?=j
+(
+|C1 ji| + ?C1 ji ) ??i
++
+?
+i?i?
+(
+|C2 jii?| + ?C2 jii? ) ??i ??i? + nout F nout j ,
+with ??i = ?i for i?J and ??i = ??/|di| otherwise. Then (7.34) holds for every ??K.
+Proof. Let ??K. Since f? vanishes for |y|?r?, the radial phase f?(|y|2) coincides in Br? with
+f(|y|2), with all its derivatives. The ?elds Wi ? and the functions qi depend on the phase only
+through the factors E?,l and the operators Vl of (B.5); hence in R �Br? they coincide, with
+their derivatives, with Wi 0 and with the functions qi for the phase f. In the formula for F a ? of
+Subsection B.1 we substitute W a ? = W 0 0 + ? i?iWi 0, q? = q0 + ? i?iqi, 1/S(?) = 1/S(0) + ?�?
+and ?a(?) = ?0 + ? i?i?i, and we collect the powers of ?: almost everywhere in R �Br?,
+F a ? = F (0) + ?
+i
+?iF (i) + ?
+i?i?
+?i?i?F (ii?).
+The ?elds (B.57) are bounded on (0, 1) �Br? (Subsection B.1), and
+Vj �?a(?) ??F a ?,?j?H?dj ?j = [ Vj �?0 ??F (0),?j?? ] + ?
+i
+?i
+[
+Vj �?i ??F (i),?j?? ] ?dj ?j
+?
+?
+i?i?
+?i?i??F (ii?),?j?? ? ? F a ?1|y|>r?,?j1|y|>r? ? H.
+By (B.58) the ?rst bracket is at most |C0 j| + ?C0 j in absolute value, the coe?cient of ?i is at
+most |C1 ji| + ?C1 ji for i?= j and, with the term ?dj ?j, at most |C1 jj ?dj| + ?C1 jj for i = j, and the
+coe?cient of ?i?i? is at most |C2 jii?|+ ?C2 jii?. The last term is at most nout F nout j . Finally |?i|? ??i,
+by (7.29): for i /?J because d2 i?2 i ? ?2 ?. Hence the left-hand side is at most the number oj
+of (B.59) in absolute value. Since �?? 0, this is (7.34). ?
+The other conditions of a certi?cate are required as they stand: the bounds (7.23) for the
+?eld F a ? of Subsection B.1, which are bounds for the integral over a period and over R3 of
+an explicit function and for N pairings of it; the bound (7.9); the bounds 0 < S(?) ? Smax;
+the invertibility of V; the conditions that Subsections 7.2 and 7.3 impose on the signs of the
+numbers of a certi?cate, among them ? > 0, M > 0 and dj ?= 0; and the inequalities (7.21),
+(7.24) with �? = 0, (7.25) to (7.28), (7.35), (7.36) and (7.37).
+Proposition B.14. Let data of the form of Subsection B.1 be given, with the weights, bounds,
+matrices and numbers of Subsections B.2 to B.4, and suppose that they satisfy the conditions
+of this appendix. Then the set ?, the set K of (7.29), the periods S(?), the ?elds W a ?, W r, bi,
+F a ?, ?i, ek and ?j, the maps ?a and �? ? 0, the weight w ? w?, the matrices V and Y, and
+the numbers of the conditions are a certi?cate in the sense of Section 7.
