@@ -1,0 +1,13 @@
+# Normalise every text file to LF in the repository.
+* text=auto eol=lf
+
+# Windows-native scripts stay CRLF on checkout, LF in the repo.
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# Binary — never touch.
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.zip  binary
