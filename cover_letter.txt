@@ -1,0 +1,25 @@
+Dear Editors,
+
+We submit for consideration in Experimental Mathematics the manuscript
+"An independent Arb/FLINT verifier for the Alpoge-Buckmaster Navier-Stokes
+certificate."
+
+The contribution is a verification interface, not a proof of the
+Navier-Stokes problem. The Alpoge-Buckmaster finite-time blow-up claim
+depends on a numerical certificate whose SHA-256 hash is published but
+whose bytes are not. Without those bytes, no independent party can check
+the central premise. We turn that dependency into a public object: a
+standalone specification of Appendix B, a 128-bit Arb/FLINT verifier with
+a failure probe, and an explicit certificate-to-Lean dependency map.
+
+The work fits Experimental Mathematics because it is computational
+infrastructure for a contested mathematical claim - exactly the kind of
+artifact the journal's scope is designed to host. It is modular,
+reproducible, and useful whether or not the certificate is ever released.
+
+The manuscript is original, is not under consideration elsewhere, and has
+no competing interests. All code and the verifier are released under a
+permissive licence.
+
+Sincerely,
+[your name, affiliation, ORCID]
