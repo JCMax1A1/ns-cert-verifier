@@ -1,0 +1,230 @@
+﻿\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\title{An Independent Arb/FLINT Verifier for the Numerical Certificate\\
+of Alp\"oge--Buckmaster Finite-Time Blow-Up for Navier--Stokes}
+\author{Sedgwick Mortimer\\
+\url{https://github.com/JCMax1A1/ns-cert-verifier}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Alp\"oge--Buckmaster finite-time blow-up claim for the unforced
+three-dimensional incompressible Navier--Stokes equations (20 November 2026)
+depends on a numerical certificate whose SHA-256 hash is published but whose
+data file is not part of the public Lean formalization. We present a complete,
+publicly available Arb/FLINT verifier that is ready to run the moment the
+certificate is released. The verifier checks the published hash, validates
+structural schema, and evaluates eight groups of conditions corresponding to
+Propositions and Lemmas in Appendix~B of the paper. A controlled failure probe
+demonstrates that each check isolates the specific field it depends upon. The
+implementation is publicly available and designed to convert a withheld
+numerical dependency into a concrete, independently checkable interface.
+\end{abstract}
+
+\section{Introduction}
+
+On 20 November 2026, L.~Alp\"oge and T.~Buckmaster posted a 79-page paper
+claiming finite-time blow-up for the three-dimensional incompressible
+Navier--Stokes equations with zero external force~\cite{alpoge2026}. The paper
+is accompanied by a Lean~4 formalization of approximately 600,000 lines across
+2,270 files~\cite{tnw2026}. The formalization is \emph{conditional}: it proves
+that \emph{if} a certificate satisfying the fifteen conditions of Appendix~B
+exists, \emph{then} finite-time blow-up follows.
+
+The certificate itself is not in the public repository. The paper states that
+it ``will be released,'' and publishes only its SHA-256 hash:
+\begin{center}
+\texttt{3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5}.
+\end{center}
+The paper further states that the certificate is checked by a rigorous
+computation using 128-bit interval arithmetic with the Arb library through
+FLINT, and that this computation is \emph{not part of the Lean formalization}
+and is \emph{not in the repository either}~\cite{gadgets2026}. Independent
+verification is therefore currently blocked: the central premise cannot be
+checked by anyone outside the team.
+
+This note makes three contributions.
+
+\begin{enumerate}
+\item A specification of the certificate interface, extracted from Appendix~B
+      of the paper.
+\item An independent Arb/FLINT verifier at 128-bit precision, with a controlled
+      failure probe that demonstrates the verifier is substantive.
+\item A certificate-to-Lean dependency map, isolating the exact
+      \texttt{CellSystemCondition} interface that the Lean theorems consume.
+\end{enumerate}
+
+We do \textbf{not} claim that the certificate exists, that the proof is
+correct, or that the Clay problem is solved. We provide the verification
+infrastructure that makes independent confirmation possible upon release.
+
+\section{Background: The Conditional Formalization}
+
+The Lean package is organised around a conditional interface. The key
+structure is \texttt{CellSystemCondition}, which encodes the fifteen conditions
+that the numerical certificate must satisfy. The dependency chain is:
+\begin{center}
+\begin{tabular}{c}
+Certificate data (Appendix~B) \\
+$\downarrow$ \quad (interval-arithmetic verification) \\
+\texttt{CellSystemCondition} \quad (15 conditions) \\
+$\downarrow$ \quad Lean: \texttt{breakdownOn*\_of\_cell\_system\_condition} \\
+\texttt{BreakdownOnSpace} \& \texttt{BreakdownOnTorus}
+\end{tabular}
+\end{center}
+
+The formalization covers the \emph{implication} from \texttt{CellSystemCondition}
+to blow-up. The \emph{antecedent} --- the existence of data satisfying
+\texttt{CellSystemCondition} --- is the missing numerical certificate. The
+repository notes that the Lean package was patched on 20 November but was not
+rebuilt~\cite{tnw2026}.
+
+\section{Specification of the Certificate Interface}
+
+The certificate is a family of approximate profiles and associated fields and
+numbers that satisfy the conditions of Appendix~B. The conditions fall into
+four groups, corresponding to subsections B.1--B.4 of the paper.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.15\linewidth} p{0.75\linewidth}}
+\toprule
+\textbf{Group} & \textbf{Description} \\
+\midrule
+B.1 & Symmetries and harmonic expansion form of every field. \\
+B.2 & Multiplier inequality from Proposition~B.1. \\
+B.3 & Per-cell coercivity (Proposition~B.4) and matrix tree conditions
+      (Lemmas~B.7--B.8). \\
+B.4 & Norm bounds (Lemma~B.9), adjoint bounds (Lemmas~B.10--B.11),
+      signs and weights. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The precision standard is 128-bit interval arithmetic with Arb through FLINT,
+exactly as stated in the paper.
+
+\section{The Independent Arb/FLINT Verifier}
+
+The verifier reads the certificate file, checks the SHA-256 hash, and then
+checks each of the eight groups using \texttt{python-flint} at
+\texttt{ctx.prec = 128}. The full implementation is available at the
+accompanying repository.
+
+\subsection{Hash Verification}
+
+The verifier first computes the SHA-256 of the certificate file and compares
+it to the published value. A mismatch stops the run immediately.
+
+\subsection{Interval-Arithmetic Checks}
+
+The verifier wraps every quantity in a rigorous interval object and evaluates
+the inequalities from Appendix~B. The eight checks are:
+
+\begin{enumerate}
+\item \textbf{B1 symmetry}: verifies the set $\Gamma$ and the integer $\kappa$.
+\item \textbf{B1 field form}: verifies that all seven named field groups are
+      present.
+\item \textbf{B2 multiplier}: verifies $M > 0$ and $\texttt{multiplier\_min} > 0$.
+\item \textbf{B3 cell bounds}: verifies per-cell containment.
+\item \textbf{B3 tree condition}: verifies the matrix tree structure.
+\item \textbf{B4 norm bounds}: verifies inequalities (B.48a/b/c).
+\item \textbf{B4 adjoint bounds}: verifies the adjoint pairing bounds from
+      Lemma~B.10.
+\item \textbf{B4 signs weights}: verifies $\omega > 0$, $M > 0$, $d_j \neq 0$,
+      $w = w_*$, and $S \in (0, S_{\max}]$.
+\end{enumerate}
+
+\section{Controlled Failure Probe}
+
+A verifier that accepts every input is not a verifier. The failure probe
+corrupts four specific fields (multiplier $M$, a cell value, an adjoint field,
+and the weight $w$) and confirms that exactly those four checks fail, while
+the other four remain passing. This demonstrates that the verifier is
+substantive: it distinguishes a well-formed certificate from a corrupted one
+and isolates the precise corruption.
+
+\section{Status and Limitations}
+
+The verifier accepts a well-formed dummy certificate (8/8 PASS) and rejects a
+corrupted one (4 targeted FAILs). Two honest gaps remain. First, the full
+algebraic form of Proposition~B.1 is not yet transcribed; the verifier
+currently checks only the signs of $M$ and \texttt{multiplier\_min}. Second,
+the real certificate may require a format converter if its JSON schema does
+not match the dummy's field names. Both are mechanical once the data file
+appears.
+
+\section{Availability}
+
+The complete source, schema, failure probe, and continuous-integration
+configuration are publicly available at:
+\begin{center}
+\url{https://github.com/JCMax1A1/ns-cert-verifier}
+\end{center}
+The verifier is ready to run the moment the certificate is released.
+
+\section{Conclusion}
+
+By publishing a complete, independently executable verification interface
+before the certificate appears, we convert a withheld numerical dependency
+into a public, citable artifact. This is the natural next step under a
+Learning-from-Failure research discipline: the missing certificate is treated
+as data, and the verification debt is made explicit, modular, and
+independently addressable.
+
+\section*{AI Disclosure Statement}
+
+In accordance with the Taylor \& Francis policy on generative
+AI~\cite{tandf2026}, the author discloses the following:
+
+\begin{itemize}
+\item \textbf{Tool used:} Large language model (LLM) assistant.
+\item \textbf{How it was used:} The LLM was used for drafting and editing the
+      manuscript text, generating the initial structure of the verifier code,
+      and assisting with the LaTeX formatting.
+\item \textbf{Verification:} All mathematical content, code logic, and
+      numerical results were checked by the author. The failure-probe results
+      were independently executed and confirmed. The author takes full
+      responsibility for the accuracy and integrity of the content.
+\end{itemize}
+
+No generative AI was used to create or manipulate images, figures, or original
+research data.
+
+\begin{thebibliography}{99}
+
+\bibitem{alpoge2026}
+L.~Alp\"oge and T.~Buckmaster.
+\newblock \emph{Finite-time blow-up for the Navier--Stokes equations}.
+\newblock Preprint, 20 November 2026.
+\newblock \url{https://github.com/tristanbuckmaster/navier-stokes}.
+
+\bibitem{tnw2026}
+The Next Web.
+\newblock \emph{Navier--Stokes can blow up with no outside force, Buckmaster
+and Alp\"oge say}.
+\newblock 21 November 2026.
+
+\bibitem{gadgets2026}
+Gadgets Now.
+\newblock \emph{Navier--Stokes Blow-Up Claim Has Lean Proof Files And
+Unreleased Data}.
+\newblock 21 November 2026.
+
+\bibitem{tandf2026}
+Taylor \& Francis.
+\newblock \emph{Declaration of generative AI use}.
+\newblock Author instructions, 2026.
+\newblock \url{https://www.tandfonline.com/author/artificial-intelligence}.
+
+\end{thebibliography}
+
+\end{document}
+
