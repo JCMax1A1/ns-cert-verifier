@@ -177,3 +177,34 @@ def test_signs_evidence_label(good_cert):
     assert r.passed is True
     assert "asserted by input" in r.evidence
     assert "interval arithmetic" in r.evidence
+def test_check_coverage_map(good_cert):
+    """Document known uncovered fields; fail only on regression (new gaps)."""
+    KNOWN_UNCOVERED = {
+        "residual_norm", "residual_threshold", "decay_at_infinity", "gradient_decay",
+        "layer_decomposition", "multiplier_density", "contraction_ratio", "multiplier_min",
+        "fixed_point_ball", "weak_topology_closure", "symmetries", "S", "adjoint_fields",
+        "tree.nodes.0.N_matrix", "d_j",
+    }
+    def is_known_uncovered(desc):
+        if ":" not in desc:
+            return False
+        path = desc.split(":", 1)[1]
+        return any(path == p or path.startswith(p + ".") for p in KNOWN_UNCOVERED)
+
+    caught, missed = [], []
+    for desc, mutated in mutations(good_cert):
+        was_caught = False
+        for _name, fn in v.CHECKS:
+            try:
+                r = fn(mutated)
+            except Exception:
+                was_caught = True
+                break
+            if (isinstance(r, v.CheckResult) and not r.passed) or (isinstance(r, bool) and not r):
+                was_caught = True
+                break
+        (caught if was_caught else missed).append(desc)
+
+    new_gaps = [d for d in missed if not is_known_uncovered(d)]
+    assert not new_gaps, "New uncovered fields (extend KNOWN_UNCOVERED or add a check): " + repr(new_gaps)
+    print(f"\n  Coverage: {len(caught)} caught, {len(missed)} known-uncovered")

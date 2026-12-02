@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 import argparse, hashlib, json, sys
 EXPECTED_HASH = "3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5"
 try:
@@ -14,9 +14,9 @@ if HAVE_FLINT:
         def __init__(self, lo, hi=None):
             if isinstance(lo, Iv):
                 self.lo = lo.lo; self.hi = lo.hi; return
-            if isinstance(lo, _arb_raw):
-                self.lo = lo; self.hi = lo; return
             if hi is None:
+                if isinstance(lo, _arb_raw):
+                    self.lo = lo; self.hi = lo; return
                 if isinstance(lo, str):
                     s = lo.strip()
                     if s.startswith("[") and s.endswith("]"):
