@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 import argparse, hashlib, json, sys
 EXPECTED_HASH = "3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5"
 try:
@@ -268,6 +268,7 @@ def main():
     sys.exit(0 if run(a.certificate, "structural" if a.structural else "full", a.skip_hash) else 1)
 if __name__ == "__main__":
     main()
+
 
 
 
