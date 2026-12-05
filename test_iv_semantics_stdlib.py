@@ -140,7 +140,18 @@ class IntervalSemanticsTests(unittest.TestCase):
         a = VERIFIER.Iv("[0.78, 0.78]")
         b = VERIFIER.Iv("[0.780, 0.780]")
         self.assertTrue(a == b)
-        self.assertFalse(VERIFIER.Iv("[0.78, 0.79]") == VERIFIER.Iv("[0.78, 0.79]"))
+        same_interval_a = VERIFIER.Iv("[0.78, 0.79]")
+        same_interval_b = VERIFIER.Iv("[0.78, 0.79]")
+        self.assertTrue(same_interval_a == same_interval_b)
+        self.assertFalse(same_interval_a.same_exact_point(same_interval_b))
+
+    def test_interval_equality_is_reflexive_and_compares_enclosures(self):
+        a = VERIFIER.Iv(FakeArb(Fraction("0.9"), Fraction("1.1")))
+        b = VERIFIER.Iv(FakeArb(Fraction("0.9"), Fraction("1.1")))
+        self.assertEqual(a, a)
+        self.assertEqual(a, b)
+        self.assertFalse(a.same_exact_point(b))
+        self.assertFalse(a.provably_disjoint(b))
 
     def test_distinct_high_precision_points_do_not_collapse_to_float(self):
         a = VERIFIER.Iv("1")
@@ -149,12 +160,14 @@ class IntervalSemanticsTests(unittest.TestCase):
         self.assertFalse(a == b)
         self.assertTrue(a != b)
 
-    def test_inequality_requires_disjoint_enclosures(self):
+    def test_inequality_operator_is_complement_and_disjointness_is_explicit(self):
         overlaps_one = VERIFIER.Iv("[1 +/- 0.1, 1 +/- 0.1]")
         lies_above_one = VERIFIER.Iv("[2 +/- 0.1, 2 +/- 0.1]")
-        self.assertFalse(overlaps_one != 1)
         self.assertFalse(overlaps_one == 1)
+        self.assertTrue(overlaps_one != 1)
+        self.assertFalse(overlaps_one.provably_disjoint(1))
         self.assertTrue(lies_above_one != 1)
+        self.assertTrue(lies_above_one.provably_disjoint(1))
 
     def test_explicit_comparison_predicates(self):
         point = VERIFIER.Iv("1")

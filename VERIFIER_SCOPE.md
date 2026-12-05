@@ -22,15 +22,15 @@ validity is not itself a completed verification layer.
 
 ## Interval semantics
 
-The Iv wrapper follows a conservative three-valued contract:
+The Iv wrapper separates ordinary enclosure comparison from mathematical proof predicates:
 
-- x == y is true only when exact rational point inputs (or exact Arb point
-  endpoints) prove the same singleton value.
-- x != y is true only when the two interval enclosures are disjoint.
-- Overlapping or undecidable enclosures return false for both predicates.
+- `x == y` compares the represented lower and upper enclosures and is reflexive; it is not a proof that the underlying exact values coincide.
+- `x != y` is the logical complement of `==`; it is not a proof that two enclosures are disjoint.
+- `same_exact_point()` returns true only when both enclosures prove the same singleton value.
+- `provably_disjoint()` returns true only when the two closed enclosures are separated.
+- Overlapping enclosures therefore make both explicit proof predicates false, even though `x != y` may be true for distinct overlapping enclosures.
 - All input Arb balls are converted to outward lower/upper endpoints.
-- Addition and square root round outward; multiplication takes an Arb hull of
-  all four endpoint products.
+- Addition and square root round outward; multiplication takes an Arb hull of all four endpoint products.
 - Python floats and booleans are rejected as proof-critical numeric inputs.
 
 This deliberately prefers a false negative to accepting an unproved equality

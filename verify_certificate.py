@@ -15,10 +15,10 @@ if HAVE_FLINT:
     class Iv:
         """Closed interval with outward-rounded Arb endpoints.
 
-        Equality proves equality of exact point values.  Inequality proves
-        disjointness; overlapping enclosures are deliberately undecidable.
-        This is a three-valued interval comparison contract, not Python's
-        usual logical complement between == and !=.
+        Equality compares represented enclosures and is reflexive. Use
+        same_exact_point() to prove both enclosures are the same singleton,
+        and provably_disjoint() to prove separation. Ordering operators are
+        also proof predicates and may be false when enclosures overlap.
         """
         __slots__ = ("lo", "hi", "_exact_bounds")
 
@@ -118,7 +118,7 @@ if HAVE_FLINT:
             o = iv(o)
             return self.lo >= o.hi
 
-        def provably_same_point(self, o):
+        def same_exact_point(self, o):
             """Return True only when both enclosures prove the same singleton."""
             o = iv(o)
             if self._exact_bounds is not None and o._exact_bounds is not None:
@@ -127,22 +127,26 @@ if HAVE_FLINT:
                 return a == b and c == d and a == c
             return self.lo == self.hi and o.lo == o.hi and self.lo == o.lo
 
+        def provably_same_point(self, o):
+            """Backward-compatible alias for same_exact_point()."""
+            return self.same_exact_point(o)
+
         def provably_disjoint(self, o):
             """Return True only when the two closed enclosures are disjoint."""
             o = iv(o)
             return self.hi < o.lo or o.hi < self.lo
 
         def __eq__(self, o):
+            """Compare represented interval enclosures, not exact-point identity."""
             try:
-                return self.provably_same_point(o)
+                o = iv(o)
+                return self.lo == o.lo and self.hi == o.hi
             except Exception:
                 return False
 
         def __ne__(self, o):
-            try:
-                return self.provably_disjoint(o)
-            except Exception:
-                return False
+            """Return the logical complement of represented-enclosure equality."""
+            return not self.__eq__(o)
 
         def __add__(self, o):
             o = iv(o)
