@@ -105,12 +105,7 @@ class FakeArb:
         return self.lo == self.hi == other.lo == other.hi
 
     def __ne__(self, other):
-        if not isinstance(other, FakeArb):
-            try:
-                other = FakeArb(other)
-            except Exception:
-                return False
-        return self.hi < other.lo or other.hi < self.lo
+        return not self.__eq__(other)
 
     def __float__(self):
         return float((self.lo + self.hi) / 2)
@@ -149,12 +144,14 @@ class IntervalSemanticsTests(unittest.TestCase):
         self.assertFalse(a == b)
         self.assertTrue(a != b)
 
-    def test_inequality_requires_disjoint_enclosures(self):
+    def test_inequality_operator_is_complement_and_disjointness_is_explicit(self):
         overlaps_one = VERIFIER.Iv("[1 +/- 0.1, 1 +/- 0.1]")
         lies_above_one = VERIFIER.Iv("[2 +/- 0.1, 2 +/- 0.1]")
-        self.assertFalse(overlaps_one != 1)
+        self.assertTrue(overlaps_one != 1)
         self.assertFalse(overlaps_one == 1)
+        self.assertFalse(overlaps_one.provably_disjoint(1))
         self.assertTrue(lies_above_one != 1)
+        self.assertTrue(lies_above_one.provably_disjoint(1))
 
     def test_explicit_comparison_predicates(self):
         point = VERIFIER.Iv("1")

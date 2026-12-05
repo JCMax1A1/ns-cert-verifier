@@ -68,9 +68,15 @@ def test_distinct_high_precision_points_do_not_collapse_to_float():
     assert a != b
 
 
-def test_inequality_requires_disjoint_enclosures():
-    assert not (v.Iv("[0.9, 1.1]") != 1)
-    assert v.Iv("[1.9, 2.1]") != 1
+def test_string_interval_inequality_uses_complement_and_explicit_disjointness():
+    overlapping = v.Iv("[0.9, 1.1]")
+    assert not (overlapping == 1)
+    assert overlapping != 1
+    assert not overlapping.provably_disjoint(1)
+
+    separated = v.Iv("[1.9, 2.1]")
+    assert separated != 1
+    assert separated.provably_disjoint(1)
 
 
 def test_multiplication_hulls_all_endpoint_products():
@@ -93,8 +99,8 @@ def test_binary_float_input_is_rejected():
 def test_high_precision_ball_equality_is_not_float_equality():
     from flint import arb as flint_arb
 
-    a = Iv(flint_arb("1 +/- 1e-30"))
-    b = Iv(flint_arb("1 +/- 2e-30"))
+    a = v.Iv(flint_arb("1 +/- 1e-30"))
+    b = v.Iv(flint_arb("1 +/- 2e-30"))
     assert float(a.lo) == float(b.lo)
     assert a != b
     assert not a.provably_disjoint(b)
@@ -103,7 +109,7 @@ def test_high_precision_ball_equality_is_not_float_equality():
 def test_multiplication_hulls_overlapping_arb_endpoint_balls():
     from flint import arb as flint_arb
 
-    a = Iv(flint_arb("1 +/- 0.1"), flint_arb("1.1 +/- 0.1"))
+    a = v.Iv(flint_arb("1 +/- 0.1"), flint_arb("1.1 +/- 0.1"))
     product = a * a
     assert not product.provably_disjoint(arb("0.81"))
     assert not product.provably_disjoint(arb("1.44"))
