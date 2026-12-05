@@ -14,5 +14,12 @@ jobs:
       - run: python make_dummy_certificate.py
       - run: python verify_certificate.py dummy_certificate.json --structural --skip-hash
       - run: python failure_probe.py dummy_certificate.json
-      - run: python verify_certificate.py corrupted.json --full --skip-hash || true
+      - name: Require the corrupted negative control to be rejected
+        run: |
+          if python verify_certificate.py corrupted.json --full --skip-hash; then
+            echo "::error::The verifier accepted a deliberately corrupted certificate"
+            exit 1
+          fi
+      - name: Run exact-rational interval semantics regressions
+        run: python -m unittest -v test_iv_semantics_stdlib
       - run: pytest -q
