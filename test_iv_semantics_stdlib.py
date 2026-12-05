@@ -11,6 +11,7 @@ from pathlib import Path
 from types import ModuleType, SimpleNamespace
 import sys
 import unittest
+from unittest.mock import patch
 
 
 class FakeArb:
@@ -121,13 +122,13 @@ class FakeArb:
 fake_flint = ModuleType("flint")
 fake_flint.arb = FakeArb
 fake_flint.ctx = SimpleNamespace(prec=128)
-sys.modules["flint"] = fake_flint
 
 HERE = Path(__file__).resolve().parent
 SPEC = spec_from_file_location("verifier_under_test", HERE / "verify_certificate.py")
 VERIFIER = module_from_spec(SPEC)
 sys.modules[SPEC.name] = VERIFIER
-SPEC.loader.exec_module(VERIFIER)
+with patch.dict(sys.modules, {"flint": fake_flint}):
+    SPEC.loader.exec_module(VERIFIER)
 
 
 class IntervalSemanticsTests(unittest.TestCase):
