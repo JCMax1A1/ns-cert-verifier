@@ -207,6 +207,25 @@ class IntervalSemanticsTests(unittest.TestCase):
         result = VERIFIER.b4_signs_weights(cert)
         self.assertFalse(result.passed)
 
+    def test_adjoint_bounds_reject_unknown_norm_label(self):
+        cert = {
+            "w_star": "1",
+            "c_w": "1",
+            "adjoint_fields": [{"n_psi": "0", "a_tilde_j": "1", "norm": "L4"}],
+        }
+        result = VERIFIER.b4_adjoint_bounds(cert)
+        self.assertFalse(result.passed)
+        self.assertEqual(result.evidence, "invalid norm label")
+
+    def test_adjoint_bounds_accept_documented_norm_labels(self):
+        for norm in ("L3", "L2"):
+            cert = {
+                "w_star": "1",
+                "c_w": "1",
+                "adjoint_fields": [{"n_psi": "0", "a_tilde_j": "1", "norm": norm}],
+            }
+            self.assertTrue(VERIFIER.b4_adjoint_bounds(cert).passed)
+
     def test_multiplication_uses_a_hull_not_undecidable_min_max(self):
         a = VERIFIER.Iv(FakeArb(0, 1), FakeArb(2, 1))  # enclosure [-1, 3]
         product = a * a

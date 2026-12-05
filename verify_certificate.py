@@ -288,8 +288,11 @@ def b4_adjoint_bounds(cert):
     ws = arb(cert["w_star"]); cw = arb(cert["c_w"])
     sws = ws.sqrt(); two3 = arb(2)*arb(3).sqrt()
     for j, d in enumerate(cert.get("adjoint_fields", [])):
-        np = arb(d["n_psi"]); at = arb(d["a_tilde_j"])
         norm = d.get("norm", "L3")
+        if norm not in ("L3", "L2"):
+            print(f"    FAIL: adjoint j={j}: unsupported norm label {norm!r}")
+            return CheckResult(False, "invalid norm label", f"adjoint {j}: {norm!r}")
+        np = arb(d["n_psi"]); at = arb(d["a_tilde_j"])
         lhs = two3*ws*np if norm == "L3" else cw*sws*np
         if not (lhs <= at):
             print(f"    FAIL: adjoint j={j} ({norm}): {lhs} > {at}"); return CheckResult(False,"inequality verified by interval arithmetic",f"adjoint {j}")

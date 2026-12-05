@@ -13,7 +13,7 @@ run through this checker.
 | B3 cell bounds | Each supplied lower/value/upper triple is ordered | Complete cell coverage, correct indexing, and every Appendix B cell inequality |
 | B3 tree condition | Nonempty nodes and an N_matrix key on each | Matrix dimensions, entries, symmetry, positivity/order, and tree aggregation inequalities |
 | B4 norm bounds | Three scalar inequalities (B.48a–c) | Provenance and completeness of all constants and norm estimates |
-| B4 adjoint bounds | Supplied scalar inequalities for listed adjoint fields | Completeness of the adjoint list and its coupling to the formal hypotheses |
+| B4 adjoint bounds | Supplied scalar inequalities for listed adjoint fields; only `L3` and `L2` norm tags are accepted | Completeness of the adjoint list and its coupling to the formal hypotheses |
 | B4 signs/weights | Exact point equality for w = w_star; positivity; interval exclusion of zero for d_j; supplied S-bounds | V_invertible is still an input assertion; full matrix and coupling checks are absent |
 
 The structural mode checks only the presence of eleven top-level keys. The
