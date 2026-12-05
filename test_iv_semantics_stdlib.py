@@ -257,5 +257,23 @@ class IntervalSemanticsTests(unittest.TestCase):
         self.assertFalse(VERIFIER.b4_signs_weights(cert).passed)
 
 
+    def test_exact_rational_binary64_collision_is_not_exact_equality(self):
+        from fractions import Fraction
+
+        w_star = Fraction(39, 50)
+        w_one = w_star + Fraction(1, 2**60)
+        a = VERIFIER.Iv(str(w_star))
+        b = VERIFIER.Iv(str(w_one))
+
+        # Both endpoints collide after binary64 conversion, but the exact
+        # rational point intervals are distinct and provably disjoint.
+        self.assertEqual(float(a.lo), 0.78)
+        self.assertEqual(float(b.lo), 0.78)
+        self.assertEqual(float(a.hi), 0.78)
+        self.assertEqual(float(b.hi), 0.78)
+        self.assertFalse(a == b)
+        self.assertTrue(a.provably_disjoint(b))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

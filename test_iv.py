@@ -120,3 +120,20 @@ def test_inequality_operator_is_complement_and_disjointness_is_explicit():
     separated = v.arb("[2,3]")
     assert separated != 1
     assert separated.provably_disjoint(1)
+
+
+def test_exact_rational_binary64_collision_is_not_exact_equality():
+    from fractions import Fraction
+
+    ctx.prec = 256
+    w_star = Fraction(39, 50)
+    w_one = w_star + Fraction(1, 2**60)
+    a = v.Iv(str(w_star))
+    b = v.Iv(str(w_one))
+
+    # The old float-endpoint equality would accept this pair incorrectly.
+    assert float(a.lo) == float(b.lo) == 0.78
+    assert float(a.hi) == float(b.hi) == 0.78
+    assert a != b
+    assert not a.provably_same_point(b)
+    assert a.provably_disjoint(b)
