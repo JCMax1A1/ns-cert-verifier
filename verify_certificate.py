@@ -9,46 +9,179 @@ except ImportError:
     HAVE_FLINT = False
 
 if HAVE_FLINT:
+    from fractions import Fraction
+    from math import isqrt
+
     class Iv:
-        __slots__ = ("lo", "hi")
+        """Closed interval with outward-rounded Arb endpoints.
+
+        Equality proves equality of exact point values. Python's != is the
+        logical complement of == and does not prove disjointness. Proofs of
+        separation must call provably_disjoint. Overlapping enclosures can be
+        neither provably equal nor provably disjoint, even though != is true
+        when equality is unproved.
+        """
+        __slots__ = ("lo", "hi", "_exact_bounds")
+
+        @staticmethod
+        def _exact_rational(value):
+            if isinstance(value, bool) or isinstance(value, float):
+                return None
+            if isinstance(value, int):
+                return Fraction(value)
+            if isinstance(value, str):
+                s = value.strip()
+                if "+/-" in s or "±" in s:
+                    return None
+                try:
+                    return Fraction(s)
+                except (ValueError, ZeroDivisionError):
+                    return None
+            return None
+
+        @staticmethod
+        def _ball(value):
+            if isinstance(value, _arb_raw):
+                return value
+            if isinstance(value, (bool, float)):
+                raise TypeError("use an exact integer or decimal/rational string, not bool/float")
+            return _arb_raw(str(value))
+
+        @staticmethod
+        def _sqrt_exact(value):
+            if value < 0:
+                return None
+            n = isqrt(value.numerator)
+            d = isqrt(value.denominator)
+            if n * n == value.numerator and d * d == value.denominator:
+                return Fraction(n, d)
+            return None
+
         def __init__(self, lo, hi=None):
             if isinstance(lo, Iv):
-                self.lo = lo.lo; self.hi = lo.hi; return
-            if hi is None:
-                if isinstance(lo, _arb_raw):
-                    self.lo = lo; self.hi = lo; return
-                if isinstance(lo, str):
-                    s = lo.strip()
-                    if s.startswith("[") and s.endswith("]"):
-                        p = s[1:-1].split(",")
-                        self.lo = _arb_raw(p[0].strip())
-                        self.hi = _arb_raw(p[1].strip())
-                    else:
-                        a = _arb_raw(s); self.lo = a; self.hi = a
-                else:
-                    a = _arb_raw(str(lo)); self.lo = a; self.hi = a
+                if hi is not None:
+                    raise TypeError("an Iv copy cannot take a second endpoint")
+                self.lo = lo.lo
+                self.hi = lo.hi
+                self._exact_bounds = lo._exact_bounds
+                return
+
+            exact_bounds = None
+            if hi is None and isinstance(lo, str) and lo.strip().startswith("[") and lo.strip().endswith("]"):
+                parts = lo.strip()[1:-1].split(",", 1)
+                if len(parts) != 2:
+                    raise ValueError("interval text must contain exactly two endpoints")
+                low_text, high_text = (part.strip() for part in parts)
+                low_ball = self._ball(low_text)
+                high_ball = self._ball(high_text)
+                self.lo = low_ball.lower()
+                self.hi = high_ball.upper()
+                qlo = self._exact_rational(low_text)
+                qhi = self._exact_rational(high_text)
+                if qlo is not None and qhi is not None and qlo <= qhi:
+                    exact_bounds = (qlo, qhi)
+            elif hi is None:
+                ball = self._ball(lo)
+                self.lo = ball.lower()
+                self.hi = ball.upper()
+                q = self._exact_rational(lo)
+                if q is not None:
+                    exact_bounds = (q, q)
             else:
-                self.lo = lo if isinstance(lo, _arb_raw) else _arb_raw(str(lo))
-                self.hi = hi if isinstance(hi, _arb_raw) else _arb_raw(str(hi))
-        def __lt__(self, o): o = iv(o); return self.hi < o.lo
-        def __le__(self, o): o = iv(o); return self.hi <= o.lo
-        def __gt__(self, o): o = iv(o); return self.lo > o.hi
-        def __ge__(self, o): o = iv(o); return self.lo >= o.hi
+                low_ball = self._ball(lo)
+                high_ball = self._ball(hi)
+                self.lo = low_ball.lower()
+                self.hi = high_ball.upper()
+                qlo = self._exact_rational(lo)
+                qhi = self._exact_rational(hi)
+                if qlo is not None and qhi is not None and qlo <= qhi:
+                    exact_bounds = (qlo, qhi)
+
+            if not self.lo.is_finite() or not self.hi.is_finite():
+                raise ValueError("interval endpoints must be finite")
+            if not (self.lo <= self.hi):
+                raise ValueError("interval endpoints are reversed or cannot be ordered")
+            self._exact_bounds = exact_bounds
+
+        def __lt__(self, o):
+            o = iv(o)
+            return self.hi < o.lo
+
+        def __le__(self, o):
+            o = iv(o)
+            return self.hi <= o.lo
+
+        def __gt__(self, o):
+            o = iv(o)
+            return self.lo > o.hi
+
+        def __ge__(self, o):
+            o = iv(o)
+            return self.lo >= o.hi
+
+        def provably_same_point(self, o):
+            """Return True only when both enclosures prove the same singleton."""
+            o = iv(o)
+            if self._exact_bounds is not None and o._exact_bounds is not None:
+                a, b = self._exact_bounds
+                c, d = o._exact_bounds
+                return a == b and c == d and a == c
+            return self.lo == self.hi and o.lo == o.hi and self.lo == o.lo
+
+        def provably_disjoint(self, o):
+            """Return True only when the two closed enclosures are disjoint."""
+            o = iv(o)
+            return self.hi < o.lo or o.hi < self.lo
+
         def __eq__(self, o):
-            try: o = iv(o)
-            except Exception: return False
-            return float(self.lo) == float(o.lo) and float(self.hi) == float(o.hi)
-        def __ne__(self, o): return not self.__eq__(o)
+            try:
+                return self.provably_same_point(o)
+            except Exception:
+                return False
+
+        def __ne__(self, o):
+            return not self.__eq__(o)
+
         def __add__(self, o):
-            o = iv(o); return Iv(self.lo + o.lo, self.hi + o.hi)
-        def __radd__(self, o): return self.__add__(o)
+            o = iv(o)
+            result = Iv((self.lo + o.lo).lower(), (self.hi + o.hi).upper())
+            if self._exact_bounds is not None and o._exact_bounds is not None:
+                a, b = self._exact_bounds
+                c, d = o._exact_bounds
+                result._exact_bounds = (a + c, b + d)
+            return result
+
+        def __radd__(self, o):
+            return self.__add__(o)
+
         def __mul__(self, o):
             o = iv(o)
-            c = [self.lo*o.lo, self.lo*o.hi, self.hi*o.lo, self.hi*o.hi]
-            return Iv(min(c), max(c))
-        def __rmul__(self, o): return self.__mul__(o)
-        def sqrt(self): return Iv(self.lo.sqrt(), self.hi.sqrt())
-        def __repr__(self): return "[%s, %s]" % (self.lo, self.hi)
+            products = [self.lo * o.lo, self.lo * o.hi, self.hi * o.lo, self.hi * o.hi]
+            hull = products[0]
+            for product in products[1:]:
+                hull = hull.union(product)
+            result = Iv(hull.lower(), hull.upper())
+            if self._exact_bounds is not None and o._exact_bounds is not None:
+                a, b = self._exact_bounds
+                c, d = o._exact_bounds
+                values = (a * c, a * d, b * c, b * d)
+                result._exact_bounds = (min(values), max(values))
+            return result
+
+        def __rmul__(self, o):
+            return self.__mul__(o)
+
+        def sqrt(self):
+            result = Iv(self.lo.sqrt().lower(), self.hi.sqrt().upper())
+            if self._exact_bounds is not None:
+                lo = self._sqrt_exact(self._exact_bounds[0])
+                hi = self._sqrt_exact(self._exact_bounds[1])
+                if lo is not None and hi is not None:
+                    result._exact_bounds = (lo, hi)
+            return result
+
+        def __repr__(self):
+            return "[%s, %s]" % (self.lo, self.hi)
     def arb(x):
         return x if isinstance(x, Iv) else Iv(x)
     def iv(x):
@@ -159,8 +292,8 @@ def b4_signs_weights(cert):
     w = arb(cert["w"])
     ws = arb(cert["w_star"])
 
-    if not (w == ws):
-        print(f"    FAIL: w={w} != w*={ws}")
+    if not w.provably_same_point(ws):
+        print(f"    FAIL: w={w} is not provably the same point as w*={ws}")
         return CheckResult(False,
                           "inequality verified by interval arithmetic",
                           "w == w_star")
@@ -178,7 +311,7 @@ def b4_signs_weights(cert):
                           "M > 0")
 
     for j, dj in enumerate(cert["d_j"]):
-        if not (arb(dj) != 0):
+        if not arb(dj).provably_disjoint(0):
             print(f"    FAIL: d_{j}=0")
             return CheckResult(False,
                               "inequality verified by interval arithmetic",
