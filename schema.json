@@ -11,6 +11,18 @@
     "symmetries"
   ],
   "properties": {
+    "adjoint_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["n_psi", "a_tilde_j"],
+        "properties": {
+          "n_psi": {"type": "string"},
+          "a_tilde_j": {"type": "string"},
+          "norm": {"type": "string", "enum": ["L3", "L2"]}
+        }
+      }
+    },
     "residual_norm":      {"type": "string"},
     "residual_threshold": {"type": "string"},
     "decay_at_infinity":  {"type": "string"},
