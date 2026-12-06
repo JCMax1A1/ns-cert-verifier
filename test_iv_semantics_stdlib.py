@@ -4,6 +4,7 @@ The fake backend is an exact Fraction interval model.  It tests the wrapper
 contract without pretending to replace the required python-flint integration
 run against a released certificate.
 """
+from decimal import Decimal
 from fractions import Fraction
 from importlib.util import module_from_spec, spec_from_file_location
 from math import isqrt
@@ -22,7 +23,7 @@ class FakeArb:
         elif rad is not None:
             mid, radius = Fraction(value), Fraction(rad)
             self.lo, self.hi = mid - radius, mid + radius
-        elif isinstance(value, (int, Fraction, str)):
+        elif isinstance(value, (int, Fraction, str, Decimal)):
             if isinstance(value, str) and ("+/-" in value or "±" in value):
                 sep = "+/-" if "+/-" in value else "±"
                 mid_text, radius_text = value.split(sep, 1)
@@ -144,6 +145,12 @@ class IntervalSemanticsTests(unittest.TestCase):
         same_interval_b = VERIFIER.Iv("[0.78, 0.79]")
         self.assertTrue(same_interval_a == same_interval_b)
         self.assertFalse(same_interval_a.same_exact_point(same_interval_b))
+
+    def test_decimal_input_preserves_exact_rational_point(self):
+        value = Decimal("1.0000000000000001")
+        a = VERIFIER.Iv(value)
+        b = VERIFIER.Iv("1.0000000000000001")
+        self.assertTrue(a.same_exact_point(b))
 
     def test_interval_equality_is_reflexive_and_compares_enclosures(self):
         a = VERIFIER.Iv(FakeArb(Fraction("0.9"), Fraction("1.1")))

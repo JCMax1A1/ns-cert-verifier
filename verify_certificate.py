@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse, hashlib, json, sys
+from decimal import Decimal
 EXPECTED_HASH = "3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5"
 try:
     from flint import arb as _arb_raw, ctx
@@ -28,6 +29,13 @@ if HAVE_FLINT:
                 return None
             if isinstance(value, int):
                 return Fraction(value)
+            if isinstance(value, Decimal):
+                if not value.is_finite():
+                    return None
+                parts = value.as_tuple()
+                if len(parts.digits) > 4096 or abs(parts.exponent) > 4096:
+                    return None
+                return Fraction(value)
             if isinstance(value, str):
                 s = value.strip()
                 if "+/-" in s or "±" in s:
@@ -43,7 +51,13 @@ if HAVE_FLINT:
             if isinstance(value, _arb_raw):
                 return value
             if isinstance(value, (bool, float)):
-                raise TypeError("use an exact integer or decimal/rational string, not bool/float")
+                raise TypeError("use an exact integer, Decimal, or decimal/rational string, not bool/float")
+            if isinstance(value, Decimal):
+                if not value.is_finite():
+                    raise ValueError("non-finite interval endpoint")
+                parts = value.as_tuple()
+                if len(parts.digits) > 4096 or abs(parts.exponent) > 4096:
+                    raise ValueError("decimal endpoint exceeds safety limit")
             return _arb_raw(str(value))
 
         @staticmethod
@@ -219,6 +233,31 @@ def check_hash(p, skip=False):
     if a != EXPECTED_HASH:
         print(f"FAIL: hash mismatch\n  expected {EXPECTED_HASH}\n  actual {a}"); return False
     print("PASS: hash matches published value"); return True
+
+def _reject_json_constant(value):
+    raise ValueError(f"non-standard JSON constant {value!r}")
+
+def _unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+def load_certificate_json(path):
+    """Load proof data without binary-float rounding or duplicate-key ambiguity."""
+    with open(path, encoding="utf-8") as f:
+        cert = json.load(
+            f,
+            parse_float=Decimal,
+            parse_constant=_reject_json_constant,
+            object_pairs_hook=_unique_json_object,
+        )
+    if not isinstance(cert, dict):
+        raise ValueError("certificate root must be a JSON object")
+    return cert
+
 def setup_precision():
     if HAVE_FLINT: ctx.prec = 128
 def b1_symmetry(cert):
@@ -369,7 +408,11 @@ def structural(cert):
     return ok
 def run(path, mode, skip):
     if not check_hash(path, skip): return False
-    with open(path) as f: cert = json.load(f)
+    try:
+        cert = load_certificate_json(path)
+    except (OSError, ValueError) as e:
+        print(f"FAIL: certificate JSON: {e}")
+        return False
     setup_precision()
     if mode == "structural":
         print("\nStructural checks:"); return structural(cert)

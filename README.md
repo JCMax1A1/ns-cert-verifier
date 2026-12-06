@@ -86,3 +86,15 @@ The verifier's `Iv` type represents a closed interval with outward-rounded Arb e
 - Exact rational metadata is propagated through addition and multiplication when both operands have exact rational bounds.
 
 These safeguards address interval arithmetic semantics only. They do not substitute for the missing full numerical certificate or establish that the paper's complete certificate has been independently reproduced.
+
+## Standard-library rational backend and JSON contract
+
+`rational_interval.py` provides an independent exact-rational interval backend for the operations currently used by the partial verifier. It implements the same proof-predicate interface needed by B4: `same_exact_point()`, `provably_same_point()`, and `provably_disjoint()`. Its multiplication and hull operations use exact `Fraction` arithmetic.
+
+Proof-critical scalar inputs accept integers, `Fraction`, `Decimal`, and bounded decimal/rational strings. Booleans and binary floats are rejected. The certificate loader parses JSON decimal tokens directly as `Decimal`, rejects duplicate object keys and non-standard `NaN`/`Infinity` constants, and requires a JSON object at the root. This prevents a decimal token such as `1.0000000000000001` from being rounded to binary64 `1.0` before verification.
+
+Run the standard-library-only contract tests with:
+
+    python3 -B -m unittest -v test_rational_interval test_rational_interval_contract test_iv_semantics_stdlib
+
+The rational backend is an independent arithmetic implementation, not a complete certificate verifier. It does not replace the pinned python-flint/FLINT integration run, missing certificate payload, or field-by-field proof-obligation audit.
